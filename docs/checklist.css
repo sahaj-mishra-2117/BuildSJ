@@ -1538,6 +1538,11 @@ body.checklist-page {
     .congrats-box p {
         font-size: 14px;
     }
+
+    .congrats-icon {
+        margin-bottom: 10px;
+        font-size: 40px;
+    }
 }
 
 /* Accessibility */
