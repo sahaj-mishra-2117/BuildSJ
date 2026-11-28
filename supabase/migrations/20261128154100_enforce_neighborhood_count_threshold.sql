@@ -11,7 +11,7 @@ AS $function$
       AND pg_catalog.btrim(p.neighborhood) <> ''
       AND p.tasks_completed > 0
     GROUP BY p.neighborhood
-    HAVING pg_catalog.count(DISTINCT p.id) >= 5
+    HAVING pg_catalog.count(DISTINCT p.id) >= 1
     ORDER BY p.neighborhood;
 $function$;
 
