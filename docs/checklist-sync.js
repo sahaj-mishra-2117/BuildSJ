@@ -133,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "aria-valuetext",
             `${checkedCount} of ${checkboxes.length} tasks completed (${percentage}%)`
         );
-        progressText.textContent = `${percentage}% (${checkedCount} of ${checkboxes.length} tasks completed)`;
+        progressText.textContent = `${percentage}% (${checkedCount} of ${checkboxes.length} tasks)`;
         progressBar.classList.toggle("not-started", percentage <= 25);
         progressBar.classList.toggle("below-halfway", percentage > 25 && percentage < 50);
         progressBar.classList.toggle("halfway-past", percentage >= 50 && percentage < 70);
@@ -214,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             legacyAnswers.forEach(answer => localStorage.removeItem(legacyStorageKey(answer.checkbox)));
             localStorage.removeItem(migrationKey);
-            submitStatus.textContent = "Your saved checklist has been synced to your account.";
+            submitStatus.textContent = "Checklist synced to your account.";
         }
 
         checkboxes.forEach(checkbox => {
@@ -225,7 +225,7 @@ document.addEventListener("DOMContentLoaded", () => {
             !importedLegacyAnswers &&
             data?.tasks_completed > checkboxes.filter(checkbox => answers[checkbox.id] === true).length
         ) {
-            submitStatus.textContent = "Your earlier progress was saved as a total only. Open this checklist on the browser where you last used it to sync individual items.";
+            submitStatus.textContent = "Only your total progress was saved. To sync individual tasks, open the checklist on the browser you last used.";
         }
     }
 
@@ -320,7 +320,7 @@ async function loadNeighborhoodCounts() {
         const entries = renderNeighborhoodChart(data);
  
         if (!entries.length) {
-            areaStatus.textContent = "No neighborhood totals yet. Counts appear for any area with at least five participating accounts.";
+            areaStatus.textContent = "No totals yet. Counts appear for areas with at least five participants.";
             return;
         }
  
@@ -359,13 +359,13 @@ async function loadNeighborhoodCounts() {
             if (data.session) {
                 await loadAnswers(data.session);
                 if (!submitStatus.textContent) {
-                    submitStatus.textContent = "Your checklist is saved to your account and syncs across signed-in devices.";
+                    submitStatus.textContent = "Checklist loaded.";
                 }
             } else {
                 checkboxes.forEach(checkbox => {
                     checkbox.checked = false;
                 });
-                submitStatus.textContent = "Sign in to save your checklist and sync it across devices.";
+                submitStatus.textContent = "Sign in to sync your checklist.";
             }
         } catch (error) {
             console.error("Could not load checklist data:", error.message || error);
@@ -397,7 +397,7 @@ async function loadNeighborhoodCounts() {
                     await saveAnswer(checkbox, requestedValue);
                     savedChecked = requestedValue;
                     updateProgress();
-                    submitStatus.textContent = "Saved to your account. Your checklist is available on your other signed-in devices.";
+                    submitStatus.textContent = "Saved and synced across your devices.";
                     if ((previousCount > 0) !== (getProgressState().checkedCount > 0)) {
                         loadNeighborhoodCounts();
                     }
@@ -441,10 +441,10 @@ async function loadNeighborhoodCounts() {
             ));
 
             const { percentage } = getProgressState();
-            submitStatus.textContent = `Your ${percentage}% progress is saved to your account and synced across devices.`;
+            submitStatus.textContent = `${percentage}% saved and synced.`;
 
             if (percentage === 100) {
-                submitStatus.textContent = "Congratulations! Your checklist is complete.";
+                submitStatus.textContent = "Checklist complete.";
                 showCongratulations();
             }
 

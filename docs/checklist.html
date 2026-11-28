@@ -159,7 +159,7 @@
                         <h2>Preparation Progress</h2>
 
                         <p class="progress-description">
-                            Checked items are saved to your account.
+                            Your progress syncs when you're signed in.
                         </p>
                     </div>
 
@@ -187,7 +187,7 @@
                 <div>
                     <h2 id="checklist-address-heading">Set a Preferred Address</h2>
                     <p class="checklist-address-description">
-                        Choose an address to set as preferred. Saving a map location as home updates it here too.
+                        Set your preferred address here or save a map location as home.
                     </p>
                 </div>
 
@@ -198,7 +198,6 @@
                             type="search"
                             id="checklist-address-input"
                             name="address"
-                            placeholder="Start typing an address"
                             autocomplete="off"
                             aria-autocomplete="list"
                             aria-controls="checklist-address-suggestions"
@@ -227,10 +226,7 @@
                         <h2>Your Preparation Checklist</h2>
 
                         <p class="section-description">
-                            Two short lists: what to pack now, and what
-                            to set up before a fire starts. The steps
-                            for the day you leave are on the evacuation
-                            information page.
+                            Pack now, plan ahead, and use Evacuation Information for day-of steps.
                         </p>
                     </div>
 
@@ -263,7 +259,7 @@
                                 <input type="checkbox" class="task-item" id="check_item2" name="checked" value="true">
                                 <label for="check_item2">
                                     Water
-                                    <span class="item-note">One gallon per person per day, for three days.</span>
+                                    <span class="item-note">One gallon per person per day for three days.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
@@ -309,7 +305,7 @@
                                 <input type="checkbox" class="task-item" id="check_item14" name="checked" value="true">
                                 <label for="check_item14">
                                     Phone charger and backup battery
-                                    <span class="item-note">A charging cable plus a portable battery you keep charged.</span>
+                                    <span class="item-note">Keep the backup battery charged.</span>
                                 </label>
                             </li>
                         </ul>
@@ -334,7 +330,6 @@
                                 <input type="checkbox" class="task-item" id="check_item7" name="checked" value="true">
                                 <label for="check_item7">
                                     Toothbrush, toothpaste, and soap
-                                    <span class="item-note">Small sizes are easier to pack.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
@@ -348,7 +343,7 @@
                                 <input type="checkbox" class="task-item" id="check_item13" name="checked" value="true">
                                 <label for="check_item13">
                                     Copies of important documents
-                                    <span class="item-note">IDs, insurance, and bank information, on paper and in the cloud.</span>
+                                    <span class="item-note">Keep copies of IDs, insurance, and bank details on paper and online.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
@@ -383,7 +378,7 @@
                                 <input type="checkbox" class="task-item" id="check_item34" name="checked" value="true">
                                 <label for="check_item34">
                                     Plan two ways out
-                                    <span class="item-note">Choose more than one route out of your neighborhood and drive them.</span>
+                                    <span class="item-note">Choose and practice two routes out of your neighborhood.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
@@ -397,7 +392,7 @@
                                 <input type="checkbox" class="task-item" id="check_item36" name="checked" value="true">
                                 <label for="check_item36">
                                     Line up rides
-                                    <span class="item-note">Make sure everyone has a way out, including anyone who needs help getting to a car.</span>
+                                    <span class="item-note">Arrange transport for anyone who needs help getting to a car.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
@@ -422,7 +417,7 @@
                                 <input type="checkbox" class="task-item" id="check_item39" name="checked" value="true">
                                 <label for="check_item39">
                                     Find your utility shut-offs
-                                    <span class="item-note">Know where the gas, electric, and water shut-offs are and how to turn them off.</span>
+                                    <span class="item-note">Learn to shut off gas, electricity, and water.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
@@ -458,7 +453,7 @@
                 </p>
 
                 <button type="button" class="bottom-button" id="submit-checklist" disabled>
-                    Save &amp; Submit Progress
+                    Save progress
                 </button>
                 <p id="submit-status" role="status" aria-live="polite"></p>
 
@@ -467,9 +462,6 @@
             <section class="neighborhood-count-panel" aria-labelledby="neighborhood-count-heading">
     <div>
         <h2 id="neighborhood-count-heading">Checklist participation by neighborhood</h2>
-        <p class="progress-description">
-            Each bar shows how many local accounts in a neighborhood have started preparing.
-        </p>
     </div>
     <div class="neighborhood-count-results">
         <div class="neighborhood-chart" id="neighborhood-chart" hidden>
@@ -494,7 +486,7 @@
 
     <footer class="site-footer">
 
-        2026 Build SJ. Building a Safer San Jose.
+        &copy; 2026 Build SJ
 
     </footer>
 
@@ -517,19 +509,8 @@
         </div>
 
         <h2 id="congrats-title">
-            Congratulations!
+            Checklist complete
         </h2>
-
-        <p>
-            You have successfully completed your
-            emergency preparation checklist!
-        </p>
-
-        <p>
-            You've taken an important step toward
-            keeping yourself, your family, and
-            your community safe.
-        </p>
 
         <button class="congrats-close"
                 type="button"

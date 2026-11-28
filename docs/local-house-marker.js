@@ -78,10 +78,9 @@
     confirmation.setAttribute("aria-describedby", "buildsj-home-confirmation-description");
     confirmation.innerHTML = `
       <form method="dialog" class="buildsj-home-confirmation-content">
-        <p class="buildsj-home-confirmation-eyebrow">Map location</p>
         <h2 id="buildsj-home-confirmation-title">Save this as your home?</h2>
         <p id="buildsj-home-confirmation-description">
-          The home marker is saved in this browser. This address becomes your preferred address in the preparation checklist, and fire-zone severity is saved to your profile.
+          The marker stays in this browser. This address becomes your preferred checklist address, and its fire hazard zone is saved to your profile.
         </p>
         <div class="buildsj-home-confirmation-actions">
           <button type="button" class="buildsj-home-cancel">Not now</button>
