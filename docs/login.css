@@ -674,3 +674,48 @@ body {
     background: #08291D;
     color: #ffffff;
 }
+
+/* =========================================
+   FIX LOGIN HEADER OVERLAP
+   ========================================= */
+
+body {
+    padding-top: 80px !important;
+    box-sizing: border-box;
+    min-height: 100vh;
+    height: auto !important;
+    overflow-y: auto !important;
+}
+
+/* Keep the login content below the header */
+
+main {
+    padding-top: 40px !important;
+    padding-bottom: 40px;
+    height: auto !important;
+    box-sizing: border-box;
+}
+
+/* Prevent the login title from overlapping */
+
+h1 {
+    margin-top: 0 !important;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    body {
+        padding-top: 80px !important;
+    }
+
+    main {
+        padding-top: 25px !important;
+    }
+
+    h1 {
+        font-size: 42px !important;
+    }
+}
