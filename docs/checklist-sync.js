@@ -238,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
  
     const entries = (rows || [])
         .map(row => ({
-            neighborhood: String(row.neighborhood ?? "").trim(),
+            neighborhood: String(row.neighborhood ?? "").trim().replace(/\s+NA$/i, "").trim(),
             participants: Number(row.participants) || 0
         }))
         .filter(row => row.neighborhood && row.participants > 0)
