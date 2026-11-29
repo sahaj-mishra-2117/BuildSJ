@@ -518,5 +518,40 @@
 
 </div>
 
+<script>
+    const neighborhoodList = document.getElementById(
+        "neighborhood-count-list"
+    );
+
+    function cleanNeighborhoodNames() {
+        const walker = document.createTreeWalker(
+            neighborhoodList,
+            NodeFilter.SHOW_TEXT
+        );
+
+        let node;
+
+        while ((node = walker.nextNode())) {
+            const cleaned = node.nodeValue.replace(/\s+NA\s*$/i, "");
+
+            if (node.nodeValue !== cleaned) {
+                node.nodeValue = cleaned;
+            }
+        }
+    }
+
+    const neighborhoodObserver = new MutationObserver(
+        cleanNeighborhoodNames
+    );
+
+    neighborhoodObserver.observe(neighborhoodList, {
+        childList: true,
+        subtree: true,
+        characterData: true
+    });
+
+    cleanNeighborhoodNames();
+</script>
+
 </body>
 </html>

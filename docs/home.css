@@ -1678,3 +1678,31 @@ width: 100%;
         gap: 16px;
     }
 }
+
+.home-page .step-grid {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 35px;
+    height: 100%;
+}
+
+/* Give the cards consistent sizing */
+.home-page .step-grid .step-card {
+    width: 100%;
+    flex: 1;
+    min-height: 200px;
+}
+
+/* Mobile: restore natural spacing */
+@media (max-width: 900px) {
+    .home-page .step-grid {
+        height: auto;
+        justify-content: flex-start;
+        gap: 20px;
+    }
+
+    .home-page .step-grid .step-card {
+        flex: none;
+    }
+}
