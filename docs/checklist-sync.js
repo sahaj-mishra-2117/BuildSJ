@@ -262,7 +262,9 @@ document.addEventListener("DOMContentLoaded", () => {
  
         const name = document.createElement("span");
         name.className = "neighborhood-chart-name";
-        name.textContent = entry.neighborhood;
+        name.textContent = entry.neighborhood
+    .replace(/\bNA\b/gi, "")
+    .trim();
  
         const count = document.createElement("strong");
         count.className = "neighborhood-chart-value";
