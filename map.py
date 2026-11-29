@@ -425,6 +425,18 @@ def main():
         if viewport_count != 1:
             raise ValueError("Could not update the generated map viewport settings.")
 
+        # address-lookup.js registers the map's "localindex" geocoder provider as
+        # soon as it loads, so it has to run after Leaflet and Control.Geocoder.js.
+        # Folium emits the plugin scripts after header scripts we add, so move the
+        # tag to the end of the head here.
+        provider_script = '<script src="address-lookup.js"></script>'
+        if provider_script not in generated_html:
+            raise ValueError("Could not find the address lookup script tag.")
+        generated_html = generated_html.replace(provider_script, "", 1)
+        generated_html = generated_html.replace(
+            "</head>", provider_script + "\n</head>", 1
+        )
+
         body_tag = re.search(r"<body[^>]*>", generated_html)
         body_close = generated_html.rfind("</body>")
         if not body_tag or body_close < body_tag.end():

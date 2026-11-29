@@ -378,5 +378,10 @@
 
   if (!registerLeafletProvider()) {
     document.addEventListener("DOMContentLoaded", registerLeafletProvider);
+    window.addEventListener("load", function () {
+      if (!registerLeafletProvider()) {
+        console.error("Address search could not start: the map geocoder library is missing.");
+      }
+    });
   }
 })();
