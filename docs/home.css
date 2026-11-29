@@ -1679,3 +1679,43 @@ width: 100%;
     }
 }
 
+.home-page .step-grid {
+    gap: 16px;
+    height: auto;
+    justify-content: flex-start;
+}
+
+.home-page .step-grid .step-card {
+    min-height: unset !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+
+    padding: 17px 22px !important;
+    gap: 7px;
+
+    justify-content: center;
+}
+
+/* Reduce heading spacing */
+.home-page .step-grid .step-card h2 {
+    margin: 0 0 5px !important;
+}
+
+/* Reduce paragraph spacing */
+.home-page .step-grid .step-card p {
+    flex: none;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Reduce link spacing */
+.home-page .step-grid .step-link {
+    margin-top: 3px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .home-page .step-grid .step-card {
+        padding: 15px 18px !important;
+    }
+}
