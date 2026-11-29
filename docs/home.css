@@ -1596,3 +1596,85 @@ width: 100%;
         transform: none;
     }
 }
+
+/* =========================================
+   FINAL: EVEN SPACING BETWEEN BOTH COLUMNS
+   AND ALL CARDS
+   ========================================= */
+
+/* Main two-column layout */
+.home-page .home-content-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 35px;
+    row-gap: 35px;
+
+    width: 100%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+    padding: 80px 45px;
+
+    align-items: stretch;
+}
+
+/* Left column: About Us and Meet Our Team */
+.home-page .about {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Right column: Task cards */
+.home-page .step-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Make every card fill its column evenly */
+.home-page .about-card,
+.home-page .team-card,
+.home-page .step-card {
+    width: 100%;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+
+/* Keep both columns aligned */
+.home-page .about,
+.home-page .step-grid {
+    align-self: stretch;
+}
+
+/* Tablet and mobile */
+@media (max-width: 900px) {
+    .home-page .home-content-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 60px 25px;
+    }
+}
+
+/* Smaller mobile screens */
+@media (max-width: 600px) {
+    .home-page .home-content-layout {
+        padding: 40px 18px;
+        gap: 20px;
+    }
+
+    .home-page .about,
+    .home-page .step-grid {
+        gap: 16px;
+    }
+}
