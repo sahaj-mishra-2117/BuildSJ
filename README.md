@@ -59,14 +59,30 @@ py .\map.py
 
 The neighborhood boundaries are read from `docs/neighborhoods.geojson` and `docs/specific_neighborhoods.geojson`.
 
+## Address lookup data
+
+The address search box and the preferred-address field read `docs/addresses.json`, a compact index of roughly 123,000 District 10 address points. Each point carries its neighborhood, CalFire hazard zone, and ZIP code, so suggestions and map clicks are answered in the browser without a geocoding service.
+
+The raw OpenStreetMap pull lives in `data/`, which is gitignored. To refresh the index:
+
+```powershell
+py .\fetch_address.py
+py .\build_address_index.py
+```
+
+`build_address_index.py` drops addresses tagged as Campbell or Los Gatos (the source bounding box reaches past District 10), writes `docs/addresses.json`, and reports the point count, area totals, and file size. Do not edit `docs/addresses.json` by hand. Rebuild the map after refreshing hazard zones; its search box uses the same index.
+
 ## Deploy
 
 The project is configured for Vercel with `vercel.json`. The site root is rewritten to `docs/home.html`, and other paths are served from `docs/`. Configure the Supabase redirect URLs for the deployed domain before enabling sign-in there.
 
 ## Project layout
 
-- `docs/` — website pages, styles, browser scripts, GeoJSON data, and generated map.
+- `docs/` — website pages, styles, browser scripts, generated address index, GeoJSON data, and generated map.
+- `docs/address-lookup.js` — in-browser address suggestions, nearest-address lookup, and the map's geocoder provider.
+- `build_address_index.py` — builds `docs/addresses.json` from the raw address pull.
 - `map.py` — builds the interactive map.
+- `fetch_address.py` — downloads the raw District 10 address pull into `data/`.
 - `fetch_fire_zones.py` — downloads a wildfire hazard-zone data snapshot.
 - `fetch_neighborhoods.py` — loads and filters the checked-in neighborhood GeoJSON.
 - `vercel.json` — deployment routing.

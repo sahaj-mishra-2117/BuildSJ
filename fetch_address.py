@@ -5,7 +5,8 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent
-OUTPUT = ROOT / "docs" / "addresses_d10.geojson"
+CACHE_DIR = ROOT / "data"
+OUTPUT = CACHE_DIR / "addresses_d10.geojson"
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 
 # (south, west, north, east), matching map.py's D10_BOUNDS
@@ -104,6 +105,7 @@ def main():
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "features": features,
     }
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(
         json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",

@@ -328,7 +328,7 @@ async function loadNeighborhoodCounts() {
  
         const total = entries.reduce((sum, entry) => sum + entry.participants, 0);
         areaStatus.textContent =
-    `${entries.length} ${entries.length === 1 ? "neighborhood" : "neighborhoods"} · ` +
+    `${entries.length} ${entries.length === 1 ? "neighborhood" : "neighborhoods"} & ` +
     `${total} ${total === 1 ? "account" : "accounts"} with at least one item completed.`;
  
     } catch (error) {

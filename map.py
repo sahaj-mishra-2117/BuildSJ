@@ -254,33 +254,17 @@ def main():
         sj_map.options["maxBounds"] = MAX_BOUNDS
         sj_map.options["maxBoundsViscosity"] = 1.0
         sj_map.options["minZoom"] = 11
-        # Adding the search tool (uses the Photon geocoding service)
-        # Will have to check usage rights for Photon later
+        # Adding the search tool. address-lookup.js registers the "localindex"
+        # provider, which searches docs/addresses.json in the browser instead of
+        # calling a remote geocoder, so results stay inside District 10 and
+        # always describe a real address rather than a shop or a street midpoint.
         geocoder = Geocoder(
-            provider="photon",
-            provider_options={
-                "nameProperties": [
-                    "housenumber",
-                    "name",
-                    "street",
-                    "suburb",
-                    "hamlet",
-                    "town",
-                    "city",
-                    "state",
-                    "country",
-                ],
-                "geocodingQueryParams": {
-                    # Limits autocomplete results to District 10
-                    "bbox": f"{D10_BOUNDS[1]},{D10_BOUNDS[0]},{D10_BOUNDS[3]},{D10_BOUNDS[2]}",
-                    # Max amount of suggested results
-                    "limit": 5,
-                }
-            },
+            provider="localindex",
+            provider_options={},
             add_marker=True,
             zoom=15,
             suggestMinLength=3,
-            suggestTimeout=250,
+            suggestTimeout=150,
         )
         geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css")]
         geocoder.add_to(sj_map)
@@ -359,6 +343,7 @@ def main():
             folium.Element(
                 '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>'
                 '<script src="supabase-client.js"></script>'
+                '<script src="address-lookup.js"></script>'
                 '<script src="address-storage.js"></script>'
                 '<script src="map-address.js"></script>'
                 '<script src="local-house-marker.js"></script>'
@@ -395,40 +380,20 @@ def main():
                             }}));
                         }}
                     }});
-                    {map_name}.on("click", async function(event) {{
+                    {map_name}.on("click", function(event) {{
                         const target = event.originalEvent && event.originalEvent.target;
                         if (target instanceof Element && target.closest(".leaflet-marker-icon")) return;
 
-                        const url = new URL("https://photon.komoot.io/reverse/");
-                        url.searchParams.set("lat", String(event.latlng.lat));
-                        url.searchParams.set("lon", String(event.latlng.lng));
-                        url.searchParams.set("limit", "1");
-
-                        try {{
-                            const response = await fetch(url);
-                            if (!response.ok) {{
-                                throw new Error("Address lookup failed (" + response.status + ").");
-                            }}
-
-                            const result = await response.json();
-                            const properties = result.features?.[0]?.properties;
-                            if (!properties) return;
-
-                            const street = properties.street || properties.name;
-                            const firstLine = [properties.housenumber, street].filter(Boolean).join(" ");
-                            const locality = [
-                                properties.city || properties.town || properties.suburb,
-                                properties.state,
-                                properties.postcode
-                            ].filter(Boolean).join(", ");
-                            const address = [firstLine, locality].filter(Boolean).join(", ");
-                            if (!address) return;
-
-                            const searchInput = document.querySelector(".leaflet-control-geocoder input");
-                            if (searchInput) searchInput.value = address;
-                        }} catch (error) {{
-                            console.error("Could not look up the clicked map address:", error.message || error);
-                        }}
+                        /* Nearest address in the local index; no reverse-geocode call. */
+                        window.addressLookup.nearest(event.latlng.lat, event.latlng.lng, 250)
+                            .then(function(result) {{
+                                if (!result) return;
+                                const searchInput = document.querySelector(".leaflet-control-geocoder input");
+                                if (searchInput) searchInput.value = result.label;
+                            }})
+                            .catch(function(error) {{
+                                console.error("Could not look up the clicked map address:", error.message || error);
+                            }});
                     }});
                     window.initLocalHouseMarker({map_name});
                 }});

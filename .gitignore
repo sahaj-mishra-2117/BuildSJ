@@ -1,2 +1,4 @@
 .vercel
 .env*
+# Raw geocoding pulls; rebuild docs/addresses.json with build_address_index.py
+data/

@@ -1,0 +1,382 @@
+/* =========================================
+   BUILD SJ - LOCAL ADDRESS LOOKUP
+
+   District 10 has ~124,000 address points. build_address_index.py packs them
+   and the neighborhood / fire hazard zone for each one into addresses.json.
+   This script loads that file once and answers every suggestion and map click
+   in memory, so no external geocoder is called at runtime.
+   ========================================= */
+(() => {
+  "use strict";
+
+  const DATA_URL = "addresses.json";
+  const SUGGESTION_LIMIT = 6;
+  const NEIGHBORHOOD_RADIUS_METERS = 400;
+  const FIRE_ZONE_RADIUS_METERS = 2000;
+  const NEARBY_HOUSE_NUMBERS = 40;
+  const METERS_PER_DEGREE_LAT = 111320;
+
+  /* Street words people type and the spelling the index stores. */
+  const STREET_WORDS = {
+    st: "street", str: "street",
+    rd: "road",
+    ave: "avenue", av: "avenue",
+    blvd: "boulevard", boul: "boulevard",
+    ct: "court",
+    dr: "drive",
+    ln: "lane",
+    pl: "place",
+    ter: "terrace", terr: "terrace",
+    cir: "circle",
+    hwy: "highway",
+    pkwy: "parkway", pky: "parkway",
+    wy: "way",
+    sq: "square",
+    trl: "trail",
+    loop: "loop",
+    expy: "expressway",
+    fwy: "freeway",
+    n: "north", s: "south", e: "east", w: "west",
+  };
+
+  let indexPromise = null;
+
+  function normalize(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter(Boolean)
+      .map(word => STREET_WORDS[word] || word)
+      .join(" ");
+  }
+
+  function numberValue(raw) {
+    const match = String(raw || "").match(/\d+/);
+    return match ? Number(match[0]) : Number.POSITIVE_INFINITY;
+  }
+
+  function loadIndex() {
+    if (indexPromise) return indexPromise;
+
+    indexPromise = fetch(new URL(DATA_URL, document.baseURI))
+      .then(response => {
+        if (!response.ok) throw new Error(`Address index unavailable (${response.status}).`);
+        return response.json();
+      })
+      .then(json => buildIndex(json))
+      .catch(error => {
+        indexPromise = null;
+        throw error;
+      });
+
+    return indexPromise;
+  }
+
+  function buildIndex(json) {
+    if (!json || !Array.isArray(json.streets) || !Array.isArray(json.points)) {
+      throw new Error("Address index is malformed.");
+    }
+
+    /* Two source names can normalize to the same street ("Aaron Court" /
+       "Aaron Ct"); they share one index entry. */
+    const byName = new Map();
+    const entriesById = [];
+
+    json.streets.forEach((name, id) => {
+      const key = normalize(name);
+      let entry = byName.get(key);
+      if (!entry) {
+        entry = { id, name, key, numbers: [] };
+        byName.set(key, entry);
+      }
+      entriesById[id] = entry;
+    });
+
+    const entries = Array.from(new Set(entriesById));
+    json.points.forEach((point, position) => {
+      const entry = entriesById[point[0]];
+      if (entry) entry.numbers.push({
+        raw: String(point[1]),
+        value: numberValue(point[1]),
+        index: position,
+      });
+    });
+
+    entries.forEach(entry => {
+      entry.numbers.sort((a, b) =>
+        a.value - b.value || a.raw.localeCompare(b.raw, undefined, { numeric: true })
+      );
+    });
+
+    return { json, entries, entriesById, byName };
+  }
+
+  function areaFor(index, position, streetId) {
+    const overrides = index.json.areas;
+    const override = overrides && overrides[String(position)];
+    const area = override || (index.json.streetArea && index.json.streetArea[streetId]);
+    if (!Array.isArray(area)) return { nbhd: null, zone: null, postcode: null };
+
+    const nbhds = index.json.nbhds || [];
+    const zones = index.json.zones || [];
+    const zips = index.json.zips || [];
+
+    return {
+      nbhd: nbhds[area[0]] || null,
+      zone: zones[area[1]] || null,
+      postcode: zips[area[2]] || null,
+    };
+  }
+
+  function labelFor(index, street, housenumber, postcode) {
+    const line1 = housenumber ? `${housenumber} ${street}` : street;
+    const city = index.json.city || "San Jose";
+    const state = index.json.state || "CA";
+    const line2 = [city, state].join(", ");
+    return [line1, [line2, postcode].filter(Boolean).join(" ")]
+      .filter(Boolean)
+      .join(", ");
+  }
+
+  function recordFor(index, position, extra = {}) {
+    const point = index.json.points[position];
+    const entry = index.entriesById[point[0]];
+    const street = entry ? entry.name : "";
+    const housenumber = String(point[1] || "");
+    const area = areaFor(index, position, point[0]);
+
+    return {
+      street,
+      housenumber,
+      lat: point[2] / 1e6,
+      lng: point[3] / 1e6,
+      neighborhood: area.nbhd,
+      fireZone: area.zone,
+      postcode: area.postcode,
+      label: labelFor(index, street, housenumber, area.postcode),
+      ...extra,
+    };
+  }
+
+  function streetRecord(index, entry) {
+    /* A street without a house number is a hint, not an address to save. */
+    const middle = entry.numbers[Math.floor(entry.numbers.length / 2)];
+    const record = recordFor(index, middle.index);
+    record.housenumber = "";
+    record.label = labelFor(index, record.street, "", record.postcode);
+    record.streetOnly = true;
+    return record;
+  }
+
+  /* People paste the whole saved label back in, and type a ZIP after the
+     street. Neither belongs to the street name. */
+  function cleanStreetText(value) {
+    return String(value || "")
+      .replace(/#/g, " ")
+      .replace(/,/g, " ")
+      .replace(/\b(?:san\s+jos[eé]|california|ca)\b/gi, " ")
+      .replace(/\b\d{5}(?:-\d{4})?\b/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function splitQuery(text) {
+    const cleaned = cleanStreetText(text);
+    const match = cleaned.match(/^(\d+[a-z]?(?:\s*-\s*\d+[a-z]?)?)\s+(.+)$/i);
+    if (!match) return { number: "", streetText: cleaned };
+    return { number: match[1].replace(/\s+/g, ""), streetText: match[2] };
+  }
+
+  function rankStreets(index, query) {
+    const tokens = query.split(" ").filter(Boolean);
+    if (!tokens.length) return [];
+
+    const ranked = [];
+    for (const entry of index.entries) {
+      let score;
+      if (entry.key === query) score = 0;
+      else if (entry.key.startsWith(query)) score = 1;
+      else if (tokens.every(token => entry.key.split(" ").some(word => word.startsWith(token)))) score = 2;
+      else continue;
+
+      ranked.push({ entry, score, length: entry.key.length });
+    }
+
+    ranked.sort((a, b) =>
+      a.score - b.score ||
+      a.length - b.length ||
+      a.entry.name.localeCompare(b.entry.name)
+    );
+    return ranked.map(item => item.entry);
+  }
+
+  function nearestNumber(entry, rawNumber) {
+    const target = numberValue(rawNumber);
+    if (!Number.isFinite(target)) return null;
+
+    const numbers = entry.numbers;
+    let low = 0;
+    let high = numbers.length - 1;
+    let closest = null;
+    let closestGap = Number.POSITIVE_INFINITY;
+
+    while (low <= high) {
+      const middle = (low + high) >> 1;
+      const value = numbers[middle].value;
+      const gap = Math.abs(value - target);
+      if (gap < closestGap) {
+        closestGap = gap;
+        closest = numbers[middle];
+      }
+      if (value < target) low = middle + 1;
+      else if (value > target) high = middle - 1;
+      else break;
+    }
+
+    return closestGap <= NEARBY_HOUSE_NUMBERS ? closest : null;
+  }
+
+  async function suggest(query, limit = SUGGESTION_LIMIT) {
+    const index = await loadIndex();
+    const text = String(query || "").trim();
+    if (text.length < 2) return [];
+
+    const { number, streetText } = splitQuery(text);
+    const streetQuery = normalize(streetText);
+    if (!streetQuery) return [];
+
+    const results = [];
+    const seen = new Set();
+
+    for (const entry of rankStreets(index, streetQuery).slice(0, 8)) {
+      if (number) {
+        const exact = entry.numbers.find(item => item.raw.toLowerCase() === number.toLowerCase());
+        if (exact) {
+          const record = recordFor(index, exact.index, { exactHouse: true });
+          if (!seen.has(record.label)) { seen.add(record.label); results.push(record); }
+          continue;
+        }
+
+        const nearby = nearestNumber(entry, number);
+        if (nearby) {
+          const record = recordFor(index, nearby.index, { exactHouse: false });
+          /* Label the house number actually found so nobody saves a guess. */
+          record.label = labelFor(index, record.street, record.housenumber, record.postcode);
+          if (!seen.has(record.label)) { seen.add(record.label); results.push(record); }
+          continue;
+        }
+      }
+
+      const record = streetRecord(index, entry);
+      if (!seen.has(record.label)) { seen.add(record.label); results.push(record); }
+    }
+
+    return results.slice(0, limit);
+  }
+
+  async function nearest(lat, lng, maxMeters = Number.POSITIVE_INFINITY) {
+    const index = await loadIndex();
+    const latitude = Number(lat);
+    const longitude = Number(lng);
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
+
+    const points = index.json.points;
+    const cos = Math.cos((latitude * Math.PI) / 180);
+    let best = -1;
+    let bestSquared = Number.POSITIVE_INFINITY;
+
+    for (let i = 0; i < points.length; i++) {
+      const dLat = points[i][2] / 1e6 - latitude;
+      const dLng = (points[i][3] / 1e6 - longitude) * cos;
+      const squared = dLat * dLat + dLng * dLng;
+      if (squared < bestSquared) {
+        bestSquared = squared;
+        best = i;
+      }
+    }
+
+    if (best < 0) return null;
+    const meters = Math.sqrt(bestSquared) * METERS_PER_DEGREE_LAT;
+    if (meters > maxMeters) return null;
+
+    return recordFor(index, best, { meters });
+  }
+
+  function coordinatesOf(coordinates) {
+    if (!Array.isArray(coordinates) || coordinates.length < 2) return null;
+    const lng = Number(coordinates[0]);
+    const lat = Number(coordinates[1]);
+    if (!Number.isFinite(lng) || !Number.isFinite(lat)) return null;
+    return { lat, lng };
+  }
+
+  async function neighborhoodFor(coordinates) {
+    const point = coordinatesOf(coordinates);
+    if (!point) return null;
+    const hit = await nearest(point.lat, point.lng, NEIGHBORHOOD_RADIUS_METERS);
+    return hit ? hit.neighborhood : null;
+  }
+
+  async function fireZoneFor(coordinates) {
+    const point = coordinatesOf(coordinates);
+    if (!point) return null;
+    const hit = await nearest(point.lat, point.lng, FIRE_ZONE_RADIUS_METERS);
+    return hit ? hit.fireZone : null;
+  }
+
+  function label(record) {
+    return record && record.label ? record.label : "";
+  }
+
+  function ready() {
+    return loadIndex().then(index => ({
+      streets: index.entries.length,
+      points: index.json.points.length,
+      generatedAt: index.json.generated_at || null,
+    }));
+  }
+
+  window.addressLookup = {
+    ready,
+    suggest,
+    nearest,
+    label,
+    neighborhoodFor,
+    fireZoneFor,
+  };
+
+  /* Let the map's search box use the same index instead of a remote geocoder. */
+  function registerLeafletProvider() {
+    if (typeof L === "undefined" || !L.Control || !L.Control.Geocoder) return false;
+    if (L.Control.Geocoder.localindex) return true;
+
+    L.Control.Geocoder.localindex = function () {
+      const toLeaflet = record => ({
+        name: record.label,
+        center: L.latLng(record.lat, record.lng),
+        bbox: L.latLngBounds([record.lat, record.lng], [record.lat, record.lng]),
+        properties: record,
+      });
+
+      return {
+        async geocode(query) {
+          return (await suggest(query)).map(toLeaflet);
+        },
+        async suggest(query) {
+          return (await suggest(query)).map(toLeaflet);
+        },
+        async reverse(latlng) {
+          const hit = await nearest(latlng.lat, latlng.lng, 250);
+          return hit ? [toLeaflet(hit)] : [];
+        },
+      };
+    };
+
+    return true;
+  }
+
+  if (!registerLeafletProvider()) {
+    document.addEventListener("DOMContentLoaded", registerLeafletProvider);
+  }
+})();
