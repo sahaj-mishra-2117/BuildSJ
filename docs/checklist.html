@@ -21,13 +21,15 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="checklist.css">
+    <link rel="stylesheet" href="neighborhood-progress.css">
 
     <!-- Checklist functionality -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js"></script>
     <script src="address-lookup.js"></script>
     <script src="address-storage.js"></script>
-    <script src="checklist-sync.js?v=3" defer></script>
+    <script src="neighborhood-progress.js" defer></script>
+    <script src="checklist-sync.js?v=4" defer></script>
     <script src="checklist-address.js" defer></script>
 </head>
 
@@ -183,6 +185,39 @@
                 </div>
 
             </div>
+
+            <section class="neighborhood-count-panel" data-neighborhood-progress
+                     aria-labelledby="checklist-neighborhood-count-heading">
+                <div class="neighborhood-count-intro">
+                    <p class="eyebrow">District 10 community goal</p>
+                    <h2 id="checklist-neighborhood-count-heading">Help your neighborhood get ready.</h2>
+                    <p>
+                        Complete every item and save a preferred address to add one finished
+                        checklist to your neighborhood's total.
+                    </p>
+                    <a class="neighborhood-count-cta" href="#checklist-address-input">
+                        Set your neighborhood
+                    </a>
+                </div>
+                <div class="neighborhood-count-results">
+                    <p class="neighborhood-count-summary" role="status" aria-live="polite" aria-atomic="true">
+                        <strong data-neighborhood-total>—</strong>
+                        <span data-neighborhood-summary>Loading neighborhood totals…</span>
+                    </p>
+                    <div class="neighborhood-chart" data-neighborhood-chart hidden>
+                        <div class="neighborhood-chart-head" aria-hidden="true">
+                            <span>Neighborhood</span>
+                            <span>Completed checklists</span>
+                        </div>
+                        <ol class="neighborhood-chart-list" data-neighborhood-list
+                            aria-label="Neighborhoods ranked by completed checklists"></ol>
+                        <div class="neighborhood-chart-axis" data-neighborhood-axis aria-hidden="true"></div>
+                    </div>
+                    <p class="neighborhood-count-note" data-neighborhood-status>
+                        Only fully completed checklists with a saved neighborhood are counted. No names are shown.
+                    </p>
+                </div>
+            </section>
 
             <section class="checklist-address-panel" aria-labelledby="checklist-address-heading">
                 <div>
@@ -456,26 +491,6 @@
 
             </section>
 
-            <section class="neighborhood-count-panel" aria-labelledby="neighborhood-count-heading">
-    <div>
-        <h2 id="neighborhood-count-heading">Checklist participation by neighborhood</h2>
-    </div>
-    <div class="neighborhood-count-results">
-        <div class="neighborhood-chart" id="neighborhood-chart" hidden>
-            <div class="neighborhood-chart-head" aria-hidden="true">
-                <span>Neighborhood</span>
-                <span>Accounts preparing</span>
-            </div>
-            <ul id="neighborhood-count-list" class="neighborhood-chart-list" aria-label="Checklist participants by neighborhood"></ul>
-            <div class="neighborhood-chart-axis" id="neighborhood-count-axis" aria-hidden="true"></div>
-        </div>
-        <p id="neighborhood-count-status" role="status" aria-live="polite">
-            Loading neighborhood totals…
-        </p>
-    </div>
-</section>
-
-
     </main>
 
 
@@ -514,41 +529,6 @@
     </div>
 
 </div>
-
-<script>
-    const neighborhoodList = document.getElementById(
-        "neighborhood-count-list"
-    );
-
-    function cleanNeighborhoodNames() {
-        const walker = document.createTreeWalker(
-            neighborhoodList,
-            NodeFilter.SHOW_TEXT
-        );
-
-        let node;
-
-        while ((node = walker.nextNode())) {
-            const cleaned = node.nodeValue.replace(/\s+NA\s*$/i, "");
-
-            if (node.nodeValue !== cleaned) {
-                node.nodeValue = cleaned;
-            }
-        }
-    }
-
-    const neighborhoodObserver = new MutationObserver(
-        cleanNeighborhoodNames
-    );
-
-    neighborhoodObserver.observe(neighborhoodList, {
-        childList: true,
-        subtree: true,
-        characterData: true
-    });
-
-    cleanNeighborhoodNames();
-</script>
 
 </body>
 </html>

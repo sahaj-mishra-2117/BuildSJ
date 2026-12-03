@@ -92,6 +92,7 @@
     const saved = await window.profileAddress.save(data.session, label, [record.lng, record.lat]);
     savedAddress = label;
     input.value = label;
+    window.neighborhoodProgress?.refresh();
     status.textContent = saved.neighborhood
       ? `Preferred address saved in ${saved.neighborhood}. It will take priority over your map search.`
       : "Preferred address saved. It will take priority over your map search.";

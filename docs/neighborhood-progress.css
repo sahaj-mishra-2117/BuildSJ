@@ -1,0 +1,190 @@
+.neighborhood-count-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1.1fr);
+    align-items: start;
+    gap: clamp(24px, 4vw, 48px);
+    width: min(1200px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: clamp(26px, 4vw, 42px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+}
+
+.checklist-page .neighborhood-count-panel {
+    width: 100%;
+}
+
+.neighborhood-count-intro .eyebrow {
+    margin: 0 0 12px;
+    color: var(--brand-700);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.neighborhood-count-intro h2 {
+    margin: 0 0 12px;
+    color: var(--brand-950);
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+}
+
+.neighborhood-count-intro > p:not(.eyebrow) {
+    max-width: 48ch;
+    margin: 0;
+    color: var(--muted);
+}
+
+.neighborhood-count-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 10px 15px;
+    color: #ffffff;
+    background: var(--brand-800);
+    border: 1px solid var(--brand-800);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.neighborhood-count-cta:hover {
+    background: var(--brand-900);
+    border-color: var(--brand-900);
+}
+
+.neighborhood-count-cta:focus-visible {
+    outline: 2px solid var(--brand-700);
+    outline-offset: 3px;
+}
+
+.neighborhood-count-results {
+    min-width: 0;
+}
+
+.neighborhood-count-summary {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 18px;
+    color: var(--brand-950);
+}
+
+.neighborhood-count-summary strong {
+    color: var(--brand-800);
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.neighborhood-count-summary span {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.neighborhood-count-note {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.neighborhood-chart {
+    display: grid;
+    gap: 13px;
+}
+
+.neighborhood-chart[hidden] {
+    display: none;
+}
+
+.neighborhood-chart-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding-bottom: 8px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.neighborhood-chart-list {
+    display: grid;
+    gap: 13px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.neighborhood-chart-row {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.neighborhood-chart-row-head {
+    display: grid;
+    grid-template-columns: 2ch minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.neighborhood-chart-rank {
+    color: var(--brand-700);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.neighborhood-chart-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.neighborhood-chart-value {
+    color: var(--brand-950);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.neighborhood-chart-track {
+    height: 8px;
+    overflow: hidden;
+    background: var(--brand-50);
+    border-radius: 4px;
+}
+
+.neighborhood-chart-bar {
+    display: block;
+    width: var(--bar, 0%);
+    height: 100%;
+    background: var(--brand-700);
+    border-radius: inherit;
+}
+
+.neighborhood-chart-axis {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+    .neighborhood-count-panel {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+}

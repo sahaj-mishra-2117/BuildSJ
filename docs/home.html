@@ -24,6 +24,7 @@
 
     <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="neighborhood-progress.css">
 
 </head>
 
@@ -296,7 +297,38 @@
 
         </section>
 
-
+        <section class="neighborhood-count-panel" data-neighborhood-progress
+                 aria-labelledby="home-neighborhood-count-heading">
+            <div class="neighborhood-count-intro">
+                <p class="eyebrow">District 10 community goal</p>
+                <h2 id="home-neighborhood-count-heading">Preparedness is a neighborhood effort.</h2>
+                <p>
+                    Every completed checklist adds one prepared neighbor. Finish yours and help
+                    your neighborhood rise on the board.
+                </p>
+                <a class="neighborhood-count-cta" href="checklist.html#checklist">
+                    Complete your checklist
+                </a>
+            </div>
+            <div class="neighborhood-count-results">
+                <p class="neighborhood-count-summary" role="status" aria-live="polite" aria-atomic="true">
+                    <strong data-neighborhood-total>—</strong>
+                    <span data-neighborhood-summary>Loading neighborhood totals…</span>
+                </p>
+                <div class="neighborhood-chart" data-neighborhood-chart hidden>
+                    <div class="neighborhood-chart-head" aria-hidden="true">
+                        <span>Neighborhood</span>
+                        <span>Completed checklists</span>
+                    </div>
+                    <ol class="neighborhood-chart-list" data-neighborhood-list
+                        aria-label="Neighborhoods ranked by completed checklists"></ol>
+                    <div class="neighborhood-chart-axis" data-neighborhood-axis aria-hidden="true"></div>
+                </div>
+                <p class="neighborhood-count-note" data-neighborhood-status>
+                    Only fully completed checklists with a saved neighborhood are counted. No names are shown.
+                </p>
+            </div>
+        </section>
 
         <!-- ===== TWO COLUMN SECTION ===== -->
 
@@ -430,6 +462,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script src="supabase-client.js"></script>
+    <script src="neighborhood-progress.js"></script>
 
     <script src="address-lookup.js"></script>
     <script src="address-storage.js"></script>

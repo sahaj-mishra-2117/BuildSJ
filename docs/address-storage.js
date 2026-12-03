@@ -52,9 +52,6 @@
     const { error } = await supabaseClient.from("profiles").insert({
       id: session.user.id,
       email: session.user.email,
-      checked_in: false,
-      progress_percentage: 0,
-      tasks_completed: 0,
       fire_zone: fireZone,
     });
     if (error) throw error;
@@ -107,9 +104,6 @@
     const { error } = await supabaseClient.from("profiles").insert({
       id: session.user.id,
       email: session.user.email,
-      checked_in: false,
-      progress_percentage: 0,
-      tasks_completed: 0,
       address,
       neighborhood: changes.neighborhood || null,
     });
