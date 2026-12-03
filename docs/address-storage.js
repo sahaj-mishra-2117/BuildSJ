@@ -21,12 +21,13 @@
   }
 
   async function findFireZone(coordinates) {
-    if (!validCoordinates(coordinates) || !window.addressLookup) return null;
+    if (!validCoordinates(coordinates)) return null;
+    if (!window.addressLookup) throw new Error("Address lookup is unavailable.");
     try {
       return await window.addressLookup.fireZoneFor(coordinates);
     } catch (error) {
       console.warn("Could not look up the fire hazard zone:", error.message || error);
-      return null;
+      throw error;
     }
   }
 
@@ -82,6 +83,7 @@
     const changes = { address };
     if (Array.isArray(coordinates)) {
       changes.neighborhood = await findNeighborhood(coordinates);
+      changes.fire_zone = await findFireZone(coordinates);
     }
 
     let updateError = null;
@@ -101,12 +103,17 @@
 
     if (updateError) throw updateError;
 
-    const { error } = await supabaseClient.from("profiles").insert({
+    const newProfile = {
       id: session.user.id,
       email: session.user.email,
       address,
       neighborhood: changes.neighborhood || null,
-    });
+    };
+    if (Object.prototype.hasOwnProperty.call(changes, "fire_zone")) {
+      newProfile.fire_zone = changes.fire_zone;
+    }
+
+    const { error } = await supabaseClient.from("profiles").insert(newProfile);
     if (error) throw error;
 
     return { neighborhood: changes.neighborhood || null };

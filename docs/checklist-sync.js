@@ -42,6 +42,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const checklistTabs = Array.from(document.querySelectorAll(".checklist-tab"));
     const progressBar = document.getElementById("progress-bar");
     const progressText = document.getElementById("progress-text");
+    const readinessSummary = document.getElementById("readiness-next-summary");
+    const readinessList = document.getElementById("readiness-next-list");
+    const readinessButton = document.getElementById("readiness-next-button");
     const submitButton = document.getElementById("submit-checklist");
     const submitStatus = document.getElementById("submit-status");
 
@@ -104,6 +107,37 @@ document.addEventListener("DOMContentLoaded", () => {
         return { checkedCount, percentage };
     }
 
+    function updateReadinessNextSteps() {
+        const remaining = checkboxes.filter(checkbox => !checkbox.checked);
+        readinessList.replaceChildren();
+
+        if (!remaining.length) {
+            readinessSummary.textContent =
+                `${checkboxes.length} items are marked complete. Review your supplies and household plan as they change.`;
+            readinessButton.hidden = true;
+            return;
+        }
+
+        readinessSummary.textContent =
+            `${remaining.length} ${remaining.length === 1 ? "item remains" : "items remain"} to check.`;
+        remaining.slice(0, 3).forEach(checkbox => {
+            const label = checkbox.labels && checkbox.labels[0];
+            const title = label
+                ? Array.from(label.childNodes)
+                    .filter(node => node.nodeType === Node.TEXT_NODE)
+                    .map(node => node.textContent)
+                    .join(" ")
+                    .replace(/\s+/g, " ")
+                    .trim()
+                : checkbox.id;
+            const item = document.createElement("li");
+            item.textContent = title;
+            readinessList.appendChild(item);
+        });
+        readinessButton.hidden = false;
+        readinessButton.disabled = false;
+    }
+
     function updateProgress() {
         const { checkedCount, percentage } = getProgressState();
         progressBar.value = percentage;
@@ -118,6 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
         progressBar.classList.toggle("almost-done", percentage >= 70 && percentage < 100);
         progressBar.classList.toggle("complete", percentage === 100);
         updateTabProgress();
+        updateReadinessNextSteps();
     }
 
     async function saveAnswer(checkbox, checked) {
@@ -237,6 +272,9 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (error) {
             console.error("Could not load checklist data:", error.message || error);
             submitStatus.textContent = "We couldn't load your saved checklist. Refresh the page to try again.";
+            readinessSummary.textContent =
+                "Your saved checklist could not be loaded. Refresh the page to see your next steps.";
+            readinessButton.disabled = true;
             return;
         }
 
@@ -325,6 +363,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 checkbox.disabled = false;
             });
         }
+    });
+
+    readinessButton.addEventListener("click", () => {
+        const nextCheckbox = checkboxes.find(checkbox => !checkbox.checked);
+        if (!nextCheckbox) return;
+
+        const panel = nextCheckbox.closest('[role="tabpanel"]');
+        const tab = panel && checklistTabs.find(candidate =>
+            candidate.getAttribute("aria-controls") === panel.id
+        );
+        if (tab) activateChecklistTab(tab);
+
+        nextCheckbox.focus({ preventScroll: true });
+        nextCheckbox.scrollIntoView({ block: "center", behavior: "smooth" });
     });
 
     initializeChecklistTabs();
