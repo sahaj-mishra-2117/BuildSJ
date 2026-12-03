@@ -8,10 +8,8 @@
         const status = panel.querySelector("[data-neighborhood-status]");
         const chart = panel.querySelector("[data-neighborhood-chart]");
         const list = panel.querySelector("[data-neighborhood-list]");
-        const axis = panel.querySelector("[data-neighborhood-axis]");
 
         list.replaceChildren();
-        axis.replaceChildren();
         chart.hidden = true;
 
         const entries = (rows || [])
@@ -92,12 +90,6 @@
             list.appendChild(item);
         });
 
-        const zero = document.createElement("span");
-        zero.textContent = "0";
-        const maximum = document.createElement("span");
-        maximum.textContent = `${highest} ${highest === 1 ? "checklist" : "checklists"}`;
-        axis.append(zero, maximum);
-
         chart.hidden = false;
         status.textContent =
             "Only fully completed checklists with a saved neighborhood are counted. No names are shown.";
@@ -120,7 +112,6 @@
                 panel.querySelector("[data-neighborhood-status]").textContent =
                     "Please refresh the page to try again.";
                 panel.querySelector("[data-neighborhood-list]").replaceChildren();
-                panel.querySelector("[data-neighborhood-axis]").replaceChildren();
                 panel.querySelector("[data-neighborhood-chart]").hidden = true;
             });
         }

@@ -173,15 +173,6 @@
     border-radius: inherit;
 }
 
-.neighborhood-chart-axis {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    color: var(--muted);
-    font-size: 0.8rem;
-    font-variant-numeric: tabular-nums;
-}
-
 @media (max-width: 760px) {
     .neighborhood-count-panel {
         grid-template-columns: 1fr;
