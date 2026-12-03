@@ -9,13 +9,13 @@
    ========================================================= */
 
 :root {
-    --home-blue: #356c48;
-    --home-ink: #171c19;
-    --home-text: #404840;
-    --home-muted: #606861;
+    --home-accent: #a8242b;
+    --home-ink: #281719;
+    --home-text: #514043;
+    --home-muted: #78696a;
     --home-white: #ffffff;
-    --home-light: #f5f6f4;
-    --home-border: #e7ebe5;
+    --home-light: #f8f6f3;
+    --home-border: #e6ded9;
 }
 
 .home-page {
@@ -49,7 +49,7 @@
     align-items: center;
     width: 100%;
     height: 80px;
-    background: #10432F;
+    background: var(--brand-900);
     border-bottom: none;
 
     position: fixed;
@@ -115,7 +115,7 @@
     padding: 9px 17px;
     color: black;
     background: white;
-    border: 1px solid green;
+    border: 1px solid var(--home-accent);
     border-radius: 4px;
     font-family: inherit;
     font-size: 0.9rem;
@@ -150,7 +150,7 @@
   width: 100%;
   height: 100%;
   padding: 20px;
-  background: rgba(6, 37, 26, 0.62);
+  background: rgba(59, 10, 14, 0.62);
   backdrop-filter: blur(6px);
   justify-content: center;
   align-items: center;
@@ -163,11 +163,11 @@
   border-radius: var(--radius-lg);
   padding: 28px;
   text-align: left;
-  box-shadow: 0 24px 70px rgba(6, 37, 26, 0.28);
+  box-shadow: var(--shadow-md);
 }
 .home-page #logout-btn:hover {
-    background: var(--home-blue);
-    border-color: var(--home-blue);
+    background: var(--home-accent);
+    border-color: var(--home-accent);
 }
 
 .home-page #login-btn[hidden],
@@ -217,16 +217,16 @@ width: 100%;
     background:
         linear-gradient(
             90deg,
-            rgba(12, 20, 17, 0.82) 0%,
-            rgba(12, 20, 17, 0.52) 48%,
-            rgba(12, 20, 17, 0.12) 100%
+            rgba(59, 10, 14, 0.82) 0%,
+            rgba(59, 10, 14, 0.52) 48%,
+            rgba(59, 10, 14, 0.12) 100%
         ),
         linear-gradient(
             0deg,
-            rgba(12, 20, 17, 0.42),
+            rgba(59, 10, 14, 0.42),
             transparent 45%
         ),
-        url("https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=2400&q=85");
+        url("https://images.unsplash.com/photo-1600581808016-6fa27d8742a1?auto=format&fit=crop&w=2000&q=85");
 
     background-size: cover;
     background-position: center;
@@ -347,19 +347,19 @@ width: 100%;
 
 .home-page .hero .btn:hover {
     color: var(--home-white);
-    background: var(--home-blue);
-    border-color: var(--home-blue);
+    background: var(--home-accent);
+    border-color: var(--home-accent);
 }
 
 .home-page .hero .btn-primary {
     color: #ffffff;
-    background: #356c48;
-    border-color: #356c48;
+    background: #a8242b;
+    border-color: #a8242b;
 }
 
 .home-page .hero .btn-primary:hover {
-    background: #285739;
-    border-color: #285739;
+    background: #861b22;
+    border-color: #861b22;
 }
 
 .home-page .hero .btn-secondary {
@@ -479,7 +479,7 @@ width: 100%;
     background: var(--home-white);
     border: 1px solid var(--home-border);
     border-radius: 8px;
-    box-shadow: 0 8px 30px rgba(25, 45, 30, 0.035);
+    box-shadow: 0 8px 30px rgba(59, 10, 14, 0.035);
 
     transition:
         border-color 0.2s ease,
@@ -488,9 +488,9 @@ width: 100%;
 }
 
 .home-page .step-card:hover {
-    transform: translateY(-5px);
-    border-color: #d3dfd5;
-    box-shadow: 0 15px 35px rgba(25, 45, 30, 0.08);
+    transform: none;
+    border-color: #e9c9c7;
+    box-shadow: none;
 }
 
 /* Card headings */
@@ -533,7 +533,7 @@ width: 100%;
 
     margin-top: 8px;
 
-    color: var(--home-blue);
+    color: var(--home-accent);
     font-size: 1rem;
     font-weight: 600;
     text-decoration: none;
@@ -541,7 +541,7 @@ width: 100%;
 }
 
 .home-page .step-link:hover {
-    color: #285739;
+    color: #861b22;
     text-decoration: underline;
 }
 
@@ -559,10 +559,10 @@ width: 100%;
 
 /* About Us heading */
 
-/* Uses the brand green from the palette.
-   It previously said `green` — a raw CSS colour that ignored the theme. */
+/* Uses the brand red from the palette.
+   Using the raw CSS colour keyword bypasses the shared theme. */
 .about h2 {
-    color: var(--green-900);
+    color: var(--brand-900);
     text-align: center;
 }
 
@@ -603,14 +603,7 @@ width: 100%;
     padding: 27px 20px;
 
     color: rgba(255, 255, 255, 0.78);
-    background:
-        linear-gradient(
-            rgba(13, 26, 19, 0.86),
-            rgba(13, 26, 19, 0.94)
-        ),
-        url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=80");
-    background-position: center;
-    background-size: cover;
+    background: var(--brand-950);
     border-top: none;
 
     font-size: 1rem;
@@ -624,7 +617,7 @@ width: 100%;
 
 .home-page a:focus-visible,
 .home-page button:focus-visible {
-    outline: 2px solid var(--home-blue);
+    outline: 2px solid var(--home-accent);
     outline-offset: 4px;
 }
 
@@ -859,7 +852,7 @@ width: 100%;
    ========================================= */
 
 .map-page .site-header {
-    background: #10432F;
+    background: #6e1118;
 }
 
 /* Normal navigation links */
@@ -871,7 +864,7 @@ width: 100%;
     justify-content: center;
     height: 52px;
     padding: 0 15px;
-    color: #e4ece7;
+    color: #f9dedc;
     background: transparent;
     font-family: var(--font-sans);
     font-size: 14px;
@@ -915,7 +908,7 @@ width: 100%;
 
 .map-page #login-btn,
 .map-page #logout-btn {
-    color: #10432F;
+    color: #641117;
     background: #ffffff;
     border: 1px solid #ffffff;
     border-radius: 4px;
@@ -931,7 +924,7 @@ width: 100%;
     align-items: center;
     width: 100%;
     height: 80px;
-    background: #10432F;
+    background: #6e1118;
     border: none;
     box-shadow: none;
     position: fixed;
@@ -991,7 +984,7 @@ width: 100%;
     justify-content: center;
     height: 52px;
     padding: 0 15px;
-    color: #e4ece7;
+    color: #f9dedc;
     background: transparent;
     font-family: var(--font-sans);
     font-size: 0.9rem;
@@ -1041,7 +1034,7 @@ width: 100%;
     justify-content: center;
     height: 38px;
     padding: 9px 17px;
-    color: #10432F;
+    color: #641117;
     background: #ffffff;
     border: 1px solid #ffffff;
     border-radius: 4px;
@@ -1154,7 +1147,7 @@ width: 100%;
     color: white;
 
     border: 1.5px solid rgba(255, 255, 255, 0.8);
-    border-radius: 50px;
+    border-radius: var(--radius-sm);
 
     padding: 7px 14px;
     font-family: inherit;
@@ -1251,12 +1244,13 @@ width: 100%;
     padding: 27px;
 
     background: var(--home-white);
-    border: 3px solid #c5d4c8;
+    border: 3px solid #ead0ce;
     border-radius: 8px;
 }
 .home-page .step-card:hover {
-    transform: translateY(-5px);
-    border-color: #356c48;
+    transform: none;
+    border-color: #a8242b;
+    box-shadow: none;
 }
 .home-page .about h3 {
     margin: 38px auto 20px;
@@ -1307,12 +1301,12 @@ width: 100%;
     padding: 27px;
 
     background: #ffffff;
-    border: 3px solid #c5d4c8;
+    border: 3px solid #ead0ce;
     border-radius: 8px;
 
     text-align: center;
 
-    box-shadow: 0 8px 30px rgba(25, 45, 30, 0.035);
+    box-shadow: 0 8px 30px rgba(59, 10, 14, 0.035);
 
     transition:
         transform 0.2s ease,
@@ -1325,10 +1319,9 @@ width: 100%;
 
 .home-page .about-card:hover,
 .home-page .team-card:hover {
-    transform: translateY(-5px);
-    border-color: #356c48;
-
-    box-shadow: 0 15px 35px rgba(25, 45, 30, 0.08);
+    transform: none;
+    border-color: #a8242b;
+    box-shadow: none;
 }
 
 
@@ -1478,16 +1471,13 @@ width: 100%;
     margin: 0 !important;
 
     background: #ffffff !important;
-    border: 3px solid #c5d4c8 !important;
+    border: 1px solid var(--home-border) !important;
     border-radius: 8px !important;
 
     text-align: center;
 
-    box-shadow: 0 8px 30px rgba(25, 45, 30, 0.035);
-
-    transition: transform 0.2s ease,
-                border-color 0.2s ease,
-                box-shadow 0.2s ease;
+    box-shadow: none;
+    transition: border-color 0.18s ease;
 }
 
 
@@ -1502,7 +1492,7 @@ width: 100%;
     line-height: 1.4 !important;
     letter-spacing: -0.3px;
 
-    color: #171c19;
+    color: #281719;
 
     margin: 0 0 16px !important;
     padding: 0 !important;
@@ -1519,7 +1509,7 @@ width: 100%;
     margin: 0 !important;
     padding: 0;
 
-    color: #606861;
+    color: #78696a;
     font-size: 1rem;
     line-height: 1.75;
 
@@ -1559,9 +1549,9 @@ width: 100%;
 .home-page .about-card:hover,
 .home-page .team-card:hover,
 .home-page .step-card:hover {
-    border-color: #356c48 !important;
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(25, 45, 30, 0.08);
+    border-color: #c9aaa6 !important;
+    transform: none;
+    box-shadow: none;
 }
 
 

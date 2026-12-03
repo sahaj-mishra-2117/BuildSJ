@@ -27,7 +27,7 @@ html {
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: #f5f6f4;
+  background: #f8f6f3;
   font-family: var(--font-sans);
 }
 
@@ -43,7 +43,7 @@ html {
   width: 100%;
   min-height: 0;
   border: 0;
-  background: #e9eee8;
+  background: #f3efec;
 }
 
 .map-main {
@@ -56,7 +56,7 @@ html {
     padding: 9px 17px;
     color: black;
     background: white;
-    border: 1px solid green;
+    border: 1px solid var(--brand-700);
     border-radius: 4px;
     font-family: inherit;
     font-size: 0.9rem;
@@ -68,7 +68,7 @@ html {
 
 .map-page #login-btn:hover,
 .map-page #signup-btn:hover {
-    color: #171c19;
+    color: #281719;
     background: #f4f4f4;
 }
 
@@ -85,8 +85,8 @@ html {
 }
 
 .map-page #logout-btn:hover {
-    background: #285739;
-    border-color: #285739;
+    background: var(--brand-800);
+    border-color: var(--brand-800);
 }
 
 .map-page #login-btn[hidden],
@@ -105,12 +105,10 @@ html {
   padding: 14px 18px;
   color: var(--ink);
   font-family: var(--font-sans);
-  background: rgba(255, 255, 255, 0.96);
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 8px;
-  box-shadow: 0 8px 30px rgba(25, 45, 30, 0.035);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 30px rgba(59, 10, 14, 0.035);
 }
 
 .map-title {
@@ -121,7 +119,7 @@ html {
 
 .map-title h2 {
   margin: 0 0 2px;
-  color: var(--green-900);
+  color: var(--brand-900);
   font-size: 1rem;
 }
 
@@ -138,7 +136,7 @@ html {
   width: 100%;
   height: 100%;
   padding: 20px;
-  background: rgba(6, 37, 26, 0.62);
+  background: rgba(59, 10, 14, 0.62);
   backdrop-filter: blur(6px);
   justify-content: center;
   align-items: center;
@@ -151,7 +149,7 @@ html {
   border-radius: var(--radius-lg);
   padding: 28px;
   text-align: left;
-  box-shadow: 0 24px 70px rgba(6, 37, 26, 0.28);
+  box-shadow: var(--shadow-md);
 }
 /* Push the zoom buttons below the title card so they never overlap */
 .leaflet-top.leaflet-left { top: 110px; }
@@ -164,7 +162,7 @@ html {
 
 .map-legend h2 {
   margin: 0 0 10px;
-  color: var(--green-700);
+  color: var(--brand-700);
   font-family: var(--font-accent);
   font-size: 1rem;
   font-weight: 600;
@@ -193,7 +191,7 @@ html {
   width: 12px;
   height: 12px;
   border-radius: 3px;
-  box-shadow: inset 0 0 0 1px rgba(6, 37, 26, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(59, 10, 14, 0.12);
 }
 
 /* =========================================================
@@ -237,11 +235,11 @@ html {
 
 .buildsj-address-suggestion:hover,
 .buildsj-address-suggestion:focus {
-  background: #e8f1eb;
+  background: var(--brand-50);
 }
 .leaflet-container {
   font-family: var(--font-sans);
-  background: #eef2ef;
+  background: #f6efed;
 }
 
 .leaflet-control-zoom,
@@ -262,9 +260,9 @@ html {
   min-height: 44px;
   padding: 5px 10px 5px 8px;
   background: #fff !important;
-  border: 1px solid rgba(20, 67, 47, 0.18) !important;
+  border: 1px solid rgba(134, 27, 34, 0.18) !important;
   border-radius: 12px !important;
-  box-shadow: 0 6px 18px rgba(6, 37, 26, 0.14) !important;
+  box-shadow: 0 6px 18px rgba(59, 10, 14, 0.14) !important;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -272,7 +270,7 @@ html {
   border-color: rgba(23, 28, 25, 0.3) !important;
   box-shadow:
     0 0 0 2px rgba(23, 28, 25, 0.08),
-    0 8px 22px rgba(6, 37, 26, 0.16) !important;
+    0 8px 22px rgba(59, 10, 14, 0.16) !important;
 }
 
 .leaflet-control-geocoder-icon {
@@ -280,18 +278,18 @@ html {
   width: 32px !important;
   height: 32px !important;
   margin: 0 !important;
-  background-color: var(--green-50) !important;
+  background-color: var(--brand-50) !important;
   border: 0 !important;
   border-radius: 50% !important;
   transition: background-color 0.2s ease;
 }
 
 .leaflet-control-geocoder-icon:hover {
-  background-color: var(--green-100) !important;
+  background-color: var(--brand-100) !important;
 }
 
 .leaflet-control-geocoder-icon:focus-visible {
-  outline: 2px solid var(--green-600);
+  outline: 2px solid var(--brand-600);
   outline-offset: 2px;
 }
 
@@ -311,13 +309,13 @@ html {
 }
 
 .leaflet-control-zoom a {
-  color: var(--green-800) !important;
+  color: var(--brand-800) !important;
   background: #fff !important;
 }
 
 .leaflet-control-zoom a:hover {
-  color: var(--green-700) !important;
-  background: var(--green-50) !important;
+  color: var(--brand-700) !important;
+  background: var(--brand-50) !important;
 }
 
 .leaflet-bar a,
@@ -330,8 +328,8 @@ html {
   min-width: 200px;
   padding: 10px 12px !important;
   color: var(--ink-soft) !important;
-  border: 2px solid var(--green-700) !important;
-  box-shadow: var(--shadow-md) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow-sm) !important;
   font-size: 1rem;
 }
 
@@ -339,7 +337,7 @@ html {
   content: "Map layers";
   display: block;
   margin-bottom: 6px;
-  color: var(--green-800);
+  color: var(--brand-800);
   font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 700;
@@ -371,12 +369,12 @@ html {
 }
 
 .leaflet-control-geocoder input:focus-visible {
-  outline: 2px solid var(--green-700);
+  outline: 2px solid var(--brand-700);
   outline-offset: 2px;
 }
 
 .leaflet-control-geocoder input::placeholder {
-  color: #748078;
+  color: #78696a;
   opacity: 1;
 }
 
@@ -394,8 +392,8 @@ html {
   place-items: center;
   border: 2px solid #ffffff;
   border-radius: 50%;
-  background: #4935b5;
-  box-shadow: 0 3px 10px rgba(6, 37, 26, 0.4);
+  background: #354a5e;
+  box-shadow: 0 2px 6px rgba(40, 23, 25, 0.24);
 }
 
 .buildsj-home-marker svg {
@@ -415,7 +413,7 @@ html {
 }
 
 .buildsj-home-confirmation::backdrop {
-  background: rgba(6, 37, 26, 0.62);
+  background: rgba(59, 10, 14, 0.62);
   backdrop-filter: blur(4px);
 }
 
@@ -425,7 +423,7 @@ html {
 
 .buildsj-home-confirmation-eyebrow {
   margin: 0 0 4px;
-  color: var(--green-700);
+  color: var(--brand-700);
   font-family: var(--font-accent);
   font-size: 1rem;
   font-weight: 600;
@@ -435,7 +433,7 @@ html {
 
 .buildsj-home-confirmation h2 {
   margin: 0 0 8px;
-  color: var(--green-950);
+  color: var(--brand-950);
   font-family: var(--font-serif);
   font-size: 1.4rem;
   font-weight: 400;
@@ -465,17 +463,17 @@ html {
 
 .buildsj-home-cancel {
   background: #ffffff;
-  color: var(--green-900);
+  color: var(--brand-900);
 }
 
 .buildsj-home-save {
-  background: var(--green-900);
+  background: var(--brand-900);
   color: #ffffff;
-  border-color: var(--green-900) !important;
+  border-color: var(--brand-900) !important;
 }
 
 .buildsj-home-confirmation-actions button:focus-visible {
-  outline: 3px solid var(--green-700);
+  outline: 3px solid var(--brand-700);
   outline-offset: 2px;
 }
 
@@ -485,13 +483,13 @@ html {
   background: rgba(255, 255, 255, 0.82) !important;
 }
 
-.leaflet-control-attribution a { color: var(--green-700) !important; }
+.leaflet-control-attribution a { color: var(--brand-700) !important; }
 
 .leaflet-control-scale-line {
-  color: var(--green-900);
+  color: var(--brand-900);
   font-size: 0.9rem;
   background: rgba(255, 255, 255, 0.8);
-  border-color: var(--green-700);
+  border-color: var(--brand-700);
 }
 
 /* Tooltips: fire hazard level + neighborhood name */
@@ -506,7 +504,7 @@ html {
 
 .leaflet-tooltip th {
   padding-right: 8px;
-  color: var(--green-700);
+  color: var(--brand-700);
   font-weight: 600;
   text-align: left;
 }
@@ -551,7 +549,7 @@ html {
     width: 100%;
     height: 80px;
     min-height: 80px;
-    background: #10432F;
+    background: #6e1118;
     border: none;
     box-shadow: none;
     position: relative;
@@ -611,7 +609,7 @@ html {
     justify-content: center;
     height: 52px;
     padding: 0 15px;
-    color: #e4ece7;
+    color: #f9dedc;
     background: transparent;
     font-family: var(--font-sans);
     font-size: 0.9rem;
@@ -661,7 +659,7 @@ html {
     justify-content: center;
     height: 38px;
     padding: 9px 17px;
-    color: #10432F;
+    color: #641117;
     background: #ffffff;
     border: 1px solid #ffffff;
     border-radius: 4px;
@@ -680,7 +678,7 @@ html {
 .map-page .site-header #login-btn:hover,
 .map-page .site-header #signup-btn:hover,
 .map-page .site-header #logout-btn:hover {
-    color: #171c19;
+    color: #281719;
     background: #f4f4f4;
     border-color: #f4f4f4;
 }
@@ -766,7 +764,7 @@ html {
     color: white;
 
     border: 1.5px solid rgba(255, 255, 255, 0.8);
-    border-radius: 50px;
+    border-radius: var(--radius-sm);
 
     padding: 7px 14px;
     font-family: inherit;
@@ -793,8 +791,8 @@ html {
     display: inline-grid;
     place-items: center;
     border-radius: 50%;
-    background: #e0e5e3;
-    color: #10432f;
+    background: #f3efec;
+    color: #641117;
     font-size: 13px;
     font-weight: 800;
     line-height: 1;

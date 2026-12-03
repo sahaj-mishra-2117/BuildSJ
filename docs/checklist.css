@@ -9,13 +9,13 @@
    ========================================================= */
 
 :root {
-    --tesla-blue: #356c48;
-    --ink: #171c19;
-    --body-text: #4c554e;
-    --muted: #69736b;
+    --checklist-accent: #a8242b;
+    --ink: #281719;
+    --body-text: #514043;
+    --muted: #78696a;
     --white: #ffffff;
-    --light-gray: #f5f6f4;
-    --border: #e7ebe5;
+    --light-gray: #f8f6f3;
+    --border: #eadcdb;
 }
 
 html {
@@ -53,7 +53,7 @@ body.checklist-page {
     align-items: center;
     width: 100%;
     height: 80px;
-    background: #10432F;
+    background: var(--brand-900);
     border-bottom: none;
 
     position: fixed;
@@ -139,14 +139,14 @@ body.checklist-page {
 }
 
 .checklist-page .nav-action:hover {
-    background: var(--tesla-blue);
+    background: var(--checklist-accent);
 }
 
 .checklist-page #login-btn,
 .checklist-page #signup-btn,
 .checklist-page #logout-btn {
     padding: 9px 17px;
-    color: #10432F;
+    color: #641117;
     background: var(--white);
     border: 1px solid var(--white);
     border-radius: 4px;
@@ -171,7 +171,7 @@ body.checklist-page {
   width: 100%;
   height: 100%;
   padding: 20px;
-  background: rgba(6, 37, 26, 0.62);
+  background: rgba(59, 10, 14, 0.62);
   backdrop-filter: blur(6px);
   justify-content: center;
   align-items: center;
@@ -184,7 +184,7 @@ body.checklist-page {
   border-radius: var(--radius-lg);
   padding: 28px;
   text-align: left;
-  box-shadow: 0 24px 70px rgba(6, 37, 26, 0.28);
+  box-shadow: var(--shadow-md);
 }
 
 /* =========================================================
@@ -204,16 +204,16 @@ body.checklist-page {
     background:
         linear-gradient(
             90deg,
-            rgba(12, 20, 17, 0.82) 0%,
-            rgba(12, 20, 17, 0.52) 48%,
-            rgba(12, 20, 17, 0.12) 100%
+            rgba(59, 10, 14, 0.82) 0%,
+            rgba(59, 10, 14, 0.52) 48%,
+            rgba(59, 10, 14, 0.12) 100%
         ),
         linear-gradient(
             0deg,
-            rgba(12, 20, 17, 0.42),
+            rgba(59, 10, 14, 0.42),
             transparent 45%
         ),
-        url("https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=2400&q=85");
+        url("https://images.unsplash.com/photo-1624638764471-cffef5035746?auto=format&fit=crop&w=2000&q=85");
 
     background-size: cover;
     background-position: center;
@@ -257,8 +257,8 @@ body.checklist-page {
     min-width: 190px;
     padding: 13px 22px;
     color: #ffffff;
-    background: #356c48;
-    border: 1px solid #356c48;
+    background: #a8242b;
+    border: 1px solid #a8242b;
     border-radius: 3px;
     font-size: 1rem;
     font-weight: 600;
@@ -267,8 +267,8 @@ body.checklist-page {
 
 .checklist-page .hero-button:hover {
     color: #ffffff;
-    background: #285739;
-    border-color: #285739;
+    background: #861b22;
+    border-color: #861b22;
 }
 
 .checklist-page .hero-button span {
@@ -309,7 +309,7 @@ body.checklist-page {
 
 .checklist-page .progress-panel .eyebrow {
     margin-bottom: 12px;
-    color: var(--tesla-blue);
+    color: var(--checklist-accent);
 }
 
 .checklist-page .progress-panel h2 {
@@ -363,7 +363,7 @@ body.checklist-page {
 
 .checklist-page .neighborhood-count-panel .eyebrow {
     margin: 0 0 12px;
-    color: var(--tesla-blue);
+    color: var(--checklist-accent);
 }
 
 .checklist-page .neighborhood-count-panel h2 {
@@ -448,7 +448,7 @@ body.checklist-page {
     position: relative;
     height: 10px;
     overflow: hidden;
-    background: #eef1ec;
+    background: #f6efed;
     border-radius: 20px;
 }
  
@@ -457,7 +457,7 @@ body.checklist-page {
     width: var(--bar, 0%);
     height: 100%;
     min-width: 7px;
-    background: var(--tesla-blue);
+    background: var(--checklist-accent);
     border-radius: inherit;
     transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -486,12 +486,12 @@ body.checklist-page {
     background: #ffffff;
     border: 1px solid var(--border);
     border-radius: 8px;
-    box-shadow: 0 8px 30px rgba(20, 40, 25, 0.035);
+    box-shadow: 0 8px 30px rgba(59, 10, 14, 0.035);
 }
 
 .checklist-page .checklist-address-panel .eyebrow {
     margin: 0 0 8px;
-    color: var(--tesla-blue);
+    color: var(--checklist-accent);
     font-size: 1rem;
     font-weight: 600;
     letter-spacing: 0.1em;
@@ -543,8 +543,8 @@ body.checklist-page {
     flex: 0 0 auto;
     padding: 0 15px;
     color: var(--white);
-    background: var(--tesla-blue);
-    border: 1px solid var(--tesla-blue);
+    background: var(--checklist-accent);
+    border: 1px solid var(--checklist-accent);
     border-radius: 4px;
     font: inherit;
     font-weight: 600;
@@ -592,7 +592,7 @@ body.checklist-page {
 }
 
 .checklist-page .checklist-address-option small {
-    color: var(--tesla-blue);
+    color: var(--checklist-accent);
     font-size: 0.9rem;
 }
 
@@ -637,12 +637,12 @@ body.checklist-page {
     -webkit-appearance: none;
     border: 0;
     border-radius: 20px;
-    background: #e7ebe5;
-    --fill: var(--tesla-blue);
+    background: #eadcdb;
+    --fill: var(--checklist-accent);
 }
 
 .checklist-page progress::-webkit-progress-bar {
-    background: #e7ebe5;
+    background: #eadcdb;
     border-radius: 20px;
 }
 
@@ -662,7 +662,7 @@ body.checklist-page {
 .checklist-page progress.halfway-past,
 .checklist-page progress.almost-done,
 .checklist-page progress.complete {
-    --fill: var(--tesla-blue);
+    --fill: var(--checklist-accent);
 }
 
 
@@ -691,7 +691,7 @@ body.checklist-page {
 
 .checklist-page .section-heading .eyebrow {
     margin-bottom: 10px;
-    color: var(--tesla-blue);
+    color: var(--checklist-accent);
 }
 
 .checklist-page .section-heading h2 {
@@ -748,12 +748,12 @@ body.checklist-page {
 }
 
 .checklist-page .checklist-tab[aria-selected="true"] {
-    border-bottom-color: var(--tesla-blue);
+    border-bottom-color: var(--checklist-accent);
     font-weight: 600;
 }
 
 .checklist-page .checklist-tab:focus-visible {
-    outline: 2px solid var(--tesla-blue);
+    outline: 2px solid var(--checklist-accent);
     outline-offset: 3px;
 }
 
@@ -791,8 +791,9 @@ body.checklist-page {
 .checklist-page .checklist-note {
     margin: 26px 0 0;
     padding: 14px 18px;
-    background: #f1f5f1;
-    border-left: 3px solid var(--tesla-blue);
+    background: #f8f6f3;
+    border: 1px solid var(--border);
+    border-radius: 4px;
     color: var(--ink);
     font-size: 0.95rem;
     line-height: 1.55;
@@ -806,12 +807,12 @@ body.checklist-page {
 }
 
 .checklist-page .checklist-source a {
-    color: var(--tesla-blue);
+    color: var(--checklist-accent);
     text-decoration: underline;
 }
 
 .checklist-page .checklist-source a:hover {
-    color: #285739;
+    color: #861b22;
 }
 
 .checklist-page .checklist-tab-panel[hidden] {
@@ -836,20 +837,20 @@ body.checklist-page {
     padding: 15px 5px;
     background: transparent;
     border: none;
-    border-bottom: 1px solid #e7ebe5;
+    border-bottom: 1px solid #eadcdb;
     border-radius: 0;
     transition: background 0.2s ease;
 }
 
 .checklist-page .checklist-item:hover {
-    background: #f5f6f4;
+    background: var(--light-gray);
 }
 
 .checklist-page .checklist-item input[type="checkbox"] {
     width: 18px;
     height: 18px;
     margin: 2px 0 0;
-    accent-color: var(--tesla-blue);
+    accent-color: var(--checklist-accent);
     cursor: pointer;
 }
 
@@ -868,7 +869,7 @@ body.checklist-page {
    ========================================================= */
 
 .checklist-page .checklist-item:has(input:checked) {
-    background: #f1f5f1;
+    background: #fff1ef;
 }
 
 .checklist-page .checklist-item:has(input:checked) label {
@@ -878,7 +879,7 @@ body.checklist-page {
 }
 
 .checklist-page .checklist-item:has(input:checked) .item-note {
-    color: #a9b1aa;
+    color: #a89d9e;
     text-decoration: none;
 }
 
@@ -920,8 +921,8 @@ body.checklist-page {
     min-width: 230px;
     padding: 13px 22px;
     color: var(--white);
-    background: var(--tesla-blue);
-    border: 1px solid var(--tesla-blue);
+    background: var(--checklist-accent);
+    border: 1px solid var(--checklist-accent);
     border-radius: 4px;
     font-size: 1rem;
     font-weight: 600;
@@ -929,8 +930,8 @@ body.checklist-page {
 }
 
 .checklist-page .bottom-button:hover {
-    background: #285739;
-    border-color: #285739;
+    background: #861b22;
+    border-color: #861b22;
 }
 
 .checklist-page button.bottom-button {
@@ -965,15 +966,7 @@ body.checklist-page {
     padding: 27px 20px;
 
     color: rgba(255, 255, 255, 0.78);
-    background:
-        linear-gradient(
-            rgba(13, 26, 19, 0.86),
-            rgba(13, 26, 19, 0.94)
-        ),
-        url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=80");
-
-    background-position: center;
-    background-size: cover;
+    background: var(--brand-950);
     border-top: none;
 
     font-size: 1rem;
@@ -995,7 +988,7 @@ body.checklist-page {
 
 .checklist-page a:focus-visible,
 .checklist-page input:focus-visible {
-    outline: 2px solid var(--tesla-blue);
+    outline: 2px solid var(--checklist-accent);
     outline-offset: 4px;
 }
 
@@ -1182,7 +1175,7 @@ body.checklist-page {
     align-items: center;
     width: 100%;
     height: 80px;
-    background: #10432F;
+    background: #6e1118;
     border: none;
     box-shadow: none;
     position: fixed;
@@ -1243,7 +1236,7 @@ body.checklist-page {
     justify-content: center;
     height: 52px;
     padding: 0 15px;
-    color: #e4ece7;
+    color: #f9dedc;
     background: transparent;
     font-family: var(--font-sans);
     font-size: 0.9rem;
@@ -1293,7 +1286,7 @@ body.checklist-page {
     justify-content: center;
     height: 38px;
     padding: 9px 17px;
-    color: #10432F;
+    color: #641117;
     background: #ffffff;
     border: 1px solid #ffffff;
     border-radius: 4px;
@@ -1419,7 +1412,7 @@ body.checklist-page {
 .congrats-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(6, 37, 26, 0.62);
+    background: rgba(59, 10, 14, 0.62);
     backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
@@ -1441,17 +1434,12 @@ body.checklist-page {
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     text-align: center;
-    box-shadow: 0 24px 70px rgba(6, 37, 26, 0.28);
-    animation: congratsPop 0.5s ease-out;
-}
-
-.congrats-icon {
-    font-size: 55px;
-    margin-bottom: 15px;
+    box-shadow: var(--shadow-md);
+    animation: congratsPop 0.18s ease-out;
 }
 
 .congrats-box h2 {
-    color: var(--green-950);
+    color: var(--brand-950);
     font-family: var(--font-serif);
     font-size: 32px;
     font-weight: 400;
@@ -1466,9 +1454,9 @@ body.checklist-page {
 }
 
 .congrats-close {
-    background: var(--green-900);
+    background: var(--brand-900);
     color: white;
-    border: 1px solid var(--green-900);
+    border: 1px solid var(--brand-900);
     border-radius: var(--radius-sm);
     padding: 12px 35px;
     font-size: 15px;
@@ -1478,8 +1466,8 @@ body.checklist-page {
 }
 
 .congrats-close:hover {
-    background: var(--green-700);
-    border-color: var(--green-700);
+    background: var(--brand-700);
+    border-color: var(--brand-700);
 }
 
 /* Popup animation */
@@ -1487,40 +1475,12 @@ body.checklist-page {
 @keyframes congratsPop {
     0% {
         opacity: 0;
-        transform: scale(0.5);
-    }
-
-    70% {
-        transform: scale(1.05);
+        transform: scale(0.98);
     }
 
     100% {
         opacity: 1;
         transform: scale(1);
-    }
-}
-
-/* Falling confetti */
-
-.confetti-piece {
-    position: fixed;
-    top: -20px;
-    width: 10px;
-    height: 15px;
-    pointer-events: none;
-    z-index: 10000;
-    animation: confettiFall 3s linear forwards;
-}
-
-@keyframes confettiFall {
-    0% {
-        transform: translateY(-20px) rotate(0deg);
-        opacity: 1;
-    }
-
-    100% {
-        transform: translateY(110vh) rotate(720deg);
-        opacity: 0;
     }
 }
 
@@ -1539,10 +1499,6 @@ body.checklist-page {
         font-size: 14px;
     }
 
-    .congrats-icon {
-        margin-bottom: 10px;
-        font-size: 40px;
-    }
 }
 
 /* Accessibility */
@@ -1552,9 +1508,6 @@ body.checklist-page {
         animation: none;
     }
 
-    .confetti-piece {
-        display: none;
-    }
 }
 /* =========================================
    ACCOUNT BUTTON
@@ -1570,7 +1523,7 @@ body.checklist-page {
     color: white;
 
     border: 1.5px solid rgba(255, 255, 255, 0.8);
-    border-radius: 50px;
+    border-radius: var(--radius-sm);
 
     padding: 7px 14px;
     font-family: inherit;

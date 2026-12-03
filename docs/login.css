@@ -15,8 +15,8 @@
 }
 
 :root {
-  --ink: #10241b;
-  --ink-dim: #6b7d73;
+  --ink: #281719;
+  --ink-dim: #78696a;
   --sans: var(--font-sans);
   --serif: var(--font-serif);
 }
@@ -27,7 +27,7 @@ html {
 
 body {
   font-family: var(--sans);
-  background: var(--page, #f2f6f3);
+  background: var(--page, #f8f6f3);
   color: var(--ink);
   min-height: 100vh;
   display: flex;
@@ -53,9 +53,7 @@ body {
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 82% 18%, rgba(34, 168, 107, 0.16), transparent 28%),
-    linear-gradient(135deg, #06251a 0%, #0f5138 58%, #146c46 100%);
+  background: var(--brand-950);
 }
 
 .bg-media {
@@ -68,9 +66,7 @@ body {
 .bg-overlay {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgba(6, 37, 26, 0.26), transparent 65%),
-    radial-gradient(circle at 20% 75%, rgba(215, 235, 223, 0.10), transparent 32%);
+  background: rgba(0, 0, 0, 0.12);
 }
 
 @keyframes drift {
@@ -105,12 +101,12 @@ body {
   font-weight: 600;
   letter-spacing: 0.08em;
 
-  background: linear-gradient(180deg, rgba(6, 37, 26, 0.92), rgba(6, 37, 26, 0.72));
+  background: var(--brand-950);
   border-bottom: 1px solid rgba(255, 255, 255, 0.10);
 }
 
 .site-nav a {
-  color: var(--ink);
+  color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
 }
 
@@ -139,7 +135,7 @@ body {
 
 .back-home:hover {
   background: #fff;
-  color: #14201a !important;
+  color: #281719 !important;
 }
 
 
@@ -169,7 +165,7 @@ h1 {
   margin-top: 14px;
   margin-bottom: 18px;
 
-  color: #f4f6f3;
+  color: #fff7f6;
   text-align: center;
 }
 
@@ -182,7 +178,7 @@ h1 {
   line-height: 1.65;
   text-align: center;
 
-  color: rgba(244, 246, 243, 0.78);
+  color: rgba(255, 247, 246, 0.82);
 }
 
 
@@ -199,14 +195,14 @@ h1 {
   flex-direction: column;
 
   background: #ffffff;
-  border: 1px solid #dbe5df;
-  border-radius: 20px;
-  box-shadow: 0 24px 70px rgba(6, 37, 26, 0.28);
+  border: 1px solid #eadcdb;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .auth-switch {
   margin: 24px 20px 34px;
-  color: rgba(244, 246, 243, 0.78);
+  color: rgba(255, 247, 246, 0.82);
   font-size: 16px;
   text-align: center;
 }
@@ -242,7 +238,7 @@ h1 {
 }
 
 .auth-field label {
-  color: #14201a;
+  color: #281719;
   font-size: 14px;
   font-weight: 600;
 }
@@ -258,11 +254,11 @@ h1 {
 
   font-family: var(--sans);
   font-size: 16px;
-  color: #14201a;
+  color: #281719;
 
-  background: #f1f8f4;
+  background: #fff1ef;
 
-  border: 1px solid #dbe5df;
+  border: 1px solid #eadcdb;
   border-radius: 8px;
 }
 
@@ -271,7 +267,7 @@ h1 {
 }
 
 #auth-form input:focus-visible {
-  outline: 3px solid #146c46;
+  outline: 3px solid #c83437;
   outline-offset: 2px;
 }
 
@@ -288,10 +284,10 @@ h1 {
   font-size: 16px;
   font-weight: 600;
 
-  background-color: #0a3b2a;
+  background-color: #641117;
   color: #ffffff;
 
-  border: 1px solid #0a3b2a;
+  border: 1px solid #641117;
   border-radius: 8px;
 
   cursor: pointer;
@@ -302,13 +298,13 @@ h1 {
 }
 
 #email-form button[type="submit"]:hover {
-  background-color: #146c46;
-  border-color: #146c46;
+  background-color: #a8242b;
+  border-color: #a8242b;
   color: #fff;
 }
 
 #email-form button[type="submit"]:focus-visible {
-  outline: 3px solid #146c46;
+  outline: 3px solid #c83437;
   outline-offset: 3px;
 }
 
@@ -329,9 +325,9 @@ h1 {
   position: relative;
 
   background-color: #ffffff;
-  color: #14201a;
+  color: #281719;
 
-  border: 1px solid #dbe5df;
+  border: 1px solid #eadcdb;
   border-radius: 8px;
 
   font-family: var(--sans);
@@ -354,13 +350,13 @@ h1 {
 }
 
 .oauth-btn:hover {
-  background-color: #f1f8f4;
-  border-color: #22a86b;
-  color: #10241b;
+  background-color: #fff1ef;
+  border-color: #e34f45;
+  color: #281719;
 }
 
 .oauth-btn:focus-visible {
-  outline: 3px solid #146c46;
+  outline: 3px solid #c83437;
   outline-offset: 3px;
 }
 
@@ -381,7 +377,7 @@ h1 {
   letter-spacing: 0.16em;
   text-transform: uppercase;
 
-  color: #6b7d73;
+  color: #78696a;
 }
 
 .divider::before,
@@ -389,7 +385,7 @@ h1 {
   content: "";
   flex: 1;
   height: 1px;
-  background: #dbe5df;
+  background: #eadcdb;
 }
 
 
@@ -531,7 +527,7 @@ h1 {
   padding: 14px 28px;
 
   background: rgba(255, 255, 255, 0.92);
-  color: #14201a;
+  color: #281719;
 
   font-weight: 600;
   font-size: 16px;
@@ -590,7 +586,7 @@ h1 {
   text-transform: uppercase;
 
   color: var(--ink-dim);
-  background: #0b1411;
+  background: #2b1114;
 }
 
 
@@ -671,7 +667,7 @@ body {
     width: 100%;
 }
 .site-footer {
-    background: #08291D;
+    background: var(--brand-950);
     color: #ffffff;
 }
 

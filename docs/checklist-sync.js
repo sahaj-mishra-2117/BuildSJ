@@ -11,22 +11,6 @@ function showCongratulations() {
     previousFocus = document.activeElement;
     popup.hidden = false;
     popup.querySelector(".congrats-close").focus();
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const colors = ["#10432F", "#209c70", "#ffffff", "#FFD700", "#3e6ae1", "#FF6B6B"];
-
-    for (let i = 0; i < 100; i++) {
-        const confetti = document.createElement("div");
-        confetti.className = "confetti-piece";
-        confetti.setAttribute("aria-hidden", "true");
-        confetti.style.left = `${Math.random() * 100}vw`;
-        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        confetti.style.animationDelay = `${Math.random() * 1.5}s`;
-        confetti.style.animationDuration = `${2 + Math.random() * 2}s`;
-        document.body.appendChild(confetti);
-        setTimeout(() => confetti.remove(), 6000);
-    }
 }
 
 function closeCongratulations() {
@@ -34,8 +18,6 @@ function closeCongratulations() {
     if (!popup) return;
 
     popup.hidden = true;
-    document.querySelectorAll(".confetti-piece").forEach(piece => piece.remove());
-
     const submitButton = document.getElementById("submit-checklist");
     if (previousFocus && !previousFocus.disabled) {
         previousFocus.focus();
