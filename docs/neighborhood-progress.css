@@ -13,7 +13,34 @@
 
 .checklist-page .neighborhood-count-panel {
     width: 100%;
-    margin-top: 48px;
+    margin-top: 64px;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: clamp(30px, 5vw, 52px);
+}
+
+.checklist-page .neighborhood-count-summary {
+    margin-bottom: 26px;
+}
+
+.checklist-page .neighborhood-count-summary strong {
+    font-size: clamp(3rem, 8vw, 5rem);
+}
+
+.checklist-page .neighborhood-chart {
+    gap: 16px;
+}
+
+.checklist-page .neighborhood-chart-name {
+    font-size: 1.05rem;
+}
+
+.checklist-page .neighborhood-chart-value {
+    font-size: 1.15rem;
+}
+
+.checklist-page .neighborhood-chart-track {
+    height: 11px;
 }
 
 .neighborhood-count-intro .eyebrow {

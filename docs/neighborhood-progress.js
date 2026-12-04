@@ -112,14 +112,18 @@
         );
 
         const completedTotal = entries.reduce((sum, entry) => sum + entry.completed, 0);
-        total.textContent = String(completedTotal);
-        summary.textContent =
-            `checklists completed across ${entries.length} ` +
-            `${entries.length === 1 ? "neighborhood" : "neighborhoods"}`;
+        if (total) total.textContent = String(completedTotal);
+        if (summary) {
+            summary.textContent =
+                `checklists completed across ${entries.length} ` +
+                `${entries.length === 1 ? "neighborhood" : "neighborhoods"}`;
+        }
 
         if (!entries.length) {
-            status.textContent =
-                "Finish all 24 items and save your address to put your neighborhood on the board.";
+            if (status) {
+                status.textContent =
+                    "Finish all 24 items and save your address to put your neighborhood on the board.";
+            }
             renderPersonalStatus(panel, entries, context);
             return;
         }
@@ -192,8 +196,10 @@
         });
 
         chart.hidden = false;
-        status.textContent =
-            "Only completed checklists count. Names aren't shown.";
+        if (status) {
+            status.textContent =
+                "Only completed checklists count. Names aren't shown.";
+        }
         renderPersonalStatus(panel, entries, context);
     }
 
@@ -210,14 +216,21 @@
         } catch (error) {
             console.error("Could not load neighborhood completion totals:", error.message || error);
             panels.forEach(panel => {
-                panel.querySelector("[data-neighborhood-total]").textContent = "—";
-                panel.querySelector("[data-neighborhood-summary]").textContent =
-                    "We couldn't load the neighborhood totals just now.";
-                panel.querySelector("[data-neighborhood-status]").textContent =
-                    "Refresh the page to try again.";
-                panel.querySelector("[data-neighborhood-list]").replaceChildren();
-                panel.querySelector("[data-neighborhood-chart]").hidden = true;
+                const total = panel.querySelector("[data-neighborhood-total]");
+                const summary = panel.querySelector("[data-neighborhood-summary]");
+                const status = panel.querySelector("[data-neighborhood-status]");
+                const list = panel.querySelector("[data-neighborhood-list]");
+                const chart = panel.querySelector("[data-neighborhood-chart]");
                 const personal = panel.querySelector("[data-neighborhood-personal]");
+
+                if (total) total.textContent = "—";
+                if (summary) {
+                    summary.textContent =
+                        "We couldn't load the neighborhood totals just now.";
+                }
+                if (status) status.textContent = "Refresh the page to try again.";
+                if (list) list.replaceChildren();
+                if (chart) chart.hidden = true;
                 if (personal) {
                     personal.hidden = true;
                     personal.textContent = "";
