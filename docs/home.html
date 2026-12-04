@@ -23,7 +23,7 @@
           href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Prata&display=swap">
 
     <link rel="stylesheet" href="theme.css">
-    <link rel="stylesheet" href="home.css?v=2">
+    <link rel="stylesheet" href="home.css?v=4">
     <link rel="stylesheet" href="neighborhood-progress.css?v=2">
 
 </head>
@@ -260,14 +260,10 @@
 
         <section class="hero">
 
-            <p class="eyebrow">
-                San Jose &middot; District 10
-            </p>
-
             <div class="hi">
 
                 <h1>
-                    Prepare before it happens. 
+                    Prepare before it happens.
                 </h1>
 
                 <div style="display: flex; justify-content: flex-end;">
@@ -285,12 +281,12 @@
 
                 <a href="checklist.html"
                    class="btn btn-primary">
-                    Get Prepared
+                    Start the 24-item checklist
                 </a>
 
                 <a href="index.html"
                    class="btn btn-secondary">
-                    View Emergency Map
+                    Check the hazard map
                 </a>
 
             </div>
@@ -300,14 +296,13 @@
         <section class="neighborhood-count-panel" data-neighborhood-progress
                  aria-labelledby="home-neighborhood-count-heading">
             <div class="neighborhood-count-intro">
-                <p class="eyebrow">District 10 community goal</p>
-                <h2 id="home-neighborhood-count-heading">Preparedness is a neighborhood effort.</h2>
+                <p class="home-location-label">San Jose · District 10</p>
+                <h2 id="home-neighborhood-count-heading">Completed neighborhood checklists</h2>
                 <p>
-                    Complete every item and save a preferred address to add one checklist to
-                    your neighborhood's total.
+                    Finish all 24 items and save a preferred address to add your checklist.
                 </p>
                 <a class="neighborhood-count-cta" href="checklist.html#checklist">
-                    Complete your checklist
+                    Finish the checklist
                 </a>
             </div>
             <div class="neighborhood-count-results">
@@ -330,160 +325,88 @@
             </div>
         </section>
 
-        <section class="home-safety-context" aria-label="Local alerts and your home area">
-            <article class="home-context-card home-alert-card" aria-labelledby="home-alerts-heading">
-                <p class="home-context-eyebrow">Official local alerts</p>
-                <h2 id="home-alerts-heading">Make sure evacuation notices can reach you.</h2>
-                <p>
-                    Santa Clara County uses AlertSCC for emergency notifications. Check official
-                    sources for current instructions; Build SJ does not issue alerts.
+        <section class="home-risk-feature" data-home-risk aria-labelledby="home-risk-heading">
+            <div class="home-risk-feature-heading">
+                <h2 id="home-risk-heading">CAL FIRE hazard category near your address</h2>
+            </div>
+            <div class="home-risk-reading">
+                <strong data-home-risk-value aria-live="polite">Not checked</strong>
+                <p data-home-risk-description>
+                    Sign in and save a preferred address to see its mapped category.
                 </p>
-                <div class="home-context-actions">
-                    <a href="https://www.alertscc.org/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="Sign up for AlertSCC (opens in a new tab)">
-                        Sign up for AlertSCC
-                    </a>
-                    <a href="https://www.weather.gov/alerts"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="Check National Weather Service alerts (opens in a new tab)">
-                        Check NWS alerts
-                    </a>
-                </div>
-            </article>
-
-            <article class="home-context-card home-risk-card" data-home-risk
-                     aria-labelledby="home-risk-heading">
-                <p class="home-context-eyebrow">Your saved home area</p>
-                <h2 id="home-risk-heading" data-home-risk-title>Check your mapped hazard area</h2>
-                <p class="home-risk-description" data-home-risk-description aria-live="polite">
-                    Sign in and save a preferred address to see its mapped fire-hazard category.
-                </p>
-                <p class="home-risk-note">
-                    Mapped zones are not live forecasts or evacuation orders. Follow AlertSCC for
-                    current instructions.
-                </p>
-                <div class="home-context-actions">
-                    <a href="index.html">Open the hazard map</a>
-                    <a href="checklist.html#checklist-address-input">Set a preferred address</a>
-                </div>
-            </article>
+            </div>
+            <div class="home-risk-actions">
+                <a href="index.html">View hazard map</a>
+                <a href="checklist.html#checklist-address-input">Set preferred address</a>
+                <p>Map zones are not live fire conditions or evacuation orders.</p>
+            </div>
         </section>
 
-        <!-- ===== TWO COLUMN SECTION ===== -->
+        <section class="home-alert-strip" aria-labelledby="home-alerts-heading">
+            <div>
+                <h2 id="home-alerts-heading">Receive Santa Clara County emergency alerts.</h2>
+                <p>Register with AlertSCC for local emergency notices.</p>
+            </div>
+            <div class="home-alert-actions">
+                <a href="https://www.alertscc.org/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Register for AlertSCC (opens in a new tab)">
+                    Register for AlertSCC
+                </a>
+                <a href="https://www.weather.gov/alerts"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Check National Weather Service alerts (opens in a new tab)">
+                    NWS weather alerts
+                </a>
+            </div>
+        </section>
 
-        <div class="home-content-layout">
+        <section class="home-action-section" aria-labelledby="home-action-heading">
+            <div class="home-action-intro">
+                <h2 id="home-action-heading">Prepare these three things now.</h2>
+            </div>
+            <ol class="home-action-list">
+                <li>
+                    <span class="home-action-number" aria-hidden="true">01</span>
+                    <div>
+                        <h3>Check the hazard zone near your home</h3>
+                        <a href="index.html">Open the District 10 map</a>
+                    </div>
+                </li>
+                <li>
+                    <span class="home-action-number" aria-hidden="true">02</span>
+                    <div>
+                        <h3>Pack essentials and make a household plan</h3>
+                        <a href="checklist.html">Work through the 24 items</a>
+                    </div>
+                </li>
+                <li>
+                    <span class="home-action-number" aria-hidden="true">03</span>
+                    <div>
+                        <h3>Choose meeting points and two ways out</h3>
+                        <a href="information.html">Read evacuation steps</a>
+                    </div>
+                </li>
+            </ol>
+        </section>
 
-
-            <!-- ===== LEFT COLUMN ===== -->
-
-            <section class="panel about">
-
-
-                <!-- ABOUT US CARD -->
-
-                <div class="about-card">
-
-                    <h2>About Us</h2>
-
-                    <p>
-                        BuildSJ is a youth organization in partnership with San Jose's District 10 office and
-                        Councilmember George Casey. We use technology to help neighbors prepare for wildfires
-                        and other emergencies so our community is ready before they happen.
-                    </p>
-
-                </div>
-
-
-                <!-- MEET OUR TEAM CARD -->
-
-                <div class="team-card">
-
-                    <h2>Meet Our Team</h2>
-
-                    <img
-                        src="https://cdn.phototourl.com/anon/2026-11-14-4c704735-63d5-45b9-b36d-662d1230a8ec.jpg"
-                        alt="Build SJ student team">
-
-                </div>
-
-            </section>
-
-
-
-            <!-- ===== RIGHT COLUMN ===== -->
-
-            <section class="step-grid"
-                     aria-label="How to Get Ready">
-
-
-                <!-- KNOW YOUR RISK -->
-
-                <article class="step-card">
-
-                    <h2>Know Your Risk</h2>
-
-                    <p>
-                        Check CalFire's wildfire hazard zones in District 10.
-                    </p>
-
-                    <a href="index.html"
-                       class="step-link">
-                        Open the emergency map
-                    </a>
-
-                </article>
-
-
-                <!-- MAKE A PLAN -->
-
-                <article class="step-card">
-
-                    <h2>Make a Plan</h2>
-
-                    <p>
-                        Pick meeting points, evacuation routes, and how to reach each other.
-                    </p>
-
-                    <a href="checklist.html"
-                       class="step-link">
-                        Review the checklist
-                    </a>
-
-                    <a href="https://www.sanjoseca.gov/your-government/departments-offices/office-of-the-city-manager/emergency-management"
-                       class="step-link">
-                        San Jose emergency management
-                    </a>
-
-                </article>
-
-
-                <!-- CONTACT US -->
-
-                <article class="step-card">
-
-                    <h2>Contact Us</h2>
-
-                    <p>
-                        Questions about this site or its preparedness resources? Reach out to our team.
-                    </p>
-
-                    <a 
-                    href="https://mail.google.com/mail/?view=cm&fs=1&to=buildsj2026@gmail.com"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="step-link"
-                       aria-label="Email Build SJ (opens in a new tab)">
-                        Email Build SJ
-                    </a>
-
-                </article>
-
-            </section>
-
-        </div>
+        <section class="home-project-feature" aria-labelledby="home-project-heading">
+            <img
+                src="https://cdn.phototourl.com/anon/2026-11-14-4c704735-63d5-45b9-b36d-662d1230a8ec.jpg"
+                alt="Build SJ student team">
+            <div class="home-project-copy">
+                <h2 id="home-project-heading">Built by local students.</h2>
+                <p>Build SJ is a youth organization in partnership with San Jose's District 10 office and Councilmember George Casey.</p>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=buildsj2026@gmail.com"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Email Build SJ (opens in a new tab)">
+                    Email Build SJ
+                </a>
+            </div>
+        </section>
 
     </main>
 
@@ -504,7 +427,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script src="supabase-client.js"></script>
-    <script src="neighborhood-progress.js?v=2"></script>
+    <script src="neighborhood-progress.js?v=3"></script>
 
     <script src="address-lookup.js"></script>
     <script src="address-storage.js?v=2"></script>

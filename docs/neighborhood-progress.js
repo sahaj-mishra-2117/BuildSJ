@@ -40,25 +40,25 @@
         const panel = document.querySelector("[data-home-risk]");
         if (!panel) return;
 
-        const title = panel.querySelector("[data-home-risk-title]");
+        const category = panel.querySelector("[data-home-risk-value]");
         const description = panel.querySelector("[data-home-risk-description]");
 
         if (!context.available) {
-            title.textContent = "Home-area information unavailable";
+            category.textContent = "Unavailable";
             description.textContent =
-                "We couldn't load your saved home-area information. Open the map to check it directly.";
+                "We couldn't load your saved category. Check the map directly.";
         } else if (!context.signedIn) {
-            title.textContent = "Check your home area";
+            category.textContent = "Sign in to check";
             description.textContent =
-                "Sign in and save a preferred address to see the approximate mapped fire-hazard category nearest it.";
+                "Sign in and save a preferred address to see its mapped category.";
         } else if (context.fireZone) {
-            title.textContent = `Mapped category near your address: ${context.fireZone}`;
+            category.textContent = context.fireZone;
             description.textContent =
-                "Approximate CAL FIRE hazard category associated with your saved address. Confirm the boundary on the emergency map.";
+                "CAL FIRE's mapped category for your saved address. Check the property boundary on the map.";
         } else {
-            title.textContent = "No mapped category saved yet";
+            category.textContent = "Not set";
             description.textContent =
-                "Re-select your preferred address in the checklist or save a home marker on the map to store its mapped category.";
+                "Save a preferred address or home marker to see its mapped category.";
         }
     }
 

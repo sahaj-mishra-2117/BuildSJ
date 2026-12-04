@@ -344,14 +344,6 @@ body.checklist-page {
     font-variant-numeric: tabular-nums;
 }
 
-.checklist-page .progress-caption {
-    font-family: var(--font-accent);
-    color: var(--muted);
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-}
-
 .checklist-page .checklist-address-panel {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
@@ -1626,15 +1618,6 @@ body.checklist-page {
 
 .checklist-page .readiness-next-copy {
     min-width: 0;
-}
-
-.checklist-page .readiness-next-eyebrow {
-    margin: 0 0 5px;
-    color: var(--checklist-accent);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
 }
 
 .checklist-page .readiness-next h3 {
