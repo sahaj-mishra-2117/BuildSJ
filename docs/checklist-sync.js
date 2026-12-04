@@ -43,7 +43,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const progressBar = document.getElementById("progress-bar");
     const progressText = document.getElementById("progress-text");
     const readinessSummary = document.getElementById("readiness-next-summary");
-    const readinessList = document.getElementById("readiness-next-list");
     const readinessButton = document.getElementById("readiness-next-button");
     const submitButton = document.getElementById("submit-checklist");
     const submitStatus = document.getElementById("submit-status");
@@ -109,31 +108,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateReadinessNextSteps() {
         const remaining = checkboxes.filter(checkbox => !checkbox.checked);
-        readinessList.replaceChildren();
 
         if (!remaining.length) {
-            readinessSummary.textContent =
-                `You've checked all ${checkboxes.length} items. Review your supplies and household plan as things change.`;
+            readinessSummary.textContent = `All ${checkboxes.length} items are checked.`;
             readinessButton.hidden = true;
             return;
         }
 
-        readinessSummary.textContent =
-            `${remaining.length} ${remaining.length === 1 ? "item" : "items"} left to check.`;
-        remaining.slice(0, 3).forEach(checkbox => {
-            const label = checkbox.labels && checkbox.labels[0];
-            const title = label
-                ? Array.from(label.childNodes)
-                    .filter(node => node.nodeType === Node.TEXT_NODE)
-                    .map(node => node.textContent)
-                    .join(" ")
-                    .replace(/\s+/g, " ")
-                    .trim()
-                : checkbox.id;
-            const item = document.createElement("li");
-            item.textContent = title;
-            readinessList.appendChild(item);
-        });
+        const label = remaining[0].labels && remaining[0].labels[0];
+        const title = label
+            ? Array.from(label.childNodes)
+                .filter(node => node.nodeType === Node.TEXT_NODE)
+                .map(node => node.textContent)
+                .join(" ")
+                .replace(/\s+/g, " ")
+                .trim()
+            : remaining[0].id;
+        readinessSummary.textContent = `Next up: ${title}`;
         readinessButton.hidden = false;
         readinessButton.disabled = false;
     }

@@ -219,7 +219,7 @@
 
         chart.hidden = false;
         status.textContent =
-            "Your checklist appears on the board once you finish all 24 items and save an address. We don't show names.";
+            "Only completed checklists count. Names aren't shown.";
         renderPersonalStatus(panel, entries, context);
     }
 

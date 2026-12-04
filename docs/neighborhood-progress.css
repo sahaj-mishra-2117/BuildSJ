@@ -13,6 +13,7 @@
 
 .checklist-page .neighborhood-count-panel {
     width: 100%;
+    margin-top: 48px;
 }
 
 .neighborhood-count-intro .eyebrow {
@@ -25,23 +26,25 @@
 }
 
 .neighborhood-count-intro h2 {
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     color: var(--brand-950);
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+    line-height: 1.2;
 }
 
 .neighborhood-count-intro > p:not(.eyebrow) {
-    max-width: 48ch;
+    max-width: 42ch;
     margin: 0;
     color: var(--muted);
+    line-height: 1.5;
 }
 
 .neighborhood-count-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-top: 20px;
-    padding: 10px 15px;
+    margin-top: 16px;
+    padding: 9px 13px;
     color: #ffffff;
     background: var(--brand-800);
     border: 1px solid var(--brand-800);
@@ -88,9 +91,9 @@
 }
 
 .neighborhood-count-note {
-    margin: 14px 0 0;
+    margin: 10px 0 0;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     line-height: 1.5;
 }
 

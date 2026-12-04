@@ -467,7 +467,7 @@ body.information-page {
 
 .information-page .action-list {
     display: grid;
-    gap: 14px;
+    gap: 18px;
     width: min(1000px, 100%);
     margin: 0 auto;
 }
@@ -488,7 +488,7 @@ body.information-page {
     display: flex;
     align-items: center;
     gap: 22px;
-    padding: 24px 30px;
+    padding: 26px 30px;
     list-style: none;
     cursor: pointer;
 }
@@ -586,7 +586,7 @@ body.information-page {
 
 .information-page .action-steps {
     display: grid;
-    gap: 16px;
+    gap: 18px;
     max-width: 720px;
     margin: 0;
     padding: 0 0 0 20px;
