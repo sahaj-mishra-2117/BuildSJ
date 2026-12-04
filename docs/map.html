@@ -54,7 +54,7 @@
         
     <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css"/>
-    <link rel="stylesheet" href="website.css"/>
+    <link rel="stylesheet" href="website.css?v=3"/>
     
                     <style>
                         .foliumtooltip {
@@ -115,15 +115,15 @@
   <p>CAL FIRE wildfire hazard zones</p>
 </div>
     
-<div class="map-legend">
-  <h2>Wildfire hazard levels</h2>
+<details class="map-legend" open>
+  <summary><span class="map-legend-title">Wildfire hazard levels</span></summary>
   <ul>
     <li><span class="swatch" style="background:#c1121f"></span>Very High</li>
     <li><span class="swatch" style="background:#ef6c1a"></span>High</li>
     <li><span class="swatch" style="background:#e0a300"></span>Moderate</li>
     <li><span class="swatch" style="background:#9aa5b1"></span>Non-Hazard</li>
   </ul>
-</div>
+</details>
     
             <div class="folium-map" id="map_4a62eaa7b25ac0f59750d9d105b23253" ></div>
         
@@ -134,6 +134,22 @@
     
     
                 document.addEventListener("DOMContentLoaded", function() {
+                    if (window.matchMedia("(max-width: 700px)").matches) {
+                        const searchToggle = document.querySelector(".leaflet-control-geocoder-icon");
+                        if (searchToggle && searchToggle.getAttribute("aria-expanded") === "true") {
+                            searchToggle.click();
+                        }
+
+                        const layers = document.querySelector(".leaflet-control-layers");
+                        const layersToggle = layers && layers.querySelector(".leaflet-control-layers-toggle");
+                        if (layers && layers.classList.contains("leaflet-control-layers-expanded") && layersToggle) {
+                            layersToggle.click();
+                        }
+
+                        const legend = document.querySelector(".map-legend");
+                        if (legend) legend.removeAttribute("open");
+                    }
+
                     map_4a62eaa7b25ac0f59750d9d105b23253.on("popupopen", function(event) {
                         const marker = event.popup._source;
                         if (!(marker instanceof L.Marker) || marker.options.isLocalHouseMarker) return;
@@ -235,7 +251,7 @@
     
 
             var geocoderOpts_geocoder_bd23e847f2c0e735c7ffee5b8164bdbb = {
-  "collapsed": false,
+  "collapsed": window.matchMedia("(max-width: 700px)").matches,
   "position": "topright",
   "defaultMarkGeocode": true,
   "zoom": 15,
@@ -825,7 +841,7 @@
                 layer_control_357246c25c2b22f847b8e8aef4901363_layers.overlays,
                 {
   "position": "topright",
-  "collapsed": false,
+  "collapsed": window.matchMedia("(max-width: 700px)").matches,
   "autoZIndex": true,
 }
             ).addTo(map_4a62eaa7b25ac0f59750d9d105b23253);

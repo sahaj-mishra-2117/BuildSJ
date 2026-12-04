@@ -160,20 +160,49 @@ html {
   max-width: 220px;
 }
 
-.map-legend h2 {
-  margin: 0 0 10px;
+.map-legend summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   color: var(--brand-700);
   font-family: var(--font-accent);
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+
+.map-legend summary::-webkit-details-marker {
+  display: none;
+}
+
+.map-legend summary::after {
+  content: "+";
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+}
+
+.map-legend[open] summary::after {
+  content: "−";
+}
+
+.map-legend ul {
+  margin-top: 10px;
+}
+
+.map-legend-title {
+  display: block;
+  color: var(--brand-700);
 }
 
 .map-legend ul {
   display: grid;
   gap: 7px;
-  margin: 0;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -519,25 +548,82 @@ html {
   .map-title {
     top: 12px;
     left: 12px;
-    padding: 10px 14px;
+    max-width: min(200px, calc(100% - 24px));
+    padding: 8px 10px;
   }
 
-  .leaflet-top.leaflet-left { top: 96px; }
+  .map-title h2 {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .map-title p {
+    display: none;
+  }
+
+  .leaflet-top.leaflet-left { top: 64px; }
+  .leaflet-top.leaflet-right { top: 56px; }
 
   .map-legend {
     right: 12px;
     bottom: 30px;
-    max-width: 170px;
-    padding: 12px 14px;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    padding: 9px 11px;
   }
 
-  .map-legend li { font-size: 1rem; }
+  .map-legend summary {
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
 
-  .leaflet-control-geocoder input { width: 140px; }
-}
+  .map-legend li {
+    font-size: 0.88rem;
+  }
 
-@media (max-width: 400px) {
-  .leaflet-top.leaflet-right { top: 60px; }
+  .leaflet-control-layers {
+    min-width: 0;
+    font-size: 0.9rem;
+  }
+
+  .leaflet-control-layers:not(.leaflet-control-layers-expanded) {
+    width: 36px;
+    height: 36px;
+    padding: 0 !important;
+  }
+
+  .leaflet-control-layers:not(.leaflet-control-layers-expanded)::before {
+    display: none;
+  }
+
+  .leaflet-control-layers-expanded {
+    width: min(220px, calc(100vw - 24px));
+    padding: 8px 10px !important;
+  }
+
+  .leaflet-control-layers::before {
+    margin-bottom: 4px;
+    font-size: 0.78rem;
+  }
+
+  .leaflet-control-layers label {
+    margin: 4px 0;
+  }
+
+  .leaflet-control-geocoder input {
+    width: min(140px, calc(100vw - 92px));
+  }
+
+  .buildsj-address-suggestions,
+  .buildsj-address-status {
+    width: min(280px, calc(100vw - 24px));
+    max-height: min(50vh, 320px);
+  }
+
+  .leaflet-control-attribution {
+    font-size: 0.75rem;
+  }
 }
 /* =========================================
    MAP HEADER - MATCH INFORMATION HEADER

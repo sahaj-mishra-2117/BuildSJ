@@ -203,15 +203,15 @@ TITLE_HTML = """
 """
 
 LEGEND_HTML = """
-<div class="map-legend">
-  <h2>Fire hazard severity</h2>
+<details class="map-legend" open>
+  <summary><span class="map-legend-title">Wildfire hazard levels</span></summary>
   <ul>
     <li><span class="swatch" style="background:#c1121f"></span>Very High</li>
     <li><span class="swatch" style="background:#ef6c1a"></span>High</li>
     <li><span class="swatch" style="background:#e0a300"></span>Moderate</li>
     <li><span class="swatch" style="background:#9aa5b1"></span>Non-Hazard</li>
   </ul>
-</div>
+</details>
 """
 
 
@@ -266,7 +266,7 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css")]
+        geocoder.default_css = [*geocoder.default_css, ("website.css?v=3", "website.css")]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map
@@ -354,7 +354,7 @@ def main():
         sj_map.get_root().html.add_child(folium.Element(TITLE_HTML))
         sj_map.get_root().html.add_child(folium.Element(LEGEND_HTML))
 
-        # Keep the layer list open so it is obvious the map can be changed.
+        # Keep the layer list open on larger screens; mobile starts with compact controls.
         folium.LayerControl(position="topright", collapsed=False).add_to(sj_map)
 
         map_name = sj_map.get_name()
@@ -362,6 +362,11 @@ def main():
             folium.Element(
                 f"""
                 document.addEventListener("DOMContentLoaded", function() {{
+                    if (window.matchMedia("(max-width: 700px)").matches) {{
+                        const legend = document.querySelector(".map-legend");
+                        if (legend) legend.removeAttribute("open");
+                    }}
+
                     {map_name}.on("popupopen", function(event) {{
                         const marker = event.popup._source;
                         if (!(marker instanceof L.Marker) || marker.options.isLocalHouseMarker) return;
@@ -436,6 +441,24 @@ def main():
         generated_html = generated_html.replace(
             "</head>", provider_script + "\n</head>", 1
         )
+
+        generated_html, geocoder_collapsed_count = re.subn(
+            r'("collapsed": )false(\s*,\s*"position": "topright")',
+            r'\1window.matchMedia("(max-width: 700px)").matches\2',
+            generated_html,
+            count=1,
+        )
+        if geocoder_collapsed_count != 1:
+            raise ValueError("Could not configure the mobile address search control.")
+
+        generated_html, layers_collapsed_count = re.subn(
+            r'("position": "topright",\s*"collapsed": )false',
+            r'\1window.matchMedia("(max-width: 700px)").matches',
+            generated_html,
+            count=1,
+        )
+        if layers_collapsed_count != 1:
+            raise ValueError("Could not configure the mobile map layers control.")
 
         body_tag = re.search(r"<body[^>]*>", generated_html)
         body_close = generated_html.rfind("</body>")
