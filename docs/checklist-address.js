@@ -23,7 +23,7 @@
 
   function handleSaveError(error) {
     console.error("Could not find or save the preferred address:", error.message || error);
-    status.textContent = "Could not save this address. Please try again.";
+    status.textContent = "We couldn't save that address. Please try again.";
   }
 
   function addOption(entry) {
@@ -37,8 +37,8 @@
     option.appendChild(label);
 
     const note = document.createElement("small");
-    if (entry.saved) note.textContent = "Current preferred address";
-    else if (entry.record && !entry.record.housenumber) note.textContent = "Street only — add a house number";
+    if (entry.saved) note.textContent = "Your saved address";
+    else if (entry.record && !entry.record.housenumber) note.textContent = "Add a house number to use this address";
     if (note.textContent) option.appendChild(note);
 
     option.addEventListener("click", () => {
@@ -49,7 +49,7 @@
       if (entry.record && entry.record.housenumber) {
         saveRecord(entry.record).catch(handleSaveError);
       } else {
-        status.textContent = "Add a house number to save this address.";
+        status.textContent = "Add the house number so we can save your address.";
         input.focus();
       }
     });
@@ -79,13 +79,13 @@
 
   async function saveRecord(record) {
     const label = record.label;
-    status.textContent = "Saving address…";
+    status.textContent = "Saving your address…";
 
     const { data, error } = await supabaseClient.auth.getSession();
     if (error) throw error;
     if (!data.session) {
       input.value = label;
-      status.textContent = "Sign in to save this preferred address.";
+      status.textContent = "Sign in first to save your address.";
       return;
     }
 
@@ -94,24 +94,24 @@
     input.value = label;
     window.neighborhoodProgress?.refresh();
     status.textContent = saved.neighborhood
-      ? `Preferred address saved in ${saved.neighborhood}. It will take priority over your map search.`
-      : "Preferred address saved. It will take priority over your map search.";
+      ? `Saved ${saved.neighborhood} as your preferred address. It will be the default on the map.`
+      : "Your address is saved and will be the default on the map.";
   }
 
   async function saveAddress(text) {
     const query = text.trim();
     if (!query) return;
 
-    status.textContent = "Finding address…";
+    status.textContent = "Looking for that address…";
     try {
       const records = await lookup().suggest(query, 1);
       const record = records[0];
       if (!record) {
-        status.textContent = "No matching address found. Check the street name and house number.";
+        status.textContent = "We couldn't find that address. Check the street name and house number.";
         return;
       }
       if (!record.housenumber) {
-        status.textContent = `We know ${record.street}, but not that house number. Add one to save this address.`;
+        status.textContent = `We found ${record.street}, but we need a house number. Add one to save the address.`;
         return;
       }
       await saveRecord(record);
@@ -152,7 +152,7 @@
       } catch (error) {
         console.error("Could not load address suggestions:", error.message || error);
         renderSuggestions([]);
-        status.textContent = "Address suggestions are unavailable right now.";
+        status.textContent = "We can't load address suggestions right now. Try again in a moment.";
       }
     }, 120);
   });
@@ -178,7 +178,7 @@
 
   loadSavedAddress().catch(error => {
     console.error("Could not load the saved address:", error.message || error);
-    status.textContent = "Could not load your saved address.";
+    status.textContent = "We couldn't load your saved address.";
   });
 
   if (window.addressLookup) {

@@ -113,13 +113,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!remaining.length) {
             readinessSummary.textContent =
-                `${checkboxes.length} items are marked complete. Review your supplies and household plan as they change.`;
+                `You've checked all ${checkboxes.length} items. Review your supplies and household plan as things change.`;
             readinessButton.hidden = true;
             return;
         }
 
         readinessSummary.textContent =
-            `${remaining.length} ${remaining.length === 1 ? "item remains" : "items remain"} to check.`;
+            `${remaining.length} ${remaining.length === 1 ? "item" : "items"} left to check.`;
         remaining.slice(0, 3).forEach(checkbox => {
             const label = checkbox.labels && checkbox.labels[0];
             const title = label
@@ -143,9 +143,9 @@ document.addEventListener("DOMContentLoaded", () => {
         progressBar.value = percentage;
         progressBar.setAttribute(
             "aria-valuetext",
-            `${checkedCount} of ${checkboxes.length} tasks completed (${percentage}%)`
+            `${checkedCount} of ${checkboxes.length} items complete (${percentage}%)`
         );
-        progressText.textContent = `${percentage}% (${checkedCount} of ${checkboxes.length} tasks)`;
+        progressText.textContent = `${percentage}% (${checkedCount} of ${checkboxes.length} items)`;
         progressBar.classList.toggle("not-started", percentage <= 25);
         progressBar.classList.toggle("below-halfway", percentage > 25 && percentage < 50);
         progressBar.classList.toggle("halfway-past", percentage >= 50 && percentage < 70);
@@ -227,7 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             legacyAnswers.forEach(answer => localStorage.removeItem(legacyStorageKey(answer.checkbox)));
             localStorage.removeItem(migrationKey);
-            submitStatus.textContent = "Checklist synced to your account.";
+            submitStatus.textContent = "Your checklist is saved to your account.";
         }
 
         checkboxes.forEach(checkbox => {
@@ -238,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
             !importedLegacyAnswers &&
             data?.tasks_completed > checkboxes.filter(checkbox => answers[checkbox.id] === true).length
         ) {
-            submitStatus.textContent = "Only your total progress was saved. To sync individual tasks, open the checklist on the browser you last used.";
+            submitStatus.textContent = "We saved your overall progress, but not each item. Open the checklist in the browser you used before to sync everything.";
         }
     }
 
@@ -261,19 +261,19 @@ document.addEventListener("DOMContentLoaded", () => {
             if (data.session) {
                 await loadAnswers(data.session);
                 if (!submitStatus.textContent) {
-                    submitStatus.textContent = "Checklist loaded.";
+                    submitStatus.textContent = "Your saved checklist is ready.";
                 }
             } else {
                 checkboxes.forEach(checkbox => {
                     checkbox.checked = false;
                 });
-                submitStatus.textContent = "Sign in to sync your checklist.";
+                submitStatus.textContent = "Sign in to save your checklist across devices.";
             }
         } catch (error) {
             console.error("Could not load checklist data:", error.message || error);
             submitStatus.textContent = "We couldn't load your saved checklist. Refresh the page to try again.";
             readinessSummary.textContent =
-                "Your saved checklist could not be loaded. Refresh the page to see your next steps.";
+                "We couldn't load your saved checklist. Refresh the page to see what's next.";
             readinessButton.disabled = true;
             return;
         }
@@ -301,7 +301,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     await saveAnswer(checkbox, requestedValue);
                     savedChecked = requestedValue;
                     updateProgress();
-                    submitStatus.textContent = "Saved and synced across your devices.";
+                    submitStatus.textContent = "Saved. Your checklist is up to date across your devices.";
                     const completedBefore = previousCount === checkboxes.length;
                     const completedAfter = getProgressState().checkedCount === checkboxes.length;
                     if (completedBefore !== completedAfter) {
@@ -327,7 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
         checkboxes.forEach(checkbox => {
             checkbox.disabled = true;
         });
-        submitStatus.textContent = "Saving your checklist...";
+        submitStatus.textContent = "Saving your checklist…";
 
         try {
             const { data, error } = await supabaseClient.auth.getSession();
@@ -346,10 +346,10 @@ document.addEventListener("DOMContentLoaded", () => {
             ));
 
             const { percentage } = getProgressState();
-            submitStatus.textContent = `${percentage}% saved and synced.`;
+            submitStatus.textContent = `Your checklist is ${percentage}% complete and saved.`;
 
             if (percentage === 100) {
-                submitStatus.textContent = "Checklist complete.";
+                submitStatus.textContent = "All 24 items are checked. Give your supplies and plan one last look.";
                 showCongratulations();
             }
 

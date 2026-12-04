@@ -1742,15 +1742,9 @@ width: 100%;
 }
 
 .home-page .home-alert-strip h2 {
-    margin: 0 0 4px;
+    margin: 0;
     color: #ffffff;
     font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-}
-
-.home-page .home-alert-strip > div:first-child > p:last-child {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.82);
-    font-size: 0.9rem;
 }
 
 .home-page .home-alert-actions {

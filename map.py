@@ -272,7 +272,7 @@ def main():
         # Add the fire hazard zones to the map
         folium.GeoJson(
             load_fire_zones(FIRE_ZONES_PATH),
-            name="CalFire fire hazard zones",
+            name="CAL FIRE hazard zones",
             style_function=map_style,
             highlight_function=map_highlight,
             smooth_factor=1.2,

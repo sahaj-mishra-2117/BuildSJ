@@ -27,7 +27,7 @@ document.getElementById('email-form').addEventListener('submit', async (e) => {
 
   if (e.currentTarget.dataset.authAction === 'signup') {
     if (!emailEl.value || passwordEl.value.length < 8) {
-      messageEl.textContent = 'Enter an email and a password of at least 8 characters.';
+      messageEl.textContent = 'Add your email and choose a password with at least 8 characters.';
       return;
     }
 
@@ -43,7 +43,7 @@ document.getElementById('email-form').addEventListener('submit', async (e) => {
     } else if (data.session) {
       window.location.href = returnUrl;
     } else {
-      messageEl.textContent = 'Check your email to confirm your account.';
+      messageEl.textContent = 'Check your inbox to confirm your account.';
     }
     return;
   }

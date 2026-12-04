@@ -28,8 +28,8 @@
     <script src="supabase-client.js"></script>
     <script src="address-lookup.js"></script>
     <script src="address-storage.js?v=2"></script>
-    <script src="neighborhood-progress.js?v=2" defer></script>
-    <script src="checklist-sync.js?v=5" defer></script>
+    <script src="neighborhood-progress.js?v=3" defer></script>
+    <script src="checklist-sync.js?v=6" defer></script>
     <script src="checklist-address.js" defer></script>
 </head>
 
@@ -72,11 +72,11 @@
 
         <div class="auth-actions">
             <a href="login.html" id="login-btn" class="nav-link" hidden>
-                Log In
+                Log in
             </a>
 
             <a href="signup.html" id="signup-btn" class="nav-link" hidden>
-                Sign Up
+                Sign up
             </a>
 
             <button id="account-btn"
@@ -110,21 +110,21 @@
                     <section class="account-detail" aria-labelledby="account-address-label">
                         <div class="account-detail-copy">
                             <p id="account-address-label" class="account-detail-label">Saved address</p>
-                            <p id="account-address" class="account-detail-value" aria-live="polite">Checking your address…</p>
+                            <p id="account-address" class="account-detail-value" aria-live="polite">Loading your saved address…</p>
                         </div>
                         <a id="account-address-link" class="account-detail-link" href="checklist.html#checklist-address-input">Update</a>
                     </section>
                     <section class="account-detail" aria-labelledby="account-home-marker-label">
                         <div class="account-detail-copy">
-                            <p id="account-home-marker-label" class="account-detail-label">Home marker · this browser</p>
-                            <p id="account-home-marker" class="account-detail-value" aria-live="polite">Checking this browser…</p>
+                            <p id="account-home-marker-label" class="account-detail-label">Home marker on this browser</p>
+                            <p id="account-home-marker" class="account-detail-value" aria-live="polite">Checking for a home marker…</p>
                         </div>
                         <a id="account-home-marker-link" class="account-detail-link" href="index.html">Open map</a>
                     </section>
                     <section class="account-detail" aria-labelledby="account-email-label">
                         <div class="account-detail-copy">
                             <p id="account-email-label" class="account-detail-label">Account email</p>
-                            <p id="account-email" class="account-detail-value">Signed in</p>
+                            <p id="account-email" class="account-detail-value">Loading your account…</p>
                         </div>
                     </section>
                 </div>
@@ -159,10 +159,10 @@
                 <div class="progress-heading">
 
                     <div>
-                        <h2>Preparation Progress</h2>
+                        <h2>Your progress</h2>
 
                         <p class="progress-description">
-                            Your progress syncs when you're signed in.
+                            Sign in to save your checklist across devices.
                         </p>
                     </div>
 
@@ -185,14 +185,14 @@
 
                 <section class="readiness-next" aria-labelledby="readiness-next-heading">
                     <div class="readiness-next-copy">
-                        <h3 id="readiness-next-heading">Next unchecked items</h3>
+                        <h3 id="readiness-next-heading">What's next</h3>
                         <p id="readiness-next-summary" role="status" aria-live="polite">
-                            Loading your checklist…
+                            Getting your checklist ready…
                         </p>
                         <ol id="readiness-next-list" aria-label="Next unchecked checklist items"></ol>
                     </div>
                     <button type="button" id="readiness-next-button" disabled>
-                        Go to next item
+                        Jump to the next item
                     </button>
                 </section>
 
@@ -201,19 +201,18 @@
             <section class="neighborhood-count-panel" data-neighborhood-progress
                      aria-labelledby="checklist-neighborhood-count-heading">
                 <div class="neighborhood-count-intro">
-                    <h2 id="checklist-neighborhood-count-heading">District 10 neighborhood standings</h2>
+                    <h2 id="checklist-neighborhood-count-heading">Where your neighborhood stands</h2>
                     <p>
-                        Finish all 24 items and save a preferred address to add your checklist
-                        to the board.
+                        Finish all 24 items and save your address to put your neighborhood on the board.
                     </p>
                     <a class="neighborhood-count-cta" href="#checklist-address-input">
-                        Set your neighborhood
+                        Add your address
                     </a>
                 </div>
                 <div class="neighborhood-count-results">
                     <p class="neighborhood-count-summary" role="status" aria-live="polite" aria-atomic="true">
                         <strong data-neighborhood-total>—</strong>
-                        <span data-neighborhood-summary>Loading neighborhood totals…</span>
+                        <span data-neighborhood-summary>Loading the neighborhood totals…</span>
                     </p>
                     <div class="neighborhood-chart" data-neighborhood-chart hidden>
                         <div class="neighborhood-chart-head" aria-hidden="true">
@@ -224,7 +223,7 @@
                             aria-label="Neighborhoods ranked by completed checklists"></ol>
                     </div>
                     <p class="neighborhood-count-note" data-neighborhood-status>
-                        Only fully completed checklists with a saved neighborhood are counted. No names are shown.
+                        Your checklist appears on the board once you finish all 24 items and save an address. We don't show names.
                     </p>
                     <p class="neighborhood-personal-status" data-neighborhood-personal hidden></p>
                 </div>
@@ -232,9 +231,9 @@
 
             <section class="checklist-address-panel" aria-labelledby="checklist-address-heading">
                 <div>
-                    <h2 id="checklist-address-heading">Set a Preferred Address</h2>
+                    <h2 id="checklist-address-heading">Add your address</h2>
                     <p class="checklist-address-description">
-                        Save an address to connect your checklist to a neighborhood.
+                    We'll use it to find your neighborhood and nearby hazard zone.
                     </p>
                 </div>
 
@@ -249,7 +248,7 @@
                             aria-autocomplete="list"
                             aria-controls="checklist-address-suggestions"
                             aria-expanded="false">
-                        <button type="submit">Use this address</button>
+                        <button type="submit">Save address</button>
                     </div>
                     <div
                         class="checklist-address-suggestions"
@@ -270,10 +269,10 @@
                 <div class="section-heading">
 
                     <div>
-                        <h2>Your Preparation Checklist</h2>
+                        <h2>Your checklist</h2>
 
                         <p class="section-description">
-                            14 kit essentials and 10 household-plan steps.
+                            14 things to pack. 10 steps to plan ahead.
                         </p>
                     </div>
 
@@ -283,11 +282,11 @@
                     <div class="checklist-tab-list" role="tablist" aria-label="Checklist categories">
                         <button type="button" class="checklist-tab" id="tab-kit" role="tab"
                                 aria-controls="panel-kit" aria-selected="true" tabindex="0">
-                            Disaster Kit <span class="checklist-tab-count" data-tab-count>0/14</span>
+                            Pack a kit <span class="checklist-tab-count" data-tab-count>0/14</span>
                         </button>
                         <button type="button" class="checklist-tab" id="tab-plan" role="tab"
                                 aria-controls="panel-plan" aria-selected="false" tabindex="-1">
-                            Plan Ahead <span class="checklist-tab-count" data-tab-count>0/10</span>
+                            Make a plan <span class="checklist-tab-count" data-tab-count>0/10</span>
                         </button>
                     </div>
 
@@ -299,35 +298,35 @@
                                 <input type="checkbox" class="task-item" id="check_item1" name="checked" value="true">
                                 <label for="check_item1">
                                     A bag you can carry
-                                    <span class="item-note">A light backpack or duffel bag.</span>
+                                    <span class="item-note">Choose a backpack or duffel you can carry easily.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item2" name="checked" value="true">
                                 <label for="check_item2">
                                     Water
-                                    <span class="item-note">1 gallon per person per day for at least 3 days.</span>
+                                    <span class="item-note">Plan on 1 gallon per person, per day, for at least 3 days.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item3" name="checked" value="true">
                                 <label for="check_item3">
-                                    Three days of food (canned)
-                                    <span class="item-note">Non-perishables, non-cooking</span>
+                                    Three days of food
+                                    <span class="item-note">Choose food that won't spoil and doesn't need cooking.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item15" name="checked" value="true">
                                 <label for="check_item15">
                                     Medications
-                                    <span class="item-note">Prescriptions, pain relievers + spare glasses or contacts.</span>
+                                    <span class="item-note">Bring prescriptions, pain relievers, and backup glasses or contacts.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item4" name="checked" value="true">
                                 <label for="check_item4">
                                     First-aid kit
-                                    <span class="item-note">To treat minor cuts, burns, and sprains.</span>
+                                    <span class="item-note">For minor cuts, burns, and sprains.</span>
                                 </label>
                             </li>
                         </ul>
@@ -345,7 +344,7 @@
                                 <input type="checkbox" class="task-item" id="check_item14" name="checked" value="true">
                                 <label for="check_item14">
                                     Phone charger and power bank
-                                    <span class="item-note">Charging cables + portable batteries.</span>
+                                    <span class="item-note">Bring your charging cables and a portable battery.</span>
                                 </label>
                             </li>
                         </ul>
@@ -356,14 +355,14 @@
                                 <input type="checkbox" class="task-item" id="check_item6" name="checked" value="true">
                                 <label for="check_item6">
                                     A change of clothes and sturdy shoes
-                                    <span class="item-note">Poncho or rain jacket.</span>
+                                    <span class="item-note">Pack a poncho or rain jacket too.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item16" name="checked" value="true">
                                 <label for="check_item16">
                                     Emergency blanket
-                                    <span class="item-note">For potential overnight stays.</span>
+                                    <span class="item-note">In case you need to stay somewhere overnight.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
@@ -377,28 +376,28 @@
                                 <input type="checkbox" class="task-item" id="check_item5" name="checked" value="true">
                                 <label for="check_item5">
                                     Sanitation and safety supplies
-                                    <span class="item-note">Sanitizer, masks, bags, and a whistle.</span>
+                                    <span class="item-note">Bring sanitizer, masks, bags, and a whistle.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item13" name="checked" value="true">
                                 <label for="check_item13">
                                     Copies of important documents
-                                    <span class="item-note">IDs, insurance, and bank information.</span>
+                                    <span class="item-note">Include IDs, insurance papers, and bank information.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item10" name="checked" value="true">
                                 <label for="check_item10">
                                     Cash, a card, and spare car keys
-                                    <span class="item-note">Card readers and ATMs may be down.</span>
+                                    <span class="item-note">ATMs and card readers may not be available.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item17" name="checked" value="true">
                                 <label for="check_item17">
                                     Pet supplies
-                                    <span class="item-note">Food, water, medications, and a leash or carrier.</span>
+                                    <span class="item-note">Food, water, medicine, and a leash or carrier.</span>
                                 </label>
                             </li>
                         </ul>
@@ -412,42 +411,42 @@
                                 <input type="checkbox" class="task-item" id="check_item33" name="checked" value="true">
                                 <label for="check_item33">
                                     Pick a meeting spot
-                                    <span class="item-note">Choose a place everyone can reach if separated.</span>
+                                    <span class="item-note">Pick a place everyone can get to if you get separated.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item34" name="checked" value="true">
                                 <label for="check_item34">
                                     Plan two ways out
-                                    <span class="item-note">Choose two routes out of your neighborhood.</span>
+                                    <span class="item-note">Pick two routes out of your neighborhood.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item35" name="checked" value="true">
                                 <label for="check_item35">
                                     Choose an out-of-area contact
-                                    <span class="item-note">Choose someone outside the area everyone can call.</span>
+                                    <span class="item-note">Pick someone outside the area everyone can call.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item36" name="checked" value="true">
                                 <label for="check_item36">
                                     Line up rides
-                                    <span class="item-note">Plan how everyone will reach the same destination.</span>
+                                    <span class="item-note">Plan how everyone will get to the same place.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item37" name="checked" value="true">
                                 <label for="check_item37">
                                     Plan for extra support
-                                    <span class="item-note">Children, older adults, and people with disabilities may need more help.</span>
+                                    <span class="item-note">Children, older adults, and people with disabilities may need extra help.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item38" name="checked" value="true">
                                 <label for="check_item38">
                                     Plan for pets and livestock
-                                    <span class="item-note">Decide now who moves them, how, and where they go.</span>
+                                    <span class="item-note">Decide now who will move them, how, and where they'll go.</span>
                                 </label>
                             </li>
                         </ul>
@@ -458,7 +457,7 @@
                                 <input type="checkbox" class="task-item" id="check_item39" name="checked" value="true">
                                 <label for="check_item39">
                                     Find your utility shut-offs
-                                    <span class="item-note">Know where and how to shut them off.</span>
+                                    <span class="item-note">Know where they are and how to turn them off.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
@@ -471,14 +470,14 @@
                                 <input type="checkbox" class="task-item" id="check_item41" name="checked" value="true">
                                 <label for="check_item41">
                                     Sign up for emergency alerts
-                                    <span class="item-note">Register for AlertSCC and download the Genasys Protect app.</span>
+                                    <span class="item-note">Sign up for AlertSCC and download the Genasys Protect app.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item42" name="checked" value="true">
                                 <label for="check_item42">
                                     Post emergency contacts
-                                    <span class="item-note">Keep key phone numbers by the phone and inside the kit.</span>
+                                    <span class="item-note">Keep important numbers by the phone and in your kit.</span>
                                 </label>
                             </li>
                         </ul>
@@ -486,14 +485,14 @@
                 </div>
 
                 <p class="checklist-source">
-                    Adapted from the City of San Jose Fire Department's
+                    Based on guidance from the San Jose Fire Department:
                     <a href="https://www.sanjoseca.gov/your-government/departments-offices/fire-department/public-education/wildfire-preparedness/pre-evacuation">Pre-Evacuation</a>,
                     <a href="https://www.sanjoseca.gov/your-government/departments-offices/fire-department/public-education/wildfire-preparedness/emergency-supply-kit">Emergency Supply Kit</a>, and
-                    <a href="https://www.sanjoseca.gov/your-government/departments-offices/fire-department/public-education/wildfire-preparedness/wildfire-action-plan">Wildfire Action Plan</a> pages.
+                    <a href="https://www.sanjoseca.gov/your-government/departments-offices/fire-department/public-education/wildfire-preparedness/wildfire-action-plan">Wildfire Action Plan</a>.
                 </p>
 
                 <button type="button" class="bottom-button" id="submit-checklist" disabled>
-                    Save progress
+                    Save my checklist
                 </button>
                 <p id="submit-status" role="status" aria-live="polite"></p>
 
@@ -525,7 +524,7 @@
     <div class="congrats-box">
 
         <h2 id="congrats-title">
-            Checklist complete
+            You've checked every item
         </h2>
 
         <button class="congrats-close"

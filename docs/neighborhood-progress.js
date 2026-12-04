@@ -46,19 +46,19 @@
         if (!context.available) {
             category.textContent = "Unavailable";
             description.textContent =
-                "We couldn't load your saved category. Check the map directly.";
+                "We couldn't load your hazard zone. You can still check it on the map.";
         } else if (!context.signedIn) {
             category.textContent = "Sign in to check";
             description.textContent =
-                "Sign in and save a preferred address to see its mapped category.";
+                "Sign in and save your address to see its zone here.";
         } else if (context.fireZone) {
             category.textContent = context.fireZone;
             description.textContent =
-                "CAL FIRE's mapped category for your saved address. Check the property boundary on the map.";
+                "This is the CAL FIRE zone for your saved address. Check the property boundary on the map.";
         } else {
-            category.textContent = "Not set";
+            category.textContent = "Not set yet";
             description.textContent =
-                "Save a preferred address or home marker to see its mapped category.";
+                "Save an address or set a home marker to see its zone.";
         }
     }
 
@@ -71,7 +71,7 @@
         if (!context.available || !context.signedIn) return;
         if (!context.neighborhood) {
             personal.textContent =
-                "Save a preferred address to see your neighborhood's position on the board.";
+                "Add your address to see your neighborhood on the board.";
             personal.hidden = false;
             return;
         }
@@ -83,21 +83,20 @@
 
         if (ownEntry.completed === 0) {
             personal.textContent =
-                `${ownEntry.neighborhood} has no completed checklists on the board yet. Complete yours to add the first.`;
+                `${ownEntry.neighborhood} has no completed checklists yet. Finish yours to put it on the board.`;
         } else if (ownEntry.rank === 1) {
             const tiedEntry = entries.find(entry =>
                 entry !== ownEntry && entry.completed === ownEntry.completed
             );
             personal.textContent = tiedEntry
-                ? `${ownEntry.neighborhood} is tied for the lead with ${tiedEntry.neighborhood}.`
-                : `${ownEntry.neighborhood} currently leads the board.`;
+                ? `${ownEntry.neighborhood} is tied for first with ${tiedEntry.neighborhood}.`
+                : `${ownEntry.neighborhood} is in first place.`;
         } else {
             const nextEntry = entries.find(entry => entry.completed > ownEntry.completed);
             const gap = nextEntry ? nextEntry.completed - ownEntry.completed : 0;
             personal.textContent = nextEntry
                 ? `${ownEntry.neighborhood} is #${ownEntry.rank}. ${gap} more ` +
-                    `${gap === 1 ? "completed checklist would" : "completed checklists would"} ` +
-                    `tie it with ${nextEntry.neighborhood}.`
+                    `checklist${gap === 1 ? "" : "s"} would put it even with ${nextEntry.neighborhood}.`
                 : `${ownEntry.neighborhood} is #${ownEntry.rank} on the board.`;
         }
         personal.hidden = false;
@@ -141,12 +140,12 @@
         const completedTotal = entries.reduce((sum, entry) => sum + entry.completed, 0);
         total.textContent = String(completedTotal);
         summary.textContent =
-            `completed checklists across ${entries.length} ` +
+            `checklists completed across ${entries.length} ` +
             `${entries.length === 1 ? "neighborhood" : "neighborhoods"}`;
 
         if (!entries.length) {
             status.textContent =
-                "Finish every checklist item and save a preferred address to add your neighborhood.";
+                "Finish all 24 items and save your address to put your neighborhood on the board.";
             renderPersonalStatus(panel, entries, context);
             return;
         }
@@ -220,7 +219,7 @@
 
         chart.hidden = false;
         status.textContent =
-            "Only fully completed checklists with a saved neighborhood are counted. No names are shown.";
+            "Your checklist appears on the board once you finish all 24 items and save an address. We don't show names.";
         renderPersonalStatus(panel, entries, context);
     }
 
@@ -240,9 +239,9 @@
             panels.forEach(panel => {
                 panel.querySelector("[data-neighborhood-total]").textContent = "—";
                 panel.querySelector("[data-neighborhood-summary]").textContent =
-                    "Neighborhood totals are temporarily unavailable.";
+                    "We couldn't load the neighborhood totals just now.";
                 panel.querySelector("[data-neighborhood-status]").textContent =
-                    "Please refresh the page to try again.";
+                    "Refresh the page to try again.";
                 panel.querySelector("[data-neighborhood-list]").replaceChildren();
                 panel.querySelector("[data-neighborhood-chart]").hidden = true;
                 const personal = panel.querySelector("[data-neighborhood-personal]");

@@ -47,7 +47,7 @@ function updateButtons(session) {
 
   const email = session?.user?.email;
   if (accountEmail) {
-    accountEmail.textContent = email || "Email unavailable";
+    accountEmail.textContent = email || "Email not available";
   }
   const initial = email ? email.trim().charAt(0).toUpperCase() : "B";
   const avatarUrl = session?.user?.user_metadata?.avatar_url;
@@ -67,7 +67,7 @@ async function uploadAccountAvatar(file) {
   const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
   if (sessionError) throw sessionError;
   const session = sessionData.session;
-  if (!session) throw new Error("Sign in again before changing your profile picture.");
+  if (!session) throw new Error("Sign in again to change your photo.");
   const previousPath = session.user.user_metadata?.avatar_path;
 
   const fileToken = window.crypto?.randomUUID
@@ -86,7 +86,7 @@ async function uploadAccountAvatar(file) {
   const { data: currentData, error: currentError } = await supabaseClient.auth.getSession();
   if (currentError) throw currentError;
   if (!currentData.session || currentData.session.user.id !== session.user.id) {
-    throw new Error("Your signed-in account changed. Please try uploading again.");
+    throw new Error("Your account changed while the photo was uploading. Try again.");
   }
 
   const { data: publicData } = supabaseClient.storage
@@ -121,17 +121,17 @@ accountAvatarFile?.addEventListener("change", async () => {
   if (!file) return;
 
   if (accountAvatarUpload) accountAvatarUpload.disabled = true;
-  if (accountStatus) accountStatus.textContent = "Uploading profile picture…";
+  if (accountStatus) accountStatus.textContent = "Uploading your photo…";
   try {
     await uploadAccountAvatar(file);
-    if (accountStatus) accountStatus.textContent = "Profile picture updated.";
+    if (accountStatus) accountStatus.textContent = "Your photo has been updated.";
   } catch (error) {
     console.error("Could not update the profile picture:", error.message || error);
     if (accountStatus) {
       const message = error.message || "Please try again.";
       accountStatus.textContent = message.toLowerCase().includes("bucket not found")
-        ? "Profile picture storage is not set up yet. Apply the avatar storage migration in Supabase, then try again."
-        : `Could not update the profile picture: ${message}`;
+        ? "Photo storage isn't set up yet. Ask a site admin to apply the avatar storage migration in Supabase."
+        : `We couldn't update your photo: ${message}`;
     }
   } finally {
     accountAvatarFile.value = "";
@@ -143,7 +143,7 @@ function updateHomeMarker(session) {
   if (!accountHomeMarker || !accountHomeMarkerLink) return;
 
   if (!session) {
-    accountHomeMarker.textContent = "Sign in to see your home marker.";
+    accountHomeMarker.textContent = "Sign in to see the home marker saved on this browser.";
     accountHomeMarkerLink.textContent = "Open map";
     return;
   }
@@ -163,12 +163,12 @@ function updateHomeMarker(session) {
       coordinates[1] <= 90;
 
     accountHomeMarker.textContent = validCoordinates
-      ? "Set on this browser"
-      : "No home marker on this browser";
+      ? "Saved in this browser"
+      : "No home marker saved on this browser";
     accountHomeMarkerLink.textContent = validCoordinates ? "View map" : "Set on map";
   } catch (error) {
     console.error("Could not check the locally saved home marker:", error.message || error);
-    accountHomeMarker.textContent = "Could not check this browser";
+    accountHomeMarker.textContent = "We couldn't check for a home marker in this browser.";
     accountHomeMarkerLink.textContent = "Open map";
   }
 }
@@ -180,12 +180,12 @@ async function updateAccountDetails(session) {
 
   if (!accountAddress) return;
   if (!session) {
-    accountAddress.textContent = "Sign in to see your saved address.";
+    accountAddress.textContent = "Sign in to see the address saved to your account.";
     if (accountAddressLink) accountAddressLink.textContent = "Add address";
     return;
   }
 
-  accountAddress.textContent = "Looking up your saved address…";
+  accountAddress.textContent = "Finding your saved address…";
   if (accountAddressLink) accountAddressLink.textContent = "Update";
 
   try {
@@ -195,14 +195,14 @@ async function updateAccountDetails(session) {
     const address = await window.profileAddress.read(session);
     if (request !== accountDetailsRequest) return;
 
-    accountAddress.textContent = address || "No saved address yet";
+    accountAddress.textContent = address || "You haven't saved an address yet.";
     if (accountAddressLink) {
       accountAddressLink.textContent = address ? "Update" : "Add address";
     }
   } catch (error) {
     if (request !== accountDetailsRequest) return;
     console.error("Could not load the account's saved address:", error.message || error);
-    accountAddress.textContent = "Could not load saved address";
+    accountAddress.textContent = "We couldn't load your saved address.";
   }
 }
 
@@ -217,8 +217,8 @@ function refreshAccountDetails() {
     .catch(error => {
       if (request !== accountDetailsRequest) return;
       console.error("Could not refresh account details:", error.message || error);
-      if (accountAddress) accountAddress.textContent = "Could not load saved address";
-      if (accountHomeMarker) accountHomeMarker.textContent = "Could not check this browser";
+      if (accountAddress) accountAddress.textContent = "We couldn't load your saved address.";
+      if (accountHomeMarker) accountHomeMarker.textContent = "We couldn't check for a home marker in this browser.";
     });
 }
 
@@ -246,7 +246,7 @@ logoutBtn?.addEventListener("click", async () => {
     window.location.href = "home.html";
   } catch (error) {
     console.error("Could not sign out:", error.message || error);
-    if (accountStatus) accountStatus.textContent = "Could not sign out. Please try again.";
+    if (accountStatus) accountStatus.textContent = "We couldn't sign you out. Please try again.";
   } finally {
     logoutBtn.disabled = false;
   }

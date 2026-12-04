@@ -80,7 +80,7 @@
       <form method="dialog" class="buildsj-home-confirmation-content">
         <h2 id="buildsj-home-confirmation-title">Save this as your home?</h2>
         <p id="buildsj-home-confirmation-description">
-          The marker stays in this browser. This address becomes your preferred checklist address, and its fire hazard zone is saved to your profile.
+          We'll keep this marker in this browser. This address will be used for your checklist, and we'll save its hazard zone to your profile.
         </p>
         <div class="buildsj-home-confirmation-actions">
           <button type="button" class="buildsj-home-cancel">Not now</button>
