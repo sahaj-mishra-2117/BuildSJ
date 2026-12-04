@@ -36,32 +36,6 @@
         }
     }
 
-    function renderHomeRisk(context) {
-        const panel = document.querySelector("[data-home-risk]");
-        if (!panel) return;
-
-        const category = panel.querySelector("[data-home-risk-value]");
-        const description = panel.querySelector("[data-home-risk-description]");
-
-        if (!context.available) {
-            category.textContent = "Unavailable";
-            description.textContent =
-                "We couldn't load your hazard zone. You can still check it on the map.";
-        } else if (!context.signedIn) {
-            category.textContent = "Sign in to check";
-            description.textContent =
-                "Sign in and save your address to see its zone here.";
-        } else if (context.fireZone) {
-            category.textContent = context.fireZone;
-            description.textContent =
-                "This is the CAL FIRE zone for your saved address. Check the property boundary on the map.";
-        } else {
-            category.textContent = "Not set yet";
-            description.textContent =
-                "Save an address or set a home marker to see its zone.";
-        }
-    }
-
     function renderPersonalStatus(panel, entries, context) {
         const personal = panel.querySelector("[data-neighborhood-personal]");
         if (!personal) return;
@@ -225,7 +199,6 @@
 
     async function refresh() {
         const context = await loadCurrentProfileContext();
-        renderHomeRisk(context);
 
         try {
             const { data, error } = await supabaseClient.rpc(
