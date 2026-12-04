@@ -1,7 +1,10 @@
 # Build SJ
 
-Build SJ is a wildfire-preparedness website for residents of San Jose District 10. It brings together local hazard information, evacuation guidance, and tools to help households prepare.
+BuildSJ is an emergency preparedness website made in partnership w/ the San Jose D10 Office for the local community. Our aim is to make sure residents are informed and ready for emergencies **before** they happen. 
 
+Below is a technical overview of the app (made w/ AI tools) 
+
+------------------------------------------------------------------------------------------------------------------------------------
 ## Features
 
 - Interactive map of wildfire hazard zones and selected District 10 neighborhoods.
@@ -10,18 +13,6 @@ Build SJ is a wildfire-preparedness website for residents of San Jose District 1
 - Categorized preparation checklist with account-synced answers, neighborhood participation totals, and saved address support.
 - Email/password and Google sign-in using Supabase.
 - Responsive pages for desktop and mobile.
-
-## Run locally
-
-The website is static HTML, CSS, and JavaScript. From the repository root, start a local web server:
-
-```powershell
-py -m http.server 5500 --directory docs
-```
-
-Open [http://localhost:5500/home.html](http://localhost:5500/home.html). Stop the server with `Ctrl+C`.
-
-If the `py` command is unavailable, use `python -m http.server 5500 --directory docs`.
 
 ### Authentication setup
 
