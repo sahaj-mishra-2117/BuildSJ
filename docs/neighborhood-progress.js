@@ -355,6 +355,18 @@
         }
 
         const highest = entries[0].completed;
+        const lowest = entries[entries.length - 1].completed;
+
+        // The more completed checklists a neighborhood has, the bolder its row.
+        const COUNT_WEIGHTS = [400, 500, 600, 700, 800];
+        function countWeight(completed) {
+            if (highest <= 0) return 600;
+            if (highest === lowest) return 700;
+            const ratio = (completed - lowest) / (highest - lowest);
+            const step = Math.round(ratio * (COUNT_WEIGHTS.length - 1));
+            return COUNT_WEIGHTS[Math.min(COUNT_WEIGHTS.length - 1, Math.max(0, step))];
+        }
+
         let currentRank = 0;
         let previousCount = null;
         entries.forEach((entry, index) => {
@@ -363,6 +375,7 @@
                 previousCount = entry.completed;
             }
             entry.rank = currentRank;
+            const weight = countWeight(entry.completed);
 
             const isCurrentNeighborhood =
                 context.available &&
@@ -385,12 +398,14 @@
             rankNumber.className = "neighborhood-chart-rank";
             rankNumber.setAttribute("aria-hidden", "true");
             rankNumber.textContent = String(currentRank);
+            rankNumber.style.fontWeight = String(Math.max(400, weight - 100));
 
             const name = document.createElement("span");
             name.className = "neighborhood-chart-name";
             const nameText = document.createElement("span");
             nameText.className = "neighborhood-chart-name-text";
             nameText.textContent = entry.neighborhood;
+            nameText.style.fontWeight = String(weight);
             name.appendChild(nameText);
             if (isCurrentNeighborhood) {
                 const marker = document.createElement("span");
@@ -402,6 +417,7 @@
             const count = document.createElement("strong");
             count.className = "neighborhood-chart-value";
             count.textContent = String(entry.completed);
+            count.style.fontWeight = String(weight);
 
             head.append(rankNumber, name, count);
 

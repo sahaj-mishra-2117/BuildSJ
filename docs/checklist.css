@@ -1655,3 +1655,10 @@ body.checklist-page {
         gap: 6px;
     }
 }
+.neighborhood-pie-slice.is-current-neighborhood {
+    stroke: black;
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
