@@ -1,4 +1,4 @@
-// Login and registration logic (email + password and Google).
+// Login and registration logic (email + password and OAuth providers).
 const emailEl = document.getElementById('email');
 const passwordEl = document.getElementById('password');
 const messageEl = document.getElementById('message');
@@ -76,6 +76,18 @@ document.getElementById('google-btn')?.addEventListener('click', async () => {
     provider: 'google',
     options: {
       redirectTo: returnUrl,
+    },
+  });
+  if (error) messageEl.textContent = error.message;
+});
+
+document.getElementById('microsoft-btn')?.addEventListener('click', async () => {
+  messageEl.textContent = '';
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: 'azure',
+    options: {
+      redirectTo: returnUrl,
+      scopes: 'email',
     },
   });
   if (error) messageEl.textContent = error.message;

@@ -11,12 +11,12 @@ Below is a technical overview of the app (made w/ AI tools)
 - An optional home marker on the map, saved locally in the current browser after confirmation.
 - Evacuation guidance and links to emergency resources.
 - Categorized preparation checklist with account-synced answers, neighborhood participation totals, and saved address support.
-- Email/password and Google sign-in using Supabase.
+- Email/password and Google/Microsoft sign-in using Supabase.
 - Responsive pages for desktop and mobile.
 
 ### Authentication setup
 
-Authentication and profile data use the Supabase project configured in `docs/supabase-client.js`. For a different Supabase project, update that file with its project URL and publishable key. Configure the Supabase Auth site URL and allowed redirect URLs for both local development and the deployed site. Enable Google as an auth provider in Supabase if Google sign-in is needed.
+Authentication and profile data use the Supabase project configured in `docs/supabase-client.js`. For a different Supabase project, update that file with its project URL and publishable key. Configure the Supabase Auth site URL and allowed redirect URLs for both local development and the deployed site. Enable Google and Azure (Microsoft) as auth providers in Supabase if those sign-in options are needed. For Microsoft sign-in, configure the Azure app's redirect URI using the callback URL shown by Supabase and provide the app credentials in the Supabase Azure provider settings.
 
 Never put a Supabase service-role key in the browser client.
 
