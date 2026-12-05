@@ -2,6 +2,7 @@
 const emailEl = document.getElementById('email');
 const passwordEl = document.getElementById('password');
 const messageEl = document.getElementById('message');
+const invalidPasswordShakeClass = 'invalid-password-shake';
 const query = new URLSearchParams(window.location.search);
 const returnPage = query.get('returnTo') === 'checklist.html'
   ? 'checklist.html'
@@ -15,6 +16,12 @@ document.querySelectorAll('[data-auth-link]').forEach((link) => {
   }
   link.href = url.href;
 });
+
+function shakeInvalidPassword() {
+  passwordEl.classList.remove(invalidPasswordShakeClass);
+  void passwordEl.offsetWidth;
+  passwordEl.classList.add(invalidPasswordShakeClass);
+}
 
 // If the user is already logged in, skip the login page
 supabaseClient.auth.getSession().then(({ data: { session } }) => {
@@ -54,6 +61,9 @@ document.getElementById('email-form').addEventListener('submit', async (e) => {
   });
   if (error) {
     messageEl.textContent = error.message;
+    const invalidCredentials = error.code === 'invalid_credentials'
+      || String(error.message || '').toLowerCase() === 'invalid login credentials';
+    if (invalidCredentials) shakeInvalidPassword();
   } else {
     window.location.href = returnUrl;
   }

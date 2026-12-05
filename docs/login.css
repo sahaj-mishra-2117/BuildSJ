@@ -271,6 +271,24 @@ h1 {
   outline-offset: 2px;
 }
 
+#password.invalid-password-shake {
+  animation: invalidPasswordShake 0.32s ease-in-out;
+}
+
+@keyframes invalidPasswordShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  20%, 60% {
+    transform: translateX(-6px);
+  }
+
+  40%, 80% {
+    transform: translateX(6px);
+  }
+}
+
 
 /* =====================================================
    7. LOG IN BUTTON
@@ -642,7 +660,8 @@ h1 {
   }
 
   .bg-media,
-  .scroll-cue span {
+  .scroll-cue span,
+  #password.invalid-password-shake {
     animation: none;
   }
 }
