@@ -1,4 +1,4 @@
-re# Builds the District 10 wildfire hazard map and writes it to docs/map.html.
+# Builds the District 10 wildfire hazard map and writes it to docs/map.html.
 
 # IMPORTANT
 # Run py .\map.py to generate the map
@@ -376,7 +376,7 @@ def main():
             highlight_function=official_area_highlight, smooth_factor=1.5,
             tooltip=folium.GeoJsonTooltip(
                 fields=["LABEL", "COMPLETION_RATE"],
-                aliases=["Neighborhood: ", "Average checklist completion: "],
+                aliases=["Neighborhood: ", "Average checklist progress: "],
                 sticky=True,
                 opacity=1,
             ),
@@ -400,7 +400,7 @@ def main():
             highlight_function=official_area_highlight, smooth_factor=1.5,
             tooltip=folium.GeoJsonTooltip(
                 fields=["LABEL", "COMPLETION_RATE"],
-                aliases=["Neighborhood or area: ", "Checklist progress: "],
+                aliases=["Neighborhood or area: ", "Average checklist progress: "],
                 sticky=True,
                 opacity=1,
             ),
