@@ -8,8 +8,8 @@
     const SVG_NS = "http://www.w3.org/2000/svg";
     const MAX_PIE_SLICES = 6; // 5 neighborhoods + "Other"
     const PIE_COLORS = [
-        "#2563eb", "#f59e0b", "#10b981", "#ef4444",
-        "#8b5cf6", "#06b6d4", "#94a3b8"
+        "var(--brand-950)", "var(--brand-800)", "var(--brand-600)",
+        "#c47a61", "#94716b", "#bb9a92"
     ];
 
     function cleanNeighborhood(value) {
@@ -83,6 +83,58 @@
         pie.hidden = true;
         list.before(pie);
         return pie;
+    }
+
+    function setChartMode(panel, mode) {
+        const pieButton = panel.querySelector('[data-chart-mode="pie"]');
+        if (mode === "pie" && pieButton?.disabled) return;
+
+        panel.dataset.neighborhoodChartMode = mode;
+        const chartHead = panel.querySelector(".neighborhood-chart-head");
+        const list = panel.querySelector("[data-neighborhood-list]");
+        const pie = panel.querySelector("[data-neighborhood-pie]");
+        if (chartHead) chartHead.hidden = mode === "pie";
+        if (list) list.hidden = mode === "pie";
+        if (pie) pie.hidden = mode !== "pie";
+
+        panel.querySelectorAll("[data-chart-mode]").forEach(button => {
+            button.setAttribute("aria-pressed", String(button.dataset.chartMode === mode));
+        });
+    }
+
+    function getChartSwitch(panel) {
+        let chartSwitch = panel.querySelector("[data-neighborhood-chart-switch]");
+        if (chartSwitch) return chartSwitch;
+
+        const chart = panel.querySelector("[data-neighborhood-chart]");
+        if (!chart) return null;
+
+        if (!panel.dataset.neighborhoodChartMode) {
+            panel.dataset.neighborhoodChartMode = "pie";
+        }
+
+        chartSwitch = document.createElement("div");
+        chartSwitch.className = "neighborhood-chart-switch";
+        chartSwitch.setAttribute("data-neighborhood-chart-switch", "");
+        chartSwitch.setAttribute("role", "group");
+        chartSwitch.setAttribute("aria-label", "Choose chart type");
+
+        [["pie", "Pie chart"], ["bar", "Bar chart"]].forEach(([mode, label]) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "neighborhood-chart-switch-button";
+            button.dataset.chartMode = mode;
+            button.textContent = label;
+            button.setAttribute(
+                "aria-pressed",
+                String(panel.dataset.neighborhoodChartMode === mode)
+            );
+            button.addEventListener("click", () => setChartMode(panel, mode));
+            chartSwitch.appendChild(button);
+        });
+
+        chart.before(chartSwitch);
+        return chartSwitch;
     }
 
     function renderPie(panel, entries, context) {
@@ -225,9 +277,11 @@
         const status = panel.querySelector("[data-neighborhood-status]");
         const chart = panel.querySelector("[data-neighborhood-chart]");
         const list = panel.querySelector("[data-neighborhood-list]");
+        const chartSwitch = getChartSwitch(panel);
 
         list.replaceChildren();
         chart.hidden = true;
+        if (chartSwitch) chartSwitch.hidden = true;
         const existingPie = panel.querySelector("[data-neighborhood-pie]");
         if (existingPie) existingPie.hidden = true;
 
@@ -342,6 +396,15 @@
 
         chart.hidden = false;
         renderPie(panel, entries, context);
+        if (chartSwitch) {
+            chartSwitch.hidden = false;
+            const pieButton = chartSwitch.querySelector('[data-chart-mode="pie"]');
+            if (pieButton) pieButton.disabled = completedTotal === 0;
+            if (completedTotal === 0 && panel.dataset.neighborhoodChartMode === "pie") {
+                panel.dataset.neighborhoodChartMode = "bar";
+            }
+            setChartMode(panel, panel.dataset.neighborhoodChartMode || "pie");
+        }
         if (status) {
             status.textContent =
                 "Only completed checklists count. Addresses aren't shown.";
@@ -367,6 +430,7 @@
                 const status = panel.querySelector("[data-neighborhood-status]");
                 const list = panel.querySelector("[data-neighborhood-list]");
                 const chart = panel.querySelector("[data-neighborhood-chart]");
+                const chartSwitch = panel.querySelector("[data-neighborhood-chart-switch]");
                 const pie = panel.querySelector("[data-neighborhood-pie]");
                 const personal = panel.querySelector("[data-neighborhood-personal]");
 
@@ -378,6 +442,7 @@
                 if (status) status.textContent = "Refresh the page to try again.";
                 if (list) list.replaceChildren();
                 if (chart) chart.hidden = true;
+                if (chartSwitch) chartSwitch.hidden = true;
                 if (pie) pie.hidden = true;
                 if (personal) {
                     personal.hidden = true;
