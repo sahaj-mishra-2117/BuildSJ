@@ -376,7 +376,7 @@
     return true;
   }
 
-  if (!registerLeafletProvider()) {
+  if (window.location.pathname.endsWith("/map.html") && !registerLeafletProvider()) {
     document.addEventListener("DOMContentLoaded", registerLeafletProvider);
     window.addEventListener("load", function () {
       if (!registerLeafletProvider()) {

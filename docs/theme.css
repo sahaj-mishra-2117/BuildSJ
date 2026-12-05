@@ -964,3 +964,23 @@ button.nav-link {
         white-space: normal;
     }
 }
+
+@media (max-width: 360px) {
+    body:is(.home-page, .map-page, .checklist-page, .information-page)
+        .site-header .site-nav {
+        column-gap: 4px;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    body:is(.home-page, .map-page, .checklist-page, .information-page)
+        .site-header .site-nav .auth-actions {
+        gap: 4px;
+    }
+
+    body:is(.home-page, .map-page, .checklist-page, .information-page)
+        .site-header .site-nav .auth-actions :is(#login-btn, #signup-btn, #account-btn) {
+        padding: 7px;
+        font-size: 0.78rem;
+    }
+}

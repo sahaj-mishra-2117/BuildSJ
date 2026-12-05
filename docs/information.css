@@ -1114,6 +1114,7 @@ body.information-page {
 
     .information-page .site-header .nav-link {
         flex-shrink: 0;
+        padding: 0 8px;
         white-space: nowrap;
     }
 }

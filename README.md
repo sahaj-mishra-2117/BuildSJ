@@ -30,6 +30,8 @@ Apply the migrations in `supabase/migrations/` to the configured Supabase projec
 
 Checklist answers sync for signed-in accounts. Neighborhood totals count accounts with at least one completed item; areas with fewer than five participating accounts are omitted. The count function returns only neighborhood names and totals, not profile details.
 
+The map shades specific neighborhoods by their average checklist completion percentage. It returns only the aggregated percentage and omits areas with fewer than five profiles.
+
 On the first sign-in after the migration, an existing browser-local checklist is copied into the account. Older progress totals cannot reveal which individual items were checked, so the backfill preserves the old completed-task count when individual answers are unavailable; that first sync must happen on the browser holding the previous checklist.
 
 ## Generate or refresh the map

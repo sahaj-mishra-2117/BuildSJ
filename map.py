@@ -176,6 +176,7 @@ def load_specific_neighborhoods():
         properties = feature.setdefault("properties", {})
         properties["COLOR"] = color
         properties["LABEL"] = _display_name(properties.get("NAME", ""))
+        properties["COMPLETION_RATE"] = "Not enough data"
     return data
 
 
@@ -186,8 +187,16 @@ def specific_neighborhood_halo_style(feature):
 
 
 def specific_neighborhood_style(feature):
-    return {"color": feature["properties"]["COLOR"], "weight": 2, "opacity": 0.9, "fill": False,
-            "lineCap": "round", "lineJoin": "round"}
+    return {
+        "color": feature["properties"]["COLOR"],
+        "weight": 2,
+        "opacity": 0.9,
+        "fill": True,
+        "fillColor": feature["properties"]["COLOR"],
+        "fillOpacity": 0,
+        "lineCap": "round",
+        "lineJoin": "round",
+    }
 
 
 def specific_neighborhood_highlight(feature):
@@ -211,6 +220,7 @@ LEGEND_HTML = """
     <li><span class="swatch" style="background:#e0a300"></span>Moderate</li>
     <li><span class="swatch" style="background:#9aa5b1"></span>Non-Hazard</li>
   </ul>
+  <p class="map-legend-note">Neighborhoods darken as average checklist progress rises. Shading appears with 5 or more profiles.</p>
 </details>
 """
 
@@ -313,12 +323,15 @@ def main():
             smooth_factor=1.5, control=False,
         ).add_to(specific_group)
 
-        folium.GeoJson(
+        specific_boundary_layer = folium.GeoJson(
             specific_hoods, name="Specific neighborhood boundaries",
             style_function=specific_neighborhood_style,
             highlight_function=specific_neighborhood_highlight, smooth_factor=1.5,
             tooltip=folium.GeoJsonTooltip(
-                fields=["LABEL"], aliases=["Neighborhood: "], sticky=True, opacity=1,
+                fields=["LABEL", "COMPLETION_RATE"],
+                aliases=["Neighborhood: ", "Average checklist completion: "],
+                sticky=True,
+                opacity=1,
             ),
         ).add_to(specific_group)
 
@@ -343,7 +356,7 @@ def main():
             folium.Element(
                 '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>'
                 '<script src="supabase-client.js"></script>'
-                '<script src="address-lookup.js"></script>'
+                '<script src="address-lookup.js?v=2"></script>'
                 '<script src="address-storage.js"></script>'
                 '<script src="map-address.js"></script>'
                 '<script src="local-house-marker.js"></script>'
@@ -366,6 +379,54 @@ def main():
                         const legend = document.querySelector(".map-legend");
                         if (legend) legend.removeAttribute("open");
                     }}
+
+                    const specificNeighborhoods = {specific_boundary_layer.get_name()};
+                    const normalizeNeighborhood = name =>
+                        String(name || "").replace(/\\s+n\\.?a\\.?c?\\.?$/i, "").trim().toLowerCase();
+
+                    supabaseClient.rpc("get_neighborhood_checklist_completion_rates")
+                        .then(function(result) {{
+                            if (result.error) throw result.error;
+                            if (!Array.isArray(result.data)) {{
+                                throw new Error("Neighborhood completion rates were not returned.");
+                            }}
+
+                            const rates = new Map();
+                            result.data.forEach(function(row) {{
+                                const neighborhood = normalizeNeighborhood(row.neighborhood);
+                                const rate = Number(row.completion_rate);
+                                if (neighborhood && Number.isFinite(rate)) {{
+                                    rates.set(neighborhood, Math.max(0, Math.min(100, rate)));
+                                }}
+                            }});
+
+                            function applyCompletionRate(layer) {{
+                                const feature = layer.feature;
+                                const properties = feature && feature.properties;
+                                if (properties && properties.NAME) {{
+                                    const rate = rates.get(normalizeNeighborhood(properties.NAME));
+                                    if (rate !== undefined) {{
+                                        properties.COMPLETION_RATE = Math.round(rate) + "%";
+                                        layer.setStyle({{
+                                            fill: true,
+                                            fillColor: properties.COLOR,
+                                            fillOpacity: 0.04 + (rate / 100) * 0.34
+                                        }});
+                                    }}
+                                }}
+                                if (typeof layer.eachLayer === "function") {{
+                                    layer.eachLayer(applyCompletionRate);
+                                }}
+                            }}
+
+                            applyCompletionRate(specificNeighborhoods);
+                        }})
+                        .catch(function(error) {{
+                            console.error(
+                                "Could not load neighborhood checklist completion rates:",
+                                error.message || error
+                            );
+                        }});
 
                     {map_name}.on("popupopen", function(event) {{
                         const marker = event.popup._source;
@@ -434,7 +495,7 @@ def main():
         # soon as it loads, so it has to run after Leaflet and Control.Geocoder.js.
         # Folium emits the plugin scripts after header scripts we add, so move the
         # tag to the end of the head here.
-        provider_script = '<script src="address-lookup.js"></script>'
+        provider_script = '<script src="address-lookup.js?v=2"></script>'
         if provider_script not in generated_html:
             raise ValueError("Could not find the address lookup script tag.")
         generated_html = generated_html.replace(provider_script, "", 1)
