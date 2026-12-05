@@ -4,6 +4,99 @@
 
 let previousFocus;
 let confettiCelebrated = false;
+/* =========================================
+   JOLLY CELEBRATION SOUND
+   ========================================= */
+
+async function playCelebrationSound() {
+
+    const AudioContext = window.AudioContext ||
+                         window.webkitAudioContext;
+
+    if (!AudioContext) return;
+
+    const audio = new AudioContext();
+    await audio.resume();
+
+    const start = audio.currentTime + 0.03;
+
+    function note(frequency, time, duration, volume, type = "sine") {
+
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+
+        oscillator.type = type;
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(0.0001, start + time);
+
+        gain.gain.exponentialRampToValueAtTime(
+            volume, start + time + 0.012
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001, start + time + duration
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
+
+        oscillator.start(start + time);
+        oscillator.stop(start + time + duration + 0.01);
+    }
+
+    // Happy, bouncy melody
+    const melody = [
+        [659.25, 0],
+        [783.99, 0.12],
+        [880, 0.24],
+        [783.99, 0.36],
+        [1046.5, 0.48],
+        [880, 0.72],
+        [987.77, 0.84],
+        [1174.66, 0.96],
+        [1318.51, 1.08],
+        [1046.5, 1.32],
+        [1567.98, 1.56]
+    ];
+
+    melody.forEach(([frequency, time]) => {
+        note(frequency, time, 0.32, 0.13, "triangle");
+        note(frequency * 2, time, 0.2, 0.035);
+    });
+
+    // Playful background notes
+    const bass = [
+        [261.63, 0],
+        [392, 0.24],
+        [329.63, 0.48],
+        [392, 0.72],
+        [293.66, 0.96],
+        [392, 1.20],
+        [261.63, 1.56]
+    ];
+
+    bass.forEach(([frequency, time]) => {
+        note(frequency, time, 0.23, 0.09);
+    });
+
+    // Happy final chord
+    [523.25, 659.25, 783.99, 1046.5, 1567.98]
+        .forEach(frequency => {
+            note(frequency, 1.56, 0.85, 0.045, "triangle");
+        });
+
+    // Sparkling bells
+    [2093, 2637, 3136, 4186]
+        .forEach((frequency, index) => {
+            note(frequency, 1.65 + index * 0.10, 0.4, 0.025);
+        });
+
+    // Release audio resources
+    setTimeout(() => {
+        audio.close().catch(() => {});
+    }, 3000);
+}
 
 /* =========================================
    RED AND GOLD CONFETTI ANIMATION
@@ -20,6 +113,9 @@ function launchConfetti() {
     ).matches) return;
 
     confettiCelebrated = true;
+    playCelebrationSound().catch(error => {
+    console.log("Celebration sound unavailable:", error);
+});
 
     const duration = 3000;
     const end = Date.now() + duration;

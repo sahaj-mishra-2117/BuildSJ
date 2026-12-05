@@ -306,7 +306,7 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css?v=3", "website.css")]
+        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=6")]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map
@@ -377,9 +377,9 @@ def main():
             folium.Element(
                 '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>'
                 '<script src="supabase-client.js"></script>'
-                '<script src="address-lookup.js?v=2"></script>'
+                '<script src="address-lookup.js?v=3"></script>'
                 '<script src="address-storage.js"></script>'
-                '<script src="map-address.js"></script>'
+                '<script src="map-address.js?v=3"></script>'
                 '<script src="local-house-marker.js"></script>'
             )
         )
@@ -576,12 +576,12 @@ def main():
                         const target = event.originalEvent && event.originalEvent.target;
                         if (target instanceof Element && target.closest(".leaflet-marker-icon")) return;
 
-                        /* Nearest address in the local index; no reverse-geocode call. */
-                        window.addressLookup.nearest(event.latlng.lat, event.latlng.lng, 250)
-                            .then(function(result) {{
-                                if (!result) return;
-                                const searchInput = document.querySelector(".leaflet-control-geocoder input");
-                                if (searchInput) searchInput.value = result.label;
+                        /* Offer nearby street choices when address points overlap. */
+                        window.addressLookup.nearestCandidates(event.latlng.lat, event.latlng.lng, 250)
+                            .then(function(candidates) {{
+                                window.dispatchEvent(new CustomEvent("map-address-candidates", {{
+                                    detail: {{ candidates }}
+                                }}));
                             }})
                             .catch(function(error) {{
                                 console.error("Could not look up the clicked map address:", error.message || error);
@@ -621,7 +621,7 @@ def main():
         # soon as it loads, so it has to run after Leaflet and Control.Geocoder.js.
         # Folium emits the plugin scripts after header scripts we add, so move the
         # tag to the end of the head here.
-        provider_script = '<script src="address-lookup.js?v=2"></script>'
+        provider_script = '<script src="address-lookup.js?v=3"></script>'
         if provider_script not in generated_html:
             raise ValueError("Could not find the address lookup script tag.")
         generated_html = generated_html.replace(provider_script, "", 1)

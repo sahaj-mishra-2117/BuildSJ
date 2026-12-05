@@ -279,6 +279,21 @@ html {
 .buildsj-address-suggestion:focus {
   background: var(--brand-50);
 }
+
+.buildsj-address-suggestion-note {
+  margin: 4px 8px 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.buildsj-address-suggestion small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
 .leaflet-container {
   font-family: var(--font-sans);
   background: #f6efed;
@@ -313,6 +328,10 @@ html {
   box-shadow:
     0 0 0 2px rgba(23, 28, 25, 0.08),
     0 8px 22px rgba(59, 10, 14, 0.16) !important;
+}
+
+.leaflet-control-geocoder.has-address-candidates {
+  z-index: 1101 !important;
 }
 
 .leaflet-control-geocoder-icon {

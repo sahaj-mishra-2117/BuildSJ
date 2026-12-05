@@ -14,6 +14,8 @@
   const NEIGHBORHOOD_RADIUS_METERS = 400;
   const FIRE_ZONE_RADIUS_METERS = 2000;
   const NEARBY_HOUSE_NUMBERS = 40;
+  const REVERSE_CANDIDATE_LIMIT = 5;
+  const REVERSE_CANDIDATE_WINDOW_METERS = 35;
   const METERS_PER_DEGREE_LAT = 111320;
 
   /* Street words people type and the spelling the index stores. */
@@ -275,32 +277,66 @@
     return results.slice(0, limit);
   }
 
-  async function nearest(lat, lng, maxMeters = Number.POSITIVE_INFINITY) {
+  async function nearestCandidates(
+    lat,
+    lng,
+    maxMeters = Number.POSITIVE_INFINITY,
+    limit = REVERSE_CANDIDATE_LIMIT
+  ) {
     const index = await loadIndex();
     const latitude = Number(lat);
     const longitude = Number(lng);
-    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
+    const radius = Number(maxMeters);
+    const resultLimit = Number.isSafeInteger(limit) && limit > 0
+      ? limit
+      : REVERSE_CANDIDATE_LIMIT;
+    if (
+      !Number.isFinite(latitude) ||
+      !Number.isFinite(longitude) ||
+      Number.isNaN(radius) ||
+      radius < 0
+    ) return [];
 
     const points = index.json.points;
     const cos = Math.cos((latitude * Math.PI) / 180);
-    let best = -1;
-    let bestSquared = Number.POSITIVE_INFINITY;
+    const nearestByStreet = new Map();
 
     for (let i = 0; i < points.length; i++) {
+      const street = index.entriesById[points[i][0]];
+      if (!street) continue;
       const dLat = points[i][2] / 1e6 - latitude;
       const dLng = (points[i][3] / 1e6 - longitude) * cos;
       const squared = dLat * dLat + dLng * dLng;
-      if (squared < bestSquared) {
-        bestSquared = squared;
-        best = i;
+      const meters = Math.sqrt(squared) * METERS_PER_DEGREE_LAT;
+      if (meters > radius) continue;
+
+      const current = nearestByStreet.get(street.key);
+      if (!current || squared < current.squared) {
+        nearestByStreet.set(street.key, { position: i, squared, meters });
       }
     }
 
-    if (best < 0) return null;
-    const meters = Math.sqrt(bestSquared) * METERS_PER_DEGREE_LAT;
-    if (meters > maxMeters) return null;
+    const candidates = Array.from(nearestByStreet.values())
+      .map(candidate => recordFor(index, candidate.position, { meters: candidate.meters }))
+      .sort((a, b) =>
+        a.meters - b.meters ||
+        a.street.localeCompare(b.street) ||
+        a.housenumber.localeCompare(b.housenumber, undefined, { numeric: true })
+      );
+    if (!candidates.length) return [];
 
-    return recordFor(index, best, { meters });
+    const cutoff = Math.min(
+      radius,
+      candidates[0].meters + REVERSE_CANDIDATE_WINDOW_METERS
+    );
+    return candidates
+      .filter(candidate => candidate.meters <= cutoff)
+      .slice(0, resultLimit);
+  }
+
+  async function nearest(lat, lng, maxMeters = Number.POSITIVE_INFINITY) {
+    const candidates = await nearestCandidates(lat, lng, maxMeters, 1);
+    return candidates[0] || null;
   }
 
   function coordinatesOf(coordinates) {
@@ -341,6 +377,7 @@
     ready,
     suggest,
     nearest,
+    nearestCandidates,
     label,
     neighborhoodFor,
     fireZoneFor,
@@ -367,8 +404,8 @@
           return (await suggest(query)).map(toLeaflet);
         },
         async reverse(latlng) {
-          const hit = await nearest(latlng.lat, latlng.lng, 250);
-          return hit ? [toLeaflet(hit)] : [];
+          const candidates = await nearestCandidates(latlng.lat, latlng.lng, 250);
+          return candidates.map(toLeaflet);
         },
       };
     };
