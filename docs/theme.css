@@ -19,10 +19,14 @@
   --brand-500: #e34f45;
   --brand-100: #f8d9d6;
   --brand-50:  #fff1ef;
+  --chart-rust: #c47a61;
+  --chart-stone: #94716b;
+  --chart-clay: #bb9a92;
 
   /* Neutrals */
   --ink: #281719;
   --ink-soft: #514043;
+  --ink-contrast: #000000;
   --muted: #78696a;
   --line: #eadcdb;
   --surface: #ffffff;

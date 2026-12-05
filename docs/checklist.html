@@ -19,20 +19,20 @@
           rel="stylesheet">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="theme.css">
-    <link rel="stylesheet" href="checklist.css?v=4">
-    <link rel="stylesheet" href="neighborhood-progress.css?v=7">
+    <link rel="stylesheet" href="theme.css?v=2">
+    <link rel="stylesheet" href="checklist.css?v=5">
+    <link rel="stylesheet" href="neighborhood-progress.css?v=11">
 
     <!-- Checklist functionality -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js"></script>
     <script src="address-lookup.js?v=2"></script>
     <script src="address-storage.js?v=2"></script>
-    <script src="neighborhood-progress.js?v=9" defer></script>
+    <script src="neighborhood-progress.js?v=12" defer></script>
     <!-- Red and gold confetti library -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
 
-<script src="checklist-sync.js?v=10" defer></script>
+<script src="checklist-sync.js?v=12" defer></script>
     <script src="checklist-address.js" defer></script>
 </head>
 
@@ -465,8 +465,11 @@
                 <div class="neighborhood-count-results">
                     <p class="neighborhood-count-summary" role="status" aria-live="polite" aria-atomic="true">
                         <strong data-neighborhood-total>—</strong>
+                        <span data-neighborhood-summary>Loading the neighborhood totals…</span>
                     </p>
-                    <div class="neighborhood-chart" data-neighborhood-chart hidden>
+                    <p class="neighborhood-chart-summary" data-neighborhood-chart-summary hidden></p>
+                    <div class="neighborhood-chart" data-neighborhood-chart role="group"
+                         aria-label="Completed checklists by neighborhood" hidden>
                         <div class="neighborhood-chart-head" aria-hidden="true">
                             <span>Neighborhood</span>
                             <span>Completed checklists</span>
@@ -517,6 +520,27 @@
 
     </div>
 
+</div>
+
+<div id="checklist-signin-prompt"
+     class="congrats-overlay checklist-signin-overlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="checklist-signin-title"
+     aria-describedby="checklist-signin-description"
+     hidden>
+    <div class="checklist-signin-box">
+        <h2 id="checklist-signin-title">Keep your checklist with you</h2>
+        <p id="checklist-signin-description">
+            Sign in to save your answers to your account and pick up where you left off on another device.
+            For now, your progress stays in this browser.
+        </p>
+        <div class="checklist-signin-actions">
+            <a class="btn btn-primary" href="login.html?returnTo=checklist.html">Sign in to save</a>
+            <a class="btn btn-secondary" href="signup.html?returnTo=checklist.html">Create an account</a>
+            <button type="button" class="checklist-signin-dismiss">Keep checking</button>
+        </div>
+    </div>
 </div>
 
 </body>

@@ -72,7 +72,7 @@
     justify-content: center;
     margin-top: 16px;
     padding: 9px 13px;
-    color: #ffffff;
+    color: var(--surface);
     background: var(--brand-800);
     border: 1px solid var(--brand-800);
     border-radius: var(--radius-sm);
@@ -96,8 +96,9 @@
 
 .neighborhood-count-summary {
     display: flex;
-    align-items: baseline;
-    gap: 12px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
     margin: 0 0 18px;
     color: var(--brand-950);
 }
@@ -115,6 +116,17 @@
     color: var(--ink-soft);
     font-size: 1rem;
     line-height: 1.4;
+}
+
+.neighborhood-chart-summary {
+    max-width: 58ch;
+    margin: 0 0 12px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+}
+
+.neighborhood-chart-summary[hidden] {
+    display: none;
 }
 
 .neighborhood-count-note {
@@ -277,6 +289,7 @@
 
 /* ---- Pie chart ---- */
 .neighborhood-pie {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     align-items: center;
@@ -310,6 +323,35 @@
 
 .neighborhood-pie-slice:hover {
     opacity: 0.82;
+}
+
+.neighborhood-pie-slice:focus-visible {
+    stroke: var(--brand-950);
+    stroke-width: 5;
+    filter: drop-shadow(0 0 2px var(--surface)) drop-shadow(0 0 3px var(--brand-950));
+    outline: none;
+}
+
+.neighborhood-pie-tooltip {
+    position: absolute;
+    top: 12px;
+    left: 21.25%;
+    z-index: 1;
+    max-width: calc(100% - 24px);
+    padding: 6px 9px;
+    color: #ffffff;
+    background: var(--brand-950);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    text-align: center;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.neighborhood-pie-tooltip[hidden] {
+    display: none;
 }
 
 .neighborhood-pie-percentage {
@@ -354,7 +396,7 @@
 }
 
 .neighborhood-pie-legend li.is-current-neighborhood .neighborhood-pie-label::after {
-    content: " (you)";
+    content: " · Your neighborhood";
     color: var(--brand-700);
     font-size: 0.72rem;
     font-weight: 700;
@@ -420,5 +462,9 @@
 
     .neighborhood-pie-legend {
         width: 100%;
+    }
+
+    .neighborhood-pie-tooltip {
+        left: 50%;
     }
 }

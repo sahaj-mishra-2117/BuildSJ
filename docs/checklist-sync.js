@@ -3,7 +3,31 @@
    ========================================= */
 
 let previousFocus;
+let signInPromptPreviousFocus;
 let confettiCelebrated = false;
+
+function showChecklistSignInPrompt(returnFocusTo = document.activeElement) {
+    const prompt = document.getElementById("checklist-signin-prompt");
+    if (!prompt || !prompt.hidden) return;
+
+    signInPromptPreviousFocus = returnFocusTo;
+    prompt.hidden = false;
+    prompt.querySelector(".btn-primary").focus();
+}
+
+function closeChecklistSignInPrompt() {
+    const prompt = document.getElementById("checklist-signin-prompt");
+    if (!prompt || prompt.hidden) return;
+
+    prompt.hidden = true;
+    if (signInPromptPreviousFocus?.isConnected && !signInPromptPreviousFocus.disabled) {
+        signInPromptPreviousFocus.focus();
+    } else {
+        document.getElementById("submit-checklist")?.focus();
+    }
+    signInPromptPreviousFocus = null;
+}
+
 /* =========================================
    JOLLY CELEBRATION SOUND
    ========================================= */
@@ -188,6 +212,28 @@ function closeCongratulations() {
 }
 
 document.addEventListener("keydown", event => {
+    const signInPrompt = document.getElementById("checklist-signin-prompt");
+    if (signInPrompt && !signInPrompt.hidden) {
+        if (event.key === "Escape") {
+            event.preventDefault();
+            closeChecklistSignInPrompt();
+        } else if (event.key === "Tab") {
+            const focusable = Array.from(
+                signInPrompt.querySelectorAll('a[href], button:not(:disabled)')
+            );
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+        return;
+    }
+
     const popup = document.getElementById("congrats-popup");
     if (!popup || popup.hidden) return;
 
@@ -207,10 +253,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const readinessButton = document.getElementById("readiness-next-button");
     const submitButton = document.getElementById("submit-checklist");
     const submitStatus = document.getElementById("submit-status");
+    const signInPrompt = document.getElementById("checklist-signin-prompt");
 
     if (!checkboxes.length || !submitButton || !progressBar || !progressText || !submitStatus) return;
 
     const legacyStorageKey = checkbox => `buildSJ.checklist.${checkbox.id}`;
+    signInPrompt?.querySelector(".checklist-signin-dismiss")
+        .addEventListener("click", closeChecklistSignInPrompt);
+    signInPrompt?.addEventListener("click", event => {
+        if (event.target === signInPrompt) closeChecklistSignInPrompt();
+    });
 
     function activateChecklistTab(selectedTab, moveFocus = false) {
         checklistTabs.forEach(tab => {
@@ -394,12 +446,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    function redirectToLogin() {
-        const loginUrl = new URL("login.html", window.location.href);
-        loginUrl.searchParams.set("returnTo", "checklist.html");
-        window.location.assign(loginUrl);
-    }
-
     async function initializeChecklist() {
         checkboxes.forEach(checkbox => {
             checkbox.disabled = true;
@@ -417,9 +463,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             } else {
                 checkboxes.forEach(checkbox => {
-                    checkbox.checked = false;
+                    checkbox.checked = localStorage.getItem(legacyStorageKey(checkbox)) === "true";
                 });
-                submitStatus.textContent = "Sign in to save your checklist across devices.";
+                submitStatus.textContent =
+                    "Your checklist stays in this browser. Sign in to save it to your account.";
             }
         } catch (error) {
             console.error("Could not load checklist data:", error.message || error);
@@ -445,8 +492,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (error) throw error;
 
                     if (!data.session) {
-                        checkbox.checked = savedChecked;
-                        redirectToLogin();
+                        localStorage.setItem(legacyStorageKey(checkbox), String(requestedValue));
+                        savedChecked = requestedValue;
+                        updateProgress();
+                        const completedAfter = getProgressState().checkedCount === checkboxes.length;
+                        submitStatus.textContent = completedAfter
+                            ? "Your checklist is complete in this browser. Sign in to save it to your account."
+                            : "Your checklist is saved in this browser. Sign in to save it to your account.";
+                        if (completedAfter) showChecklistSignInPrompt(checkbox);
                         return;
                     }
 
@@ -493,7 +546,9 @@ if (completedBefore !== completedAfter) {
             const { data, error } = await supabaseClient.auth.getSession();
             if (error) throw error;
             if (!data.session) {
-                redirectToLogin();
+                submitStatus.textContent =
+                    "Your checklist is saved in this browser. Sign in to save it to your account.";
+                showChecklistSignInPrompt(submitButton);
                 return;
             }
 

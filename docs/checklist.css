@@ -1365,6 +1365,78 @@ body.checklist-page {
     }
 
 }
+
+.checklist-signin-overlay {
+    z-index: 9998;
+}
+
+.checklist-signin-box {
+    width: min(460px, 100%);
+    padding: clamp(24px, 5vw, 34px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--brand-700);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    text-align: left;
+    animation: checklistSignInIn 0.24s ease-out both;
+}
+
+.checklist-signin-box h2 {
+    margin: 0 0 12px;
+    color: var(--brand-950);
+    font-size: clamp(1.45rem, 4vw, 1.8rem);
+}
+
+.checklist-signin-box p {
+    margin: 0;
+    color: var(--ink-soft);
+    line-height: 1.6;
+}
+
+.checklist-signin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.checklist-signin-dismiss {
+    padding: 8px 4px;
+    color: var(--brand-700);
+    background: transparent;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.checklist-signin-dismiss:focus-visible {
+    outline: 2px solid var(--brand-700);
+    outline-offset: 3px;
+}
+
+@keyframes checklistSignInIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .checklist-signin-box {
+        animation: none;
+    }
+}
+
 /* =========================================
    ACCOUNT BUTTON
    ========================================= */
