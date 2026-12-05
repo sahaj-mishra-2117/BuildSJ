@@ -1,4 +1,4 @@
-# Builds the District 10 wildfire hazard map and writes it to docs/map.html.
+re# Builds the District 10 wildfire hazard map and writes it to docs/map.html.
 
 # IMPORTANT
 # Run py .\map.py to generate the map
