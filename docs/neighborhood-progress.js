@@ -4,6 +4,14 @@
 
     const knownFireZones = new Set(["Very High", "High", "Moderate", "Non-Hazard"]);
 
+    // ---- Pie chart settings ----
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const MAX_PIE_SLICES = 6; // 5 neighborhoods + "Other"
+    const PIE_COLORS = [
+        "#2563eb", "#f59e0b", "#10b981", "#ef4444",
+        "#8b5cf6", "#06b6d4", "#94a3b8"
+    ];
+
     function cleanNeighborhood(value) {
         return String(value ?? "").trim().replace(/\s+NA$/i, "").trim();
     }
@@ -34,6 +42,141 @@
             console.error("Could not load your saved neighborhood and fire-hazard category:", error.message || error);
             return { available: false, signedIn: false, neighborhood: "", fireZone: "" };
         }
+    }
+
+    // ---- Pie chart helpers ----
+    function polarPoint(cx, cy, radius, angle) {
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    }
+
+    function buildPieSlices(entries, currentNeighborhood) {
+        const positive = entries.filter(entry => entry.completed > 0);
+        const current = currentNeighborhood.toLocaleLowerCase();
+        const toSlice = entry => ({
+            label: entry.neighborhood,
+            value: entry.completed,
+            isCurrent: !!current && entry.neighborhood.toLocaleLowerCase() === current
+        });
+
+        if (positive.length <= MAX_PIE_SLICES) return positive.map(toSlice);
+
+        const top = positive.slice(0, MAX_PIE_SLICES - 1).map(toSlice);
+        const otherEntries = positive.slice(MAX_PIE_SLICES - 1);
+        top.push({
+            label: `Other (${otherEntries.length})`,
+            value: otherEntries.reduce((sum, entry) => sum + entry.completed, 0),
+            isCurrent: false
+        });
+        return top;
+    }
+
+    function getPieContainer(panel) {
+        let pie = panel.querySelector("[data-neighborhood-pie]");
+        if (pie) return pie;
+
+        const list = panel.querySelector("[data-neighborhood-list]");
+        if (!list) return null;
+
+        pie = document.createElement("div");
+        pie.className = "neighborhood-pie";
+        pie.setAttribute("data-neighborhood-pie", "");
+        pie.hidden = true;
+        list.before(pie);
+        return pie;
+    }
+
+    function renderPie(panel, entries, context) {
+        const pie = getPieContainer(panel);
+        if (!pie) return;
+
+        pie.replaceChildren();
+        const slices = buildPieSlices(
+            entries,
+            context.available && context.signedIn ? context.neighborhood : ""
+        );
+        const total = slices.reduce((sum, slice) => sum + slice.value, 0);
+        if (!total) {
+            pie.hidden = true;
+            return;
+        }
+
+        const size = 200;
+        const cx = size / 2;
+        const cy = size / 2;
+        const radius = size / 2 - 4;
+
+        const svg = document.createElementNS(SVG_NS, "svg");
+        svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+        svg.setAttribute("class", "neighborhood-pie-svg");
+        svg.setAttribute("role", "img");
+        svg.setAttribute(
+            "aria-label",
+            "Pie chart of completed checklists by neighborhood: " +
+            slices.map(s => `${s.label}, ${s.value}`).join("; ")
+        );
+
+        let angle = -Math.PI / 2; // start at 12 o'clock
+        slices.forEach((slice, index) => {
+            const fraction = slice.value / total;
+            const color = PIE_COLORS[index % PIE_COLORS.length];
+            slice.color = color;
+            slice.percent = Math.round(fraction * 100);
+
+            let shape;
+            if (fraction >= 0.9999) {
+                // A single slice can't be drawn as an arc, so use a full circle
+                shape = document.createElementNS(SVG_NS, "circle");
+                shape.setAttribute("cx", cx);
+                shape.setAttribute("cy", cy);
+                shape.setAttribute("r", radius);
+            } else {
+                const end = angle + fraction * 2 * Math.PI;
+                const [x1, y1] = polarPoint(cx, cy, radius, angle);
+                const [x2, y2] = polarPoint(cx, cy, radius, end);
+                const largeArc = fraction > 0.5 ? 1 : 0;
+                shape = document.createElementNS(SVG_NS, "path");
+                shape.setAttribute(
+                    "d",
+                    `M ${cx} ${cy} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2} Z`
+                );
+                angle = end;
+            }
+
+            shape.setAttribute("fill", color);
+            shape.setAttribute(
+                "class",
+                "neighborhood-pie-slice" + (slice.isCurrent ? " is-current-neighborhood" : "")
+            );
+            const title = document.createElementNS(SVG_NS, "title");
+            title.textContent = `${slice.label}: ${slice.value} (${slice.percent}%)`;
+            shape.appendChild(title);
+            svg.appendChild(shape);
+        });
+
+        const legend = document.createElement("ul");
+        legend.className = "neighborhood-pie-legend";
+        slices.forEach(slice => {
+            const item = document.createElement("li");
+            if (slice.isCurrent) item.classList.add("is-current-neighborhood");
+
+            const swatch = document.createElement("span");
+            swatch.className = "neighborhood-pie-swatch";
+            swatch.style.backgroundColor = slice.color;
+            swatch.setAttribute("aria-hidden", "true");
+
+            const label = document.createElement("span");
+            label.className = "neighborhood-pie-label";
+            label.textContent = slice.label;
+
+            const value = document.createElement("strong");
+            value.textContent = `${slice.value} (${slice.percent}%)`;
+
+            item.append(swatch, label, value);
+            legend.appendChild(item);
+        });
+
+        pie.append(svg, legend);
+        pie.hidden = false;
     }
 
     function renderPersonalStatus(panel, entries, context) {
@@ -85,6 +228,8 @@
 
         list.replaceChildren();
         chart.hidden = true;
+        const existingPie = panel.querySelector("[data-neighborhood-pie]");
+        if (existingPie) existingPie.hidden = true;
 
         const entries = (rows || [])
             .map(row => ({
@@ -196,9 +341,10 @@
         });
 
         chart.hidden = false;
+        renderPie(panel, entries, context);
         if (status) {
             status.textContent =
-                "Only completed checklists count. Addresses' aren't shown.";
+                "Only completed checklists count. Addresses aren't shown.";
         }
         renderPersonalStatus(panel, entries, context);
     }
@@ -221,6 +367,7 @@
                 const status = panel.querySelector("[data-neighborhood-status]");
                 const list = panel.querySelector("[data-neighborhood-list]");
                 const chart = panel.querySelector("[data-neighborhood-chart]");
+                const pie = panel.querySelector("[data-neighborhood-pie]");
                 const personal = panel.querySelector("[data-neighborhood-personal]");
 
                 if (total) total.textContent = "—";
@@ -231,6 +378,7 @@
                 if (status) status.textContent = "Refresh the page to try again.";
                 if (list) list.replaceChildren();
                 if (chart) chart.hidden = true;
+                if (pie) pie.hidden = true;
                 if (personal) {
                     personal.hidden = true;
                     personal.textContent = "";
