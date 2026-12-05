@@ -19,16 +19,16 @@
           rel="stylesheet">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="theme.css?v=2">
-    <link rel="stylesheet" href="checklist.css?v=5">
-    <link rel="stylesheet" href="neighborhood-progress.css?v=12">
+    <link rel="stylesheet" href="theme.css?v=4">
+    <link rel="stylesheet" href="checklist.css?v=6">
+    <link rel="stylesheet" href="neighborhood-progress.css?v=13">
 
     <!-- Checklist functionality -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js"></script>
     <script src="address-lookup.js?v=2"></script>
     <script src="address-storage.js?v=2"></script>
-    <script src="neighborhood-progress.js?v=13" defer></script>
+    <script src="neighborhood-progress.js?v=14" defer></script>
     <!-- Red and gold confetti library -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
 
@@ -45,7 +45,7 @@
   <header class="site-header">
     <nav class="site-nav">
 
-        <a style="font-weight: 600; letter-spacing: 1.2px;" href="home.html" class="brand">
+        <a href="home.html" class="brand">
             District 10 Fire Safety
         </a>
 
@@ -465,7 +465,9 @@
                 <div class="neighborhood-count-results">
                     <p class="neighborhood-count-summary" role="status" aria-live="polite" aria-atomic="true">
                         <strong data-neighborhood-total>—</strong>
+                        <span class="neighborhood-count-caption" data-neighborhood-caption></span>
                     </p>
+                    <p class="neighborhood-count-generated-summary" data-neighborhood-summary hidden></p>
                     <div class="neighborhood-chart" data-neighborhood-chart role="group"
                          aria-label="Completed checklists by neighborhood" hidden>
                         <div class="neighborhood-chart-head" aria-hidden="true">
@@ -476,7 +478,7 @@
                             aria-label="Neighborhoods ranked by completed checklists"></ol>
                     </div>
                     <p class="neighborhood-count-note" data-neighborhood-status>
-                        Only completed checklists count. Addresses' aren't shown.
+                        Only completed checklists count. Addresses aren't shown.
                     </p>
                 </div>
             </section>

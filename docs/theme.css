@@ -22,24 +22,97 @@
   --chart-rust: #c47a61;
   --chart-stone: #94716b;
   --chart-clay: #bb9a92;
+  --brand-text-soft: #f9dedc;
+  --brand-pale: #f4b9b4;
+  --brand-surface: #f8f1ee;
 
   /* Neutrals */
   --ink: #281719;
   --ink-soft: #514043;
   --ink-contrast: #000000;
+  --ink-hover: #171a20;
+  --ink-error: #9c342d;
+  --ink-disabled: #999999;
+  --ink-shadow-12: rgba(40, 23, 25, 0.12);
+  --ink-shadow-24: rgba(40, 23, 25, 0.24);
   --muted: #78696a;
   --line: #eadcdb;
+  --line-strong: #ead0ce;
+  --line-accent: #e9c9c7;
+  --line-soft: #e2b9b7;
+  --line-warm: #d9c4c0;
+  --line-hover: #c9aaa6;
+  --line-control: #aacccc;
+  --line-neutral: #cccccc;
   --surface: #ffffff;
+  --surface-soft: #fff9f7;
+  --surface-muted: #f3efec;
+  --surface-warm: #f0e9e3;
+  --surface-hover: #f4f4f4;
   --page: #f8f6f3;
+  --map-marker: #354a5e;
+
+  /* Translucent interface colors */
+  --white-05: rgba(255, 255, 255, 0.05);
+  --white-06: rgba(255, 255, 255, 0.06);
+  --white-08: rgba(255, 255, 255, 0.08);
+  --white-10: rgba(255, 255, 255, 0.1);
+  --white-12: rgba(255, 255, 255, 0.12);
+  --white-18: rgba(255, 255, 255, 0.18);
+  --white-40: rgba(255, 255, 255, 0.4);
+  --white-75: rgba(255, 255, 255, 0.75);
+  --white-78: rgba(255, 255, 255, 0.78);
+  --white-80: rgba(255, 255, 255, 0.8);
+  --white-82: rgba(255, 255, 255, 0.82);
+  --white-85: rgba(255, 255, 255, 0.85);
+  --white-87: rgba(255, 255, 255, 0.87);
+  --white-88: rgba(255, 255, 255, 0.88);
+  --white-90: rgba(255, 255, 255, 0.9);
+  --scrim-07: rgba(59, 10, 14, 0.07);
+  --scrim-12: rgba(59, 10, 14, 0.12);
+  --scrim-42: rgba(59, 10, 14, 0.42);
+  --scrim-52: rgba(59, 10, 14, 0.52);
+  --scrim-62: rgba(59, 10, 14, 0.62);
+  --scrim-82: rgba(59, 10, 14, 0.82);
+  --scrim-14: rgba(59, 10, 14, 0.14);
+  --scrim-16: rgba(59, 10, 14, 0.16);
+  --focus-shadow: rgba(23, 28, 25, 0.08);
+  --focus-border: rgba(23, 28, 25, 0.3);
+  --brand-border: rgba(134, 27, 34, 0.18);
+  --black-12: rgba(0, 0, 0, 0.12);
 
   /* Shape, depth, rhythm */
   --radius-sm: 8px;
   --radius: 12px;
   --radius-lg: 12px;
+  --radius-card: var(--radius);
+  --radius-control: var(--radius-sm);
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+  --radius-nav: 0 0 var(--radius-sm) var(--radius-sm);
   --shadow-sm: 0 1px 2px rgba(40, 23, 25, 0.04), 0 3px 8px rgba(40, 23, 25, 0.04);
   --shadow-md: 0 8px 24px rgba(40, 23, 25, 0.12);
-  --header-height: 64px;
+  --shadow-card: var(--shadow-sm);
+  --shadow-header: 0 1px 3px rgba(59, 10, 14, 0.12);
+  --shadow-dropdown: 0 4px 14px rgba(0, 0, 0, 0.12);
+  --shadow-geocoder: 0 6px 18px rgba(59, 10, 14, 0.14);
+  --shadow-geocoder-focus: 0 0 0 2px var(--focus-shadow), 0 8px 22px var(--scrim-16);
+  --shadow-marker: 0 2px 6px var(--ink-shadow-24);
+  --shadow-pie: 0 5px 10px var(--ink-shadow-12);
+  --shadow-suggestion: 0 8px 20px var(--black-12);
+  --shadow-swatch: inset 0 0 0 1px var(--scrim-12);
+  --header-height: 80px;
   --page-width: 1450px;
+
+  /* Spacing scale for shared layout and components */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
 
   /* Prata gives headings a classic display style; Open Sans keeps interface text clear. */
   --font-sans: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto,
@@ -124,7 +197,7 @@ img {
 :focus-visible {
   outline: 3px solid var(--brand-700);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
 }
 
 ::selection {
@@ -156,11 +229,11 @@ img {
 
 /* White content card */
 .panel {
-  padding: clamp(20px, 3vw, 32px);
+  padding: clamp(var(--space-5), 3vw, var(--space-6));
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 /* =========================================================
@@ -172,27 +245,27 @@ img {
   top: 0;
   z-index: 100;
   background: var(--brand-900);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 1px 3px rgba(59, 10, 14, 0.12);
+  border-bottom: 1px solid var(--white-10);
+  box-shadow: var(--shadow-header);
 }
 
 .site-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-4);
   width: min(var(--page-width), 100%);
   min-height: var(--header-height);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 var(--space-5);
 }
 
 /* Brand */
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: #fff;
+  gap: var(--space-3);
+  color: var(--surface);
   /* Serif brand name: reads as an organisation, not a product logo */
   font-family: var(--font-serif);
   font-size: 1.3rem;
@@ -207,15 +280,15 @@ img {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 /* Nav items use a small corner radius instead of fully rounded pills.
    Squares and small radii read as "institution"; full pills read as "app". */
 .nav-link {
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  color: rgba(255, 255, 255, 0.8);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--white-80);
   font-size: 0.92rem;
   font-weight: 500;
   text-decoration: none;
@@ -224,8 +297,8 @@ img {
 }
 
 .nav-link:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.12);
+  color: var(--surface);
+  background: var(--white-12);
 }
 
 button.nav-link {
@@ -240,24 +313,6 @@ button.nav-link {
   display: none !important;
 }
 
-/* Active tab — each page sets one body class, so no JavaScript is needed.
-   Solid white tab, no drop shadow: the colour swap alone marks the current page. */
-.home-page .nav-home,
-.map-page .nav-map,
-.checklist-page .nav-checklist {
-  color: var(--brand-900);
-  background: #fff;
-  font-weight: 600;
-}
-
-/* Keep the active tab solid while hovered */
-.home-page .nav-home:hover,
-.map-page .nav-map:hover,
-.checklist-page .nav-checklist:hover {
-  color: var(--brand-900);
-  background: #fff;
-}
-
 /* =========================================================
    4. Buttons
    ========================================================= */
@@ -266,11 +321,11 @@ button.nav-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 11px 20px;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
   border: 1px solid transparent;
   /* Small radius, not a pill: matches the nav and the cards. */
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 600;
@@ -282,7 +337,7 @@ button.nav-link {
 }
 
 .btn-primary {
-  color: #fff;
+  color: var(--surface);
   background: var(--brand-700);
 }
 
@@ -292,7 +347,7 @@ button.nav-link {
 
 .btn-secondary {
   color: var(--brand-800);
-  background: #fff;
+  background: var(--surface);
   border-color: var(--line);
 }
 
@@ -305,12 +360,12 @@ button.nav-link {
    5. Responsive + accessibility
    ========================================================= */
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
   .site-nav {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
-    padding: 10px 14px;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
   }
 
   .nav-links {
@@ -320,7 +375,7 @@ button.nav-link {
   }
 
   .nav-link {
-    padding: 7px 12px;
+    padding: var(--space-2) var(--space-3);
     font-size: 0.9rem;
   }
 }
@@ -343,15 +398,15 @@ button.nav-link {
 .map-page .nav-map,
 .checklist-page .nav-checklist,
 .information-page .nav-information {
-    color: #ffffff;
-    border-bottom: 2px solid #ffffff;
+    color: var(--surface);
+    border-bottom: 2px solid var(--surface);
     font-weight: 700;
 }
 
 /* Hover effect */
 
 .site-nav .nav-link:hover {
-    color: #f9dedc;
+    color: var(--brand-text-soft);
 }
 
 /* Make all four tabs fit on smaller screens */
@@ -390,7 +445,7 @@ button.nav-link {
 .site-header {
     width: 100%;
     background: var(--brand-900);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid var(--white-08);
     box-sizing: border-box;
 }
 
@@ -400,11 +455,11 @@ button.nav-link {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: var(--space-5);
 
     width: 100%;
-    min-height: 76px;
-    padding: 0 22px;
+    min-height: var(--header-height);
+    padding: 0 var(--space-5);
     box-sizing: border-box;
 }
 
@@ -413,9 +468,9 @@ button.nav-link {
 .site-nav .brand {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-3);
 
-    color: #ffffff;
+    color: var(--surface);
     font-family: var(--font-serif);
     font-size: 1.5rem;
     font-weight: 400;
@@ -429,7 +484,7 @@ button.nav-link {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 18px;
+    gap: var(--space-4);
     flex-wrap: wrap;
 }
 
@@ -437,13 +492,13 @@ button.nav-link {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 4px;
+    gap: var(--space-1);
     flex-shrink: 0;
 }
 
 @media (min-width: 901px) {
     .site-nav .auth-actions {
-        margin-right: 20px;
+        margin-right: var(--space-5);
     }
 }
 
@@ -456,14 +511,14 @@ button.nav-link {
     align-items: center;
     justify-content: center;
 
-    padding: 13px 15px;
+    padding: var(--space-3) var(--space-4);
 
-    color: rgba(255,255,255,0.85);
+    color: var(--white-85);
     background: transparent;
 
     border: none;
     border-bottom: 2px solid transparent;
-    border-radius: 0 0 10px 10px;
+    border-radius: var(--radius-nav);
 
     font-family: var(--font-sans);
     font-size: 0.95rem;
@@ -481,8 +536,8 @@ button.nav-link {
 /* Hover effect */
 
 .site-nav .nav-link:hover {
-    color: #ffffff;
-    background: rgba(255,255,255,0.06);
+    color: var(--surface);
+    background: var(--white-06);
 }
 
 /* Selected page underline */
@@ -492,24 +547,24 @@ button.nav-link {
 .checklist-page .site-nav .nav-checklist,
 .information-page .site-nav .nav-information,
 .site-nav .nav-link[aria-current="page"] {
-    color: #ffffff;
+    color: var(--surface);
     background: transparent;
-    border-bottom: 2px solid #ffffff;
+    border-bottom: 2px solid var(--surface);
     font-weight: 700;
 }
 
 /* Keep selected tab white when hovered */
 
 .site-nav .nav-link[aria-current="page"]:hover {
-    color: #ffffff;
-    background: rgba(255,255,255,0.05);
+    color: var(--surface);
+    background: var(--white-05);
 }
 
 /* Keyboard accessibility */
 
 .site-nav .nav-link:focus-visible,
 .site-nav .brand:focus-visible {
-    outline: 2px solid #ffffff;
+    outline: 2px solid var(--surface);
     outline-offset: 4px;
 }
 
@@ -551,7 +606,7 @@ button.nav-link {
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
     .site-nav {
         flex-direction: row;
         justify-content: space-between;
@@ -595,9 +650,9 @@ button.nav-link {
     max-height: calc(100vh - 32px);
     overflow-y: auto;
     padding: 26px;
-    border: 1px solid #eadcdb;
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    background: #fff9f7;
+    background: var(--surface-soft);
     color: var(--ink);
     box-shadow: var(--shadow-md);
 }
@@ -617,10 +672,10 @@ button.nav-link {
     flex: 0 0 52px;
     display: grid;
     place-items: center;
-    border: 1px solid rgba(134, 27, 34, 0.18);
-    border-radius: 50%;
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius-circle);
     background: var(--brand-900);
-    color: #fff9f7;
+    color: var(--surface-soft);
     font-family: var(--font-serif);
     font-size: 26px;
     font-weight: 400;
@@ -634,9 +689,9 @@ button.nav-link {
     flex: 0 0 28px;
     display: inline-grid;
     place-items: center;
-    border-radius: 50%;
-    background: #f3efec;
-    color: #641117;
+    border-radius: var(--radius-circle);
+    background: var(--surface-muted);
+    color: var(--brand-900);
     font-family: var(--font-sans);
     font-size: 13px;
     font-weight: 800;
@@ -784,7 +839,7 @@ button.nav-link {
     margin: 0;
     padding: 9px 16px;
     border: 1px solid transparent;
-    border-radius: 7px;
+    border-radius: var(--radius-control);
     font-family: var(--font-sans);
     font-size: 1rem;
     font-weight: 700;
@@ -795,7 +850,7 @@ button.nav-link {
 .account-popup-actions .account-logout {
     border-color: var(--brand-900);
     background: var(--brand-900);
-    color: #ffffff;
+    color: var(--surface);
 }
 
 .account-popup-actions .account-logout:hover {
@@ -820,7 +875,7 @@ button.nav-link {
 
 .account-status {
     margin: 12px 0 0;
-    color: #9c342d;
+    color: var(--ink-error);
     font-size: 1rem;
 }
 

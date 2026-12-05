@@ -94,17 +94,55 @@
             });
     }
 
-    function setNeighborhoodRank(element, rank) {
+    function setCompletedTotal(element, total) {
         if (!element) return;
 
-        const hasRank = Number.isSafeInteger(rank) && rank > 0;
-        element.textContent = hasRank ? `#${rank}` : "—";
+        const hasTotal = Number.isSafeInteger(total) && total >= 0;
+        element.textContent = hasTotal ? String(total) : "—";
         element.setAttribute(
             "aria-label",
-            hasRank
-                ? `Your neighborhood is ranked number ${rank}.`
-                : "Your neighborhood's rank is not available yet."
+            hasTotal
+                ? `${total} completed ${total === 1 ? "checklist" : "checklists"}.`
+                : "Completed checklist total is not available yet."
         );
+    }
+
+    function setCompletedCaption(element, total) {
+        if (!element) return;
+        element.textContent = !Number.isSafeInteger(total) || total < 0
+            ? ""
+            : total === 1
+                ? "neighbor has finished a checklist."
+                : "neighbors have finished their checklists.";
+    }
+
+    function setChartSummary(element, entries) {
+        if (!element) return;
+
+        const prepared = entries.filter(entry => entry.completed > 0);
+        if (prepared.length < 2) {
+            element.textContent = "";
+            element.hidden = true;
+            return;
+        }
+
+        const leadingCount = prepared[0].completed;
+        const leaders = prepared.filter(entry => entry.completed === leadingCount);
+        const others = prepared.length - leaders.length;
+        if (leaders.length === 1) {
+            const otherText = others === 1
+                ? "1 other neighborhood is represented too."
+                : `${others} other neighborhoods are represented too.`;
+            element.textContent =
+                `Most prepared neighbors are in ${leaders[0].neighborhood}, and ${otherText}`;
+        } else {
+            const names = leaders.map(entry => entry.neighborhood).join(" and ");
+            element.textContent = others === 0
+                ? `${names} share the most completed checklists.`
+                : `The top spot is shared by ${names}, with ${others} other ` +
+                    `neighborhood${others === 1 ? "" : "s"} represented too.`;
+        }
+        element.hidden = false;
     }
 
     function getPieContainer(panel) {
@@ -370,12 +408,16 @@
 
     function render(panel, rows, context) {
         const total = panel.querySelector("[data-neighborhood-total]");
+        const caption = panel.querySelector("[data-neighborhood-caption]");
+        const summary = panel.querySelector("[data-neighborhood-summary]");
         const status = panel.querySelector("[data-neighborhood-status]");
         const chart = panel.querySelector("[data-neighborhood-chart]");
         const list = panel.querySelector("[data-neighborhood-list]");
         const chartSwitch = getChartSwitch(panel);
 
-        setNeighborhoodRank(total, null);
+        setCompletedTotal(total, null);
+        setCompletedCaption(caption, null);
+        setChartSummary(summary, []);
         list.replaceChildren();
         chart.hidden = true;
         if (chartSwitch) chartSwitch.hidden = true;
@@ -413,9 +455,11 @@
             )
             : null;
         const completedTotal = entries.reduce((sum, entry) => sum + entry.completed, 0);
+        setCompletedTotal(total, completedTotal);
+        setCompletedCaption(caption, completedTotal);
+        setChartSummary(summary, entries);
 
         if (completedTotal < 2) {
-            setNeighborhoodRank(total, completedTotal === 1 && ownEntry?.completed > 0 ? 1 : null);
             if (status) {
                 status.textContent = completedTotal === 0
                     ? "Be the first neighbor to finish a checklist, and the chart will grow from there."
@@ -508,7 +552,6 @@
             list.appendChild(item);
         });
 
-        setNeighborhoodRank(total, ownEntry?.completed > 0 ? ownEntry.rank : null);
         chart.hidden = false;
         renderPie(panel, entries, context);
         if (chartSwitch) {
@@ -548,7 +591,9 @@
                 const pie = panel.querySelector("[data-neighborhood-pie]");
                 const personal = panel.querySelector("[data-neighborhood-personal]");
 
-                setNeighborhoodRank(total, null);
+                setCompletedTotal(total, null);
+                setCompletedCaption(panel.querySelector("[data-neighborhood-caption]"), null);
+                setChartSummary(panel.querySelector("[data-neighborhood-summary]"), []);
                 if (status) status.textContent = "Refresh the page to try again.";
                 if (list) list.replaceChildren();
                 if (chart) chart.hidden = true;

@@ -8,16 +8,6 @@
    1. GLOBAL STYLES
    ========================================================= */
 
-:root {
-    --checklist-accent: #a8242b;
-    --ink: #281719;
-    --body-text: #514043;
-    --muted: #78696a;
-    --white: #ffffff;
-    --light-gray: #f8f6f3;
-    --border: #eadcdb;
-}
-
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
@@ -28,7 +18,7 @@ header.checklist-page{
 body.checklist-page {
     margin: 0;
     min-height: 100vh;
-    background: var(--light-gray);
+    background: var(--page);
     color: var(--ink);
     font-family: var(--font-sans);
 }
@@ -52,7 +42,7 @@ body.checklist-page {
     display: flex;
     align-items: center;
     width: 100%;
-    height: 80px;
+    height: var(--header-height);
     background: var(--brand-900);
     border-bottom: none;
 
@@ -93,7 +83,7 @@ body.checklist-page {
     margin-right: 10px;
 }
 .checklist-page .footer-brand {
-    color: #ffffff;
+    color: var(--surface);
     font-size: 1.05rem;
     font-weight: 700;
     letter-spacing: 2px;
@@ -109,17 +99,17 @@ body.checklist-page {
 
 .checklist-page .nav-link {
     padding: 9px 13px;
-    color: var(--body-text);
+    color: var(--ink-soft);
     font-size: 0.9rem;
     font-weight: 500;
     white-space: nowrap;
-    border-radius: 4px;
+    border-radius: var(--radius-control);
     transition: background 0.2s ease, color 0.2s ease;
 }
 
 .checklist-page .nav-link:hover {
     color: var(--ink);
-    background: #f4f4f4;
+    background: var(--surface-hover);
 }
 
 .checklist-page .nav-checklist {
@@ -130,26 +120,26 @@ body.checklist-page {
 .checklist-page .nav-action {
     justify-self: end;
     padding: 9px 19px;
-    color: var(--white);
+    color: var(--surface);
     background: var(--ink);
-    border-radius: 4px;
+    border-radius: var(--radius-control);
     font-size: 0.9rem;
     font-weight: 600;
     transition: background 0.2s ease;
 }
 
 .checklist-page .nav-action:hover {
-    background: var(--checklist-accent);
+    background: var(--brand-700);
 }
 
 .checklist-page #login-btn,
 .checklist-page #signup-btn,
 .checklist-page #logout-btn {
     padding: 9px 17px;
-    color: #641117;
-    background: var(--white);
-    border: 1px solid var(--white);
-    border-radius: 4px;
+    color: var(--brand-900);
+    background: var(--surface);
+    border: 1px solid var(--surface);
+    border-radius: var(--radius-control);
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: 600;
@@ -161,7 +151,7 @@ body.checklist-page {
 .checklist-page #signup-btn:hover,
 .checklist-page #logout-btn:hover {
     color: var(--ink);
-    background: #f4f4f4;
+    background: var(--surface-hover);
 }
 .popup {
   display: none;
@@ -171,7 +161,7 @@ body.checklist-page {
   width: 100%;
   height: 100%;
   padding: 20px;
-  background: rgba(59, 10, 14, 0.62);
+  background: var(--scrim-62);
   backdrop-filter: blur(6px);
   justify-content: center;
   align-items: center;
@@ -179,7 +169,7 @@ body.checklist-page {
 
 .popup-content {
   width: min(410px, calc(100vw - 40px));
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 28px;
@@ -204,20 +194,20 @@ body.checklist-page {
     background:
         linear-gradient(
             90deg,
-            rgba(59, 10, 14, 0.82) 0%,
-            rgba(59, 10, 14, 0.52) 48%,
-            rgba(59, 10, 14, 0.12) 100%
+            var(--scrim-82) 0%,
+            var(--scrim-52) 48%,
+            var(--scrim-12) 100%
         ),
         linear-gradient(
             0deg,
-            rgba(59, 10, 14, 0.42),
+            var(--scrim-42),
             transparent 45%
         ),
         url("https://images.unsplash.com/photo-1624638764471-cffef5035746?auto=format&fit=crop&w=2000&q=85");
 
     background-size: cover;
     background-position: center;
-    color: var(--white);
+    color: var(--surface);
 }
 
 .checklist-page .hero-content {
@@ -236,7 +226,7 @@ body.checklist-page {
 }
 
 .checklist-page .checklist-hero .eyebrow {
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--white-80);
 }
 
 /* Hero heading removed */
@@ -244,7 +234,7 @@ body.checklist-page {
 .checklist-page .hero-description {
     max-width: 480px;
     margin: 0 0 32px;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--white-90);
     font-size: 1.05rem;
     line-height: 1.7;
 }
@@ -256,19 +246,19 @@ body.checklist-page {
     gap: 24px;
     min-width: 190px;
     padding: 13px 22px;
-    color: #ffffff;
-    background: #a8242b;
-    border: 1px solid #a8242b;
-    border-radius: 3px;
+    color: var(--surface);
+    background: var(--brand-700);
+    border: 1px solid var(--brand-700);
+    border-radius: var(--radius-control);
     font-size: 1rem;
     font-weight: 600;
     transition: background 0.25s ease, color 0.25s ease;
 }
 
 .checklist-page .hero-button:hover {
-    color: #ffffff;
-    background: #861b22;
-    border-color: #861b22;
+    color: var(--surface);
+    background: var(--brand-800);
+    border-color: var(--brand-800);
 }
 
 .checklist-page .hero-button span {
@@ -294,7 +284,7 @@ body.checklist-page {
     padding: 0 0 55px;
     background: transparent;
     border: none;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
     border-radius: 0;
     box-shadow: none;
 }
@@ -309,7 +299,7 @@ body.checklist-page {
 
 .checklist-page .progress-panel .eyebrow {
     margin-bottom: 12px;
-    color: var(--checklist-accent);
+    color: var(--brand-700);
 }
 
 .checklist-page .progress-panel h2 {
@@ -348,17 +338,18 @@ body.checklist-page {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(320px, 1.4fr);
     align-items: center;
-    gap: 32px;
+    gap: var(--space-6);
     margin: 42px 0;
-    padding: 24px;
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    padding: var(--space-5);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
 }
 
 .checklist-page .checklist-address-panel .eyebrow {
     margin: 0 0 8px;
-    color: var(--checklist-accent);
+    color: var(--brand-700);
     font-size: 1rem;
     font-weight: 600;
     letter-spacing: 0.1em;
@@ -385,7 +376,7 @@ body.checklist-page {
 .checklist-page #checklist-address-form > label {
     display: block;
     margin-bottom: 7px;
-    color: var(--body-text);
+    color: var(--ink-soft);
     font-size: 1rem;
     font-weight: 600;
 }
@@ -401,19 +392,19 @@ body.checklist-page {
     height: 44px;
     padding: 0 12px;
     color: var(--ink);
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
     font: inherit;
 }
 
 .checklist-page .checklist-address-row button {
     flex: 0 0 auto;
     padding: 0 15px;
-    color: var(--white);
-    background: var(--checklist-accent);
-    border: 1px solid var(--checklist-accent);
-    border-radius: 4px;
+    color: var(--surface);
+    background: var(--brand-700);
+    border: 1px solid var(--brand-700);
+    border-radius: var(--radius-control);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
@@ -431,10 +422,10 @@ body.checklist-page {
     z-index: 20;
     max-height: 240px;
     overflow-y: auto;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    box-shadow: 0 8px 20px rgb(0 0 0 / 12%);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    box-shadow: var(--shadow-suggestion);
 }
 
 .checklist-page .checklist-address-option {
@@ -444,9 +435,9 @@ body.checklist-page {
     padding: 10px 12px;
     color: var(--ink);
     text-align: left;
-    background: var(--white);
+    background: var(--surface);
     border: 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
     cursor: pointer;
 }
 
@@ -456,11 +447,11 @@ body.checklist-page {
 
 .checklist-page .checklist-address-option:hover,
 .checklist-page .checklist-address-option:focus-visible {
-    background: var(--light-gray);
+    background: var(--page);
 }
 
 .checklist-page .checklist-address-option small {
-    color: var(--checklist-accent);
+    color: var(--brand-700);
     font-size: 0.9rem;
 }
 
@@ -504,25 +495,25 @@ body.checklist-page {
     appearance: none;
     -webkit-appearance: none;
     border: 0;
-    border-radius: 20px;
-    background: #eadcdb;
-    --fill: var(--checklist-accent);
+    border-radius: var(--radius-pill);
+    background: var(--line);
+    --fill: var(--brand-700);
 }
 
 .checklist-page progress::-webkit-progress-bar {
-    background: #eadcdb;
-    border-radius: 20px;
+    background: var(--line);
+    border-radius: var(--radius-pill);
 }
 
 .checklist-page progress::-webkit-progress-value {
     background: var(--fill);
-    border-radius: 20px;
+    border-radius: var(--radius-pill);
     transition: width 0.35s ease;
 }
 
 .checklist-page progress::-moz-progress-bar {
     background: var(--fill);
-    border-radius: 20px;
+    border-radius: var(--radius-pill);
 }
 
 .checklist-page progress.not-started,
@@ -530,7 +521,7 @@ body.checklist-page {
 .checklist-page progress.halfway-past,
 .checklist-page progress.almost-done,
 .checklist-page progress.complete {
-    --fill: var(--checklist-accent);
+    --fill: var(--brand-700);
 }
 
 
@@ -554,12 +545,12 @@ body.checklist-page {
     gap: 20px;
     margin-bottom: 30px;
     padding-bottom: 25px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
 }
 
 .checklist-page .section-heading .eyebrow {
     margin-bottom: 10px;
-    color: var(--checklist-accent);
+    color: var(--brand-700);
 }
 
 .checklist-page .section-heading h2 {
@@ -582,7 +573,7 @@ body.checklist-page {
     display: flex;
     flex-wrap: wrap;
     gap: 0 24px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
 }
 
 .checklist-page .checklist-tab {
@@ -609,12 +600,12 @@ body.checklist-page {
 }
 
 .checklist-page .checklist-tab[aria-selected="true"] {
-    border-bottom-color: var(--checklist-accent);
+    border-bottom-color: var(--brand-700);
     font-weight: 600;
 }
 
 .checklist-page .checklist-tab:focus-visible {
-    outline: 2px solid var(--checklist-accent);
+    outline: 2px solid var(--brand-700);
     outline-offset: 3px;
 }
 
@@ -652,9 +643,9 @@ body.checklist-page {
 .checklist-page .checklist-note {
     margin: 26px 0 0;
     padding: 14px 18px;
-    background: #f8f6f3;
-    border: 1px solid var(--border);
-    border-radius: 4px;
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
     color: var(--ink);
     font-size: 0.95rem;
     line-height: 1.55;
@@ -668,12 +659,12 @@ body.checklist-page {
 }
 
 .checklist-page .checklist-source a {
-    color: var(--checklist-accent);
+    color: var(--brand-700);
     text-decoration: underline;
 }
 
 .checklist-page .checklist-source a:hover {
-    color: #861b22;
+    color: var(--brand-800);
 }
 
 .checklist-page .checklist-tab-panel[hidden] {
@@ -698,25 +689,25 @@ body.checklist-page {
     padding: 15px 5px;
     background: transparent;
     border: none;
-    border-bottom: 1px solid #eadcdb;
+    border-bottom: 1px solid var(--line);
     border-radius: 0;
     transition: background 0.2s ease;
 }
 
 .checklist-page .checklist-item:hover {
-    background: var(--light-gray);
+    background: var(--page);
 }
 
 .checklist-page .checklist-item input[type="checkbox"] {
     width: 18px;
     height: 18px;
     margin: 2px 0 0;
-    accent-color: var(--checklist-accent);
+    accent-color: var(--brand-700);
     cursor: pointer;
 }
 
 .checklist-page .checklist-item label {
-    color: var(--body-text);
+    color: var(--ink-soft);
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.5;
@@ -730,17 +721,17 @@ body.checklist-page {
    ========================================================= */
 
 .checklist-page .checklist-item:has(input:checked) {
-    background: #fff1ef;
+    background: var(--brand-50);
 }
 
 .checklist-page .checklist-item:has(input:checked) label {
-    color: #999999;
+    color: var(--ink-disabled);
     text-decoration: line-through;
-    text-decoration-color: #b5b5b5;
+    text-decoration-color: var(--line-neutral);
 }
 
 .checklist-page .checklist-item:has(input:checked) .item-note {
-    color: #a89d9e;
+    color: var(--muted);
     text-decoration: none;
 }
 
@@ -757,7 +748,7 @@ body.checklist-page {
     margin-top: 100px;
     padding: 65px 25px;
     text-align: center;
-    background: var(--light-gray);
+    background: var(--page);
 }
 
 .checklist-page .checklist-bottom .eyebrow {
@@ -781,18 +772,18 @@ body.checklist-page {
     gap: 25px;
     min-width: 230px;
     padding: 13px 22px;
-    color: var(--white);
-    background: var(--checklist-accent);
-    border: 1px solid var(--checklist-accent);
-    border-radius: 4px;
+    color: var(--surface);
+    background: var(--brand-700);
+    border: 1px solid var(--brand-700);
+    border-radius: var(--radius-control);
     font-size: 1rem;
     font-weight: 600;
     transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .checklist-page .bottom-button:hover {
-    background: #861b22;
-    border-color: #861b22;
+    background: var(--brand-800);
+    border-color: var(--brand-800);
 }
 
 .checklist-page button.bottom-button {
@@ -826,7 +817,7 @@ body.checklist-page {
     margin-top: auto;
     padding: 27px 20px;
 
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--white-78);
     background: var(--brand-950);
     border-top: none;
 
@@ -837,7 +828,7 @@ body.checklist-page {
 
 .checklist-page .site-footer p {
     margin: 0;
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--white-78);
     font-size: 1rem;
     text-align: center;
 }
@@ -849,7 +840,7 @@ body.checklist-page {
 
 .checklist-page a:focus-visible,
 .checklist-page input:focus-visible {
-    outline: 2px solid var(--checklist-accent);
+    outline: 2px solid var(--brand-700);
     outline-offset: 4px;
 }
 
@@ -1025,8 +1016,8 @@ body.checklist-page {
     display: flex;
     align-items: center;
     width: 100%;
-    height: 80px;
-    background: #6e1118;
+    height: var(--header-height);
+    background: var(--brand-900);
     border: none;
     box-shadow: none;
     position: fixed;
@@ -1056,7 +1047,7 @@ body.checklist-page {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: #ffffff;
+    color: var(--surface);
     font-family: var(--font-serif);
     font-size: 24px;
     font-weight: 400;
@@ -1087,7 +1078,7 @@ body.checklist-page {
     justify-content: center;
     height: 52px;
     padding: 0 15px;
-    color: #f9dedc;
+    color: var(--brand-text-soft);
     background: transparent;
     font-family: var(--font-sans);
     font-size: 0.9rem;
@@ -1096,7 +1087,7 @@ body.checklist-page {
     white-space: nowrap;
     border: none;
     border-bottom: 2px solid transparent;
-    border-radius: 0 0 10px 10px;
+    border-radius: var(--radius-nav);
     transition: background 0.2s ease,
                 color 0.2s ease;
 }
@@ -1104,8 +1095,8 @@ body.checklist-page {
 /* Navigation hover effect */
 
 .checklist-page .site-header .nav-links a:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--surface);
+    background: var(--white-05);
 }
 
 /* Selected Preparation Checklist tab */
@@ -1114,11 +1105,11 @@ body.checklist-page {
 .checklist-page .site-header .nav-links a.nav-checklist,
 .checklist-page .site-header .nav-links a[href="checklist.html"],
 .checklist-page .site-header .nav-links a[aria-current="page"] {
-    color: #ffffff;
+    color: var(--surface);
     background: transparent;
     font-weight: 700;
-    border-bottom: 2px solid #ffffff;
-    border-radius: 0 0 10px 10px;
+    border-bottom: 2px solid var(--surface);
+    border-radius: var(--radius-nav);
 }
 
 /* Remove previous underline effects */
@@ -1137,10 +1128,10 @@ body.checklist-page {
     justify-content: center;
     height: 38px;
     padding: 9px 17px;
-    color: #641117;
-    background: #ffffff;
-    border: 1px solid #ffffff;
-    border-radius: 4px;
+    color: var(--brand-900);
+    background: var(--surface);
+    border: 1px solid var(--surface);
+    border-radius: var(--radius-control);
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: 600;
@@ -1156,9 +1147,9 @@ body.checklist-page {
 .checklist-page .site-header #login-btn:hover,
 .checklist-page .site-header #signup-btn:hover,
 .checklist-page .site-header #logout-btn:hover {
-    color: #171a20;
-    background: #f4f4f4;
-    border-color: #f4f4f4;
+    color: var(--ink-hover);
+    background: var(--surface-hover);
+    border-color: var(--surface-hover);
 }
 
 /* Hide inactive authentication buttons */
@@ -1263,7 +1254,7 @@ body.checklist-page {
 .congrats-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(59, 10, 14, 0.62);
+    background: var(--scrim-62);
     backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
@@ -1281,7 +1272,7 @@ body.checklist-page {
     width: 100%;
     max-width: 450px;
     padding: 36px 30px;
-    background: #ffffff;
+    background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     text-align: center;
@@ -1450,7 +1441,7 @@ body.checklist-page {
     background: transparent;
     color: white;
 
-    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    border: 1.5px solid var(--white-80);
     border-radius: var(--radius-sm);
 
     padding: 7px 14px;
@@ -1465,7 +1456,7 @@ body.checklist-page {
 /* Hover animation */
 
 .account-button:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--white-12);
     border-color: white;
 }
 /* Hide authentication buttons when required */
@@ -1480,12 +1471,12 @@ body.checklist-page {
 @media (max-width: 900px) {
     .checklist-page .site-header {
         height: auto;
-        min-height: 80px;
+        min-height: var(--header-height);
     }
 
     .checklist-page .site-nav {
         height: auto;
-        min-height: 80px;
+        min-height: var(--header-height);
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: space-between;
@@ -1518,7 +1509,7 @@ body.checklist-page {
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
     .checklist-page .site-nav {
         gap: 10px;
         padding: 16px 18px;
@@ -1603,7 +1594,7 @@ body.checklist-page {
 /* "Be Prepared. Stay Safe." heading: bigger + new color */
 .checklist-page .hero-content h3 {
     margin: 0 0 24px;
-    color: #FFF;
+    color: var(--surface);
     font-size: clamp(2.8rem, 6vw, 4.5rem);
     font-weight: 400;
     line-height: 1.05;
@@ -1681,13 +1672,13 @@ body.checklist-page {
     gap: 20px;
     margin-top: 24px;
     padding: 20px 0 0;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
     min-width: 0;
 }
 
 .checklist-page #readiness-next-summary {
     margin: 0;
-    color: var(--body-text);
+    color: var(--ink-soft);
     font-size: 0.95rem;
     font-weight: 600;
     line-height: 1.5;

@@ -8,24 +8,14 @@
    1. GLOBAL STYLES
    ========================================================= */
 
-:root {
-    --home-accent: #a8242b;
-    --home-ink: #281719;
-    --home-text: #514043;
-    --home-muted: #78696a;
-    --home-white: #ffffff;
-    --home-light: #f8f6f3;
-    --home-border: #e6ded9;
-}
-
 .home-page {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     margin: 0;
     overflow-x: hidden;
-    background: var(--home-light);
-    color: var(--home-ink);
+    background: var(--page);
+    color: var(--ink);
     font-family: var(--font-sans);
 }
 
@@ -48,7 +38,7 @@
       display: flex;
     align-items: center;
     width: 100%;
-    height: 80px;
+    height: var(--header-height);
     background: var(--brand-900);
     border-bottom: none;
 
@@ -90,21 +80,21 @@
 }
 .home-page .nav-link {
     padding: 9px 13px;
-    color: var(--home-text);
+    color: var(--ink-soft);
     font-size: 0.9rem;
     font-weight: 500;
     white-space: nowrap;
-    border-radius: 4px;
+    border-radius: var(--radius-control);
     transition: background 0.2s ease, color 0.2s ease;
 }
 
 .home-page .nav-link:hover {
-    color: var(--home-ink);
-    background: #f4f4f4;
+    color: var(--ink);
+    background: var(--surface-hover);
 }
 
 .home-page .nav-home {
-    color: var(--home-ink);
+    color: var(--ink);
     font-weight: 700;
 }
 
@@ -115,8 +105,8 @@
     padding: 9px 17px;
     color: black;
     background: white;
-    border: 1px solid var(--home-accent);
-    border-radius: 4px;
+    border: 1px solid var(--brand-700);
+    border-radius: var(--radius-control);
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: 600;
@@ -127,8 +117,8 @@
 
 .home-page #login-btn:hover,
 .home-page #signup-btn:hover {
-    color: var(--home-ink);
-    background: #f4f4f4;
+    color: var(--ink);
+    background: var(--surface-hover);
 }
 
 .home-page #logout-btn {
@@ -136,7 +126,7 @@
     color: black;
     background: white;
     border: 1px solid white;
-    border-radius: 4px;
+    border-radius: var(--radius-control);
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: 600;
@@ -150,7 +140,7 @@
   width: 100%;
   height: 100%;
   padding: 20px;
-  background: rgba(59, 10, 14, 0.62);
+  background: var(--scrim-62);
   backdrop-filter: blur(6px);
   justify-content: center;
   align-items: center;
@@ -158,7 +148,7 @@
 
 .popup-content {
   width: min(410px, calc(100vw - 40px));
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 28px;
@@ -166,8 +156,8 @@
   box-shadow: var(--shadow-md);
 }
 .home-page #logout-btn:hover {
-    background: var(--home-accent);
-    border-color: var(--home-accent);
+    background: var(--brand-700);
+    border-color: var(--brand-700);
 }
 
 .home-page #login-btn[hidden],
@@ -217,20 +207,20 @@ width: 100%;
     background:
         linear-gradient(
             90deg,
-            rgba(59, 10, 14, 0.82) 0%,
-            rgba(59, 10, 14, 0.52) 48%,
-            rgba(59, 10, 14, 0.12) 100%
+            var(--scrim-82) 0%,
+            var(--scrim-52) 48%,
+            var(--scrim-12) 100%
         ),
         linear-gradient(
             0deg,
-            rgba(59, 10, 14, 0.42),
+            var(--scrim-42),
             transparent 45%
         ),
         url("https://images.unsplash.com/photo-1600581808016-6fa27d8742a1?auto=format&fit=crop&w=2000&q=85");
 
     background-size: cover;
     background-position: center;
-    color: var(--home-white);
+    color: var(--surface);
 }
 
 /* Hero title and San Jose image */
@@ -292,7 +282,7 @@ width: 100%;
     max-width: 500px;
     margin: 28px 0 30px;
 
-    color: rgba(255, 255, 255, 0.88);
+    color: var(--white-88);
     font-size: 1.08rem;
     line-height: 1.7;
 }
@@ -318,10 +308,10 @@ width: 100%;
     min-width: 190px;
     padding: 13px 22px;
 
-    color: var(--home-ink);
-    background: var(--home-white);
-    border: 1px solid var(--home-white);
-    border-radius: 3px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--surface);
+    border-radius: var(--radius-control);
 
     font-size: 1rem;
     font-weight: 600;
@@ -333,32 +323,32 @@ width: 100%;
 }
 
 .home-page .hero .btn:hover {
-    color: var(--home-white);
-    background: var(--home-accent);
-    border-color: var(--home-accent);
+    color: var(--surface);
+    background: var(--brand-700);
+    border-color: var(--brand-700);
 }
 
 .home-page .hero .btn-primary {
-    color: #ffffff;
-    background: #a8242b;
-    border-color: #a8242b;
+    color: var(--surface);
+    background: var(--brand-700);
+    border-color: var(--brand-700);
 }
 
 .home-page .hero .btn-primary:hover {
-    background: #861b22;
-    border-color: #861b22;
+    background: var(--brand-800);
+    border-color: var(--brand-800);
 }
 
 .home-page .hero .btn-secondary {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.75);
+    color: var(--surface);
+    background: var(--white-08);
+    border-color: var(--white-75);
 }
 
 .home-page .hero .btn-secondary:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.18);
-    border-color: #ffffff;
+    color: var(--surface);
+    background: var(--white-18);
+    border-color: var(--surface);
 }
 
 
@@ -397,7 +387,7 @@ width: 100%;
 
 .home-page .about h2 {
     margin: 0 0 25px;
-    color: var(--home-ink);
+    color: var(--ink);
     font-size: 2.25rem;
     font-weight: 400;
     letter-spacing: -0.8px;
@@ -408,7 +398,7 @@ width: 100%;
     max-width: 620px;
     margin: 20px auto;
 
-    color: var(--home-muted);
+    color: var(--muted);
     font-size: 1rem;
     line-height: 1.8;
     text-align: center;
@@ -416,7 +406,7 @@ width: 100%;
 
 .home-page .about h3 {
     margin: 38px auto 20px;
-    color: var(--home-ink);
+    color: var(--ink);
     font-size: 1.45rem;
     font-weight: 400;
     text-align: center;
@@ -432,7 +422,7 @@ width: 100%;
 
     margin: 25px auto 0;
 
-    border-radius: 5px;
+    border-radius: var(--radius-control);
     object-fit: cover;
 }
 
@@ -463,10 +453,10 @@ width: 100%;
     margin: 0;
     padding: 27px;
 
-    background: var(--home-white);
-    border: 1px solid var(--home-border);
-    border-radius: 8px;
-    box-shadow: 0 8px 30px rgba(59, 10, 14, 0.035);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    box-shadow: var(--shadow-card);
 
     transition:
         border-color 0.2s ease,
@@ -476,7 +466,7 @@ width: 100%;
 
 .home-page .step-card:hover {
     transform: none;
-    border-color: #e9c9c7;
+    border-color: var(--line-accent);
     box-shadow: none;
 }
 
@@ -487,7 +477,7 @@ width: 100%;
    text-transform is needed here — forcing capital letters looks generated. */
 .step-card h2 {
     margin: 0;
-    color: var(--home-ink);
+    color: var(--ink);
     font-size: 1.35rem;
     font-weight: 400;
     letter-spacing: -0.3px;
@@ -495,7 +485,7 @@ width: 100%;
 
 .home-page .step-card h2 {
     margin: 0;
-    color: var(--home-ink);
+    color: var(--ink);
     font-size: 1.35rem;
     font-weight: 400;
     letter-spacing: -0.3px;
@@ -507,7 +497,7 @@ width: 100%;
     flex: 1;
     margin: 0;
 
-    color: var(--home-muted);
+    color: var(--muted);
     font-size: 1rem;
     line-height: 1.65;
 }
@@ -520,7 +510,7 @@ width: 100%;
 
     margin-top: 8px;
 
-    color: var(--home-accent);
+    color: var(--brand-700);
     font-size: 1rem;
     font-weight: 600;
     text-decoration: none;
@@ -528,7 +518,7 @@ width: 100%;
 }
 
 .home-page .step-link:hover {
-    color: #861b22;
+    color: var(--brand-800);
     text-decoration: underline;
 }
 
@@ -580,7 +570,7 @@ width: 100%;
     max-width: 650px;
     height: auto;
     margin: 25px auto 0;
-    border-radius: 5px;
+    border-radius: var(--radius-control);
     object-fit: cover;
 }
 
@@ -589,7 +579,7 @@ width: 100%;
     margin-top: auto;
     padding: 27px 20px;
 
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--white-78);
     background: var(--brand-950);
     border-top: none;
 
@@ -604,7 +594,7 @@ width: 100%;
 
 .home-page a:focus-visible,
 .home-page button:focus-visible {
-    outline: 2px solid var(--home-accent);
+    outline: 2px solid var(--brand-700);
     outline-offset: 4px;
 }
 
@@ -835,7 +825,7 @@ width: 100%;
    ========================================= */
 
 .map-page .site-header {
-    background: #6e1118;
+    background: var(--brand-900);
 }
 
 /* Normal navigation links */
@@ -847,7 +837,7 @@ width: 100%;
     justify-content: center;
     height: 52px;
     padding: 0 15px;
-    color: #f9dedc;
+    color: var(--brand-text-soft);
     background: transparent;
     font-family: var(--font-sans);
     font-size: 14px;
@@ -856,7 +846,7 @@ width: 100%;
     white-space: nowrap;
     border: none;
     border-bottom: 2px solid transparent;
-    border-radius: 0 0 10px 10px;
+    border-radius: var(--radius-nav);
     transition: background 0.2s ease,
                 color 0.2s ease;
 }
@@ -867,18 +857,18 @@ width: 100%;
 .map-page .nav-links a.nav-map,
 .map-page .nav-links a[href="map.html"],
 .map-page .nav-links a[aria-current="page"] {
-    color: #ffffff;
+    color: var(--surface);
     background: transparent;
     font-weight: 700;
-    border-bottom: 2px solid #ffffff;
-    border-radius: 0 0 10px 10px;
+    border-bottom: 2px solid var(--surface);
+    border-radius: var(--radius-nav);
 }
 
 /* Navigation hover effect */
 
 .map-page .nav-links a:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--surface);
+    background: var(--white-05);
 }
 
 /* Remove previous underline effects */
@@ -891,10 +881,10 @@ width: 100%;
 
 .map-page #login-btn,
 .map-page #logout-btn {
-    color: #641117;
-    background: #ffffff;
-    border: 1px solid #ffffff;
-    border-radius: 4px;
+    color: var(--brand-900);
+    background: var(--surface);
+    border: 1px solid var(--surface);
+    border-radius: var(--radius-control);
     height: 38px;
     padding: 9px 17px;
 }
@@ -906,8 +896,8 @@ width: 100%;
     display: flex;
     align-items: center;
     width: 100%;
-    height: 80px;
-    background: #6e1118;
+    height: var(--header-height);
+    background: var(--brand-900);
     border: none;
     box-shadow: none;
     position: fixed;
@@ -936,7 +926,7 @@ width: 100%;
     display: flex;
     align-items: center;
     gap: 12px;
-    color: #ffffff;
+    color: var(--surface);
     font-family: var(--font-serif);
     font-size: 24px;
     font-weight: 400;
@@ -967,7 +957,7 @@ width: 100%;
     justify-content: center;
     height: 52px;
     padding: 0 15px;
-    color: #f9dedc;
+    color: var(--brand-text-soft);
     background: transparent;
     font-family: var(--font-sans);
     font-size: 0.9rem;
@@ -976,7 +966,7 @@ width: 100%;
     white-space: nowrap;
     border: none;
     border-bottom: 2px solid transparent;
-    border-radius: 0 0 10px 10px;
+    border-radius: var(--radius-nav);
     transition: background 0.2s ease,
                 color 0.2s ease;
 }
@@ -984,8 +974,8 @@ width: 100%;
 /* Navigation hover effect */
 
 .home-page .site-header .nav-links a:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--surface);
+    background: var(--white-05);
 }
 
 /* Selected Home tab */
@@ -994,11 +984,11 @@ width: 100%;
 .home-page .site-header .nav-links a.nav-home,
 .home-page .site-header .nav-links a[href="home.html"],
 .home-page .site-header .nav-links a[aria-current="page"] {
-    color: #ffffff;
+    color: var(--surface);
     background: transparent;
     font-weight: 700;
-    border-bottom: 2px solid #ffffff;
-    border-radius: 0 0 10px 10px;
+    border-bottom: 2px solid var(--surface);
+    border-radius: var(--radius-nav);
 }
 
 /* Remove previous underline effects */
@@ -1017,10 +1007,10 @@ width: 100%;
     justify-content: center;
     height: 38px;
     padding: 9px 17px;
-    color: #641117;
-    background: #ffffff;
-    border: 1px solid #ffffff;
-    border-radius: 4px;
+    color: var(--brand-900);
+    background: var(--surface);
+    border: 1px solid var(--surface);
+    border-radius: var(--radius-control);
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: 600;
@@ -1036,9 +1026,9 @@ width: 100%;
 .home-page .site-header #login-btn:hover,
 .home-page .site-header #signup-btn:hover,
 .home-page .site-header #logout-btn:hover {
-    color: #171a20;
-    background: #f4f4f4;
-    border-color: #f4f4f4;
+    color: var(--ink-hover);
+    background: var(--surface-hover);
+    border-color: var(--surface-hover);
 }
 
 /* Hide inactive authentication buttons */
@@ -1129,7 +1119,7 @@ width: 100%;
     background: transparent;
     color: white;
 
-    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    border: 1.5px solid var(--white-80);
     border-radius: var(--radius-sm);
 
     padding: 7px 14px;
@@ -1144,7 +1134,7 @@ width: 100%;
 /* Hover animation */
 
 .account-button:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--white-12);
     border-color: white;
 }
 /* Hide authentication buttons when required */
@@ -1158,12 +1148,12 @@ width: 100%;
 @media (max-width: 900px) {
     .home-page .site-header {
         height: auto;
-        min-height: 80px;
+        min-height: var(--header-height);
     }
 
     .home-page .site-nav {
         height: auto;
-        min-height: 80px;
+        min-height: var(--header-height);
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: space-between;
@@ -1196,7 +1186,7 @@ width: 100%;
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
     .home-page .site-nav {
         gap: 10px;
         padding: 16px 18px;
@@ -1226,18 +1216,18 @@ width: 100%;
     margin: 0;
     padding: 27px;
 
-    background: var(--home-white);
-    border: 3px solid #ead0ce;
-    border-radius: 8px;
+    background: var(--surface);
+    border: 3px solid var(--line-strong);
+    border-radius: var(--radius-control);
 }
 .home-page .step-card:hover {
     transform: none;
-    border-color: #a8242b;
+    border-color: var(--brand-700);
     box-shadow: none;
 }
 .home-page .about h3 {
     margin: 38px auto 20px;
-    color: var(--home-ink);
+    color: var(--ink);
     font-size: 1.45rem;
     font-weight: 400;
     text-align: center;
@@ -1283,13 +1273,13 @@ width: 100%;
     margin: 0;
     padding: 27px;
 
-    background: #ffffff;
-    border: 3px solid #ead0ce;
-    border-radius: 8px;
+    background: var(--surface);
+    border: 3px solid var(--line-strong);
+    border-radius: var(--radius-control);
 
     text-align: center;
 
-    box-shadow: 0 8px 30px rgba(59, 10, 14, 0.035);
+    box-shadow: var(--shadow-card);
 
     transition:
         transform 0.2s ease,
@@ -1303,7 +1293,7 @@ width: 100%;
 .home-page .about-card:hover,
 .home-page .team-card:hover {
     transform: none;
-    border-color: #a8242b;
+    border-color: var(--brand-700);
     box-shadow: none;
 }
 
@@ -1316,7 +1306,7 @@ width: 100%;
 
     margin: 0 0 20px;
 
-    color: var(--home-ink);
+    color: var(--ink);
 
     font-family: var(--font-serif);
     font-size: 24px;
@@ -1337,7 +1327,7 @@ width: 100%;
 
     margin: 0;
 
-    color: var(--home-muted);
+    color: var(--muted);
 
     font-size: 1rem;
     line-height: 1.8;
@@ -1358,7 +1348,7 @@ width: 100%;
 
     margin: 0 auto;
 
-    border-radius: 5px;
+    border-radius: var(--radius-control);
 
     object-fit: cover;
 }
@@ -1450,16 +1440,16 @@ width: 100%;
     align-items: center;
 
     width: 100%;
-    padding: 27px !important;
+    padding: var(--space-5) !important;
     margin: 0 !important;
 
-    background: #ffffff !important;
-    border: 1px solid var(--home-border) !important;
-    border-radius: 8px !important;
+    background: var(--surface) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: var(--radius-card) !important;
 
     text-align: center;
 
-    box-shadow: none;
+    box-shadow: var(--shadow-card);
     transition: border-color 0.18s ease;
 }
 
@@ -1475,7 +1465,7 @@ width: 100%;
     line-height: 1.4 !important;
     letter-spacing: -0.3px;
 
-    color: #281719;
+    color: var(--ink);
 
     margin: 0 0 16px !important;
     padding: 0 !important;
@@ -1492,7 +1482,7 @@ width: 100%;
     margin: 0 !important;
     padding: 0;
 
-    color: #78696a;
+    color: var(--muted);
     font-size: 1rem;
     line-height: 1.75;
 
@@ -1509,7 +1499,7 @@ width: 100%;
     height: auto;
 
     margin: 0 !important;
-    border-radius: 5px;
+    border-radius: var(--radius-control);
 
     object-fit: cover;
 }
@@ -1532,9 +1522,9 @@ width: 100%;
 .home-page .about-card:hover,
 .home-page .team-card:hover,
 .home-page .step-card:hover {
-    border-color: #c9aaa6 !important;
+    border-color: var(--line-hover) !important;
     transform: none;
-    box-shadow: none;
+    box-shadow: var(--shadow-card);
 }
 
 
@@ -1545,7 +1535,7 @@ width: 100%;
     .home-page .about-card,
     .home-page .team-card,
     .home-page .step-card {
-        padding: 23px !important;
+        padding: var(--space-5) !important;
     }
 
     .home-page .about .about-card h2,
@@ -1664,14 +1654,14 @@ width: 100%;
     width: min(1200px, calc(100% - 48px));
     margin: 0 auto 64px;
     padding: 28px 32px;
-    background: #f0e9e3;
+    background: var(--surface-warm);
     border-left: 5px solid var(--brand-700);
 }
 
 .home-page .home-risk-feature-heading h2 {
     max-width: 20ch;
     margin: 0;
-    color: var(--home-ink);
+    color: var(--ink);
     font-family: var(--font-serif);
     font-size: clamp(1.3rem, 2.4vw, 1.8rem);
     font-weight: 400;
@@ -1695,7 +1685,7 @@ width: 100%;
 .home-page [data-home-risk-description] {
     max-width: 42ch;
     margin: 0;
-    color: var(--home-text);
+    color: var(--ink-soft);
     font-size: 0.88rem;
     line-height: 1.5;
 }
@@ -1718,7 +1708,7 @@ width: 100%;
 .home-page .home-risk-actions p {
     max-width: 24ch;
     margin: 3px 0 0;
-    color: var(--home-muted);
+    color: var(--muted);
     font-size: 0.75rem;
     line-height: 1.45;
 }
@@ -1731,13 +1721,13 @@ width: 100%;
     width: min(1200px, calc(100% - 48px));
     margin: 0 auto 76px;
     padding: 30px 36px;
-    color: #ffffff;
+    color: var(--surface);
     background: var(--brand-900);
 }
 
 .home-page .home-alert-strip h2 {
     margin: 0;
-    color: #ffffff;
+    color: var(--surface);
     font-size: clamp(1.3rem, 2.5vw, 1.8rem);
 }
 
@@ -1752,14 +1742,14 @@ width: 100%;
 .home-page .home-alert-actions a:first-child {
     padding: 11px 16px;
     color: var(--brand-950);
-    background: #ffffff;
+    background: var(--surface);
     font-size: 0.88rem;
     font-weight: 700;
     text-decoration: none;
 }
 
 .home-page .home-alert-actions a:last-child {
-    color: #ffffff;
+    color: var(--surface);
     font-size: 0.84rem;
     font-weight: 600;
     text-underline-offset: 3px;
@@ -1776,7 +1766,7 @@ width: 100%;
 .home-page .home-action-intro h2 {
     max-width: 13ch;
     margin: 0;
-    color: var(--home-ink);
+    color: var(--ink);
     font-size: clamp(1.7rem, 3vw, 2.3rem);
 }
 
@@ -1784,7 +1774,7 @@ width: 100%;
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--home-border);
+    border-top: 1px solid var(--line);
 }
 
 .home-page .home-action-list li {
@@ -1792,7 +1782,7 @@ width: 100%;
     grid-template-columns: 3ch minmax(0, 1fr);
     gap: 16px;
     padding: 24px 0;
-    border-bottom: 1px solid var(--home-border);
+    border-bottom: 1px solid var(--line);
 }
 
 .home-page .home-action-number {
@@ -1805,7 +1795,7 @@ width: 100%;
 
 .home-page .home-action-list h3 {
     margin: 0 0 8px;
-    color: var(--home-ink);
+    color: var(--ink);
     font-family: var(--font-sans);
     font-size: 1rem;
     font-weight: 700;
@@ -1824,7 +1814,7 @@ width: 100%;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     width: min(1100px, calc(100% - 48px));
     margin: 0 auto 80px;
-    background: #ffffff;
+    background: var(--surface);
 }
 
 .home-page .home-project-feature > img {
@@ -1842,14 +1832,14 @@ width: 100%;
 
 .home-page .home-project-copy h2 {
     margin: 0 0 12px;
-    color: var(--home-ink);
+    color: var(--ink);
     font-size: clamp(1.5rem, 3vw, 2rem);
 }
 
 .home-page .home-project-copy > p {
     max-width: 45ch;
     margin: 0 0 18px;
-    color: var(--home-muted);
+    color: var(--muted);
     font-size: 0.95rem;
     line-height: 1.65;
 }
