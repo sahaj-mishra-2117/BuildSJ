@@ -30,7 +30,7 @@ Apply the migrations in `supabase/migrations/` to the configured Supabase projec
 
 Checklist answers sync for signed-in accounts. Neighborhood totals count accounts with at least one completed item; areas with fewer than five participating accounts are omitted. The count function returns only neighborhood names and totals, not profile details.
 
-The map shades specific neighborhoods by their average checklist completion percentage. It returns only the aggregated percentage and omits areas with fewer than five profiles.
+The map has separate Before and After layers for comparison: the previous 48 tracked zones and all 70 neighborhood-area outlines in the official District 10 Google My Maps layer. Checklist progress shading and address assignment remain limited to the existing 48 tracked areas; the added outlines are reference-only. Progress data returns only the aggregated percentage and omits areas with fewer than five profiles.
 
 On the first sign-in after the migration, an existing browser-local checklist is copied into the account. Older progress totals cannot reveal which individual items were checked, so the backfill preserves the old completed-task count when individual answers are unavailable; that first sync must happen on the browser holding the previous checklist.
 
@@ -50,7 +50,16 @@ py .\fetch_fire_zones.py
 py .\map.py
 ```
 
-The neighborhood boundaries are read from `docs/neighborhoods.geojson` and `docs/specific_neighborhoods.geojson`.
+The broad neighborhood boundaries are read from `docs/neighborhoods.geojson`. Address assignment uses the existing 48 areas in `docs/specific_neighborhoods.geojson`. The map's Before layer uses those 48 polygons; the After layer displays the official map's 70 polygons from `docs/official_neighborhood_zones.geojson`.
+
+To refresh the official neighborhood-area snapshot before rebuilding the map:
+
+```powershell
+py .\fetch_d10_neighborhood_zones.py
+py .\map.py
+```
+
+The fetch script includes the official map's `Neighborhoods` and `Neighborhoods - Overlapping ones` layers, but not its separate District 10 outline. It does not change the address lookup or saved neighborhood assignments.
 
 ## Address lookup data
 

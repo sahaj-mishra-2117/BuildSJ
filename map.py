@@ -17,8 +17,9 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 MAP_PATH = DOCS / "map.html"
 FIRE_ZONES_PATH = DOCS / "fire_zones_d10.geojson"
-# Smaller neighborhood areas (snapshot from the District 10 neighborhood map).
+# These 48 areas also define neighborhood assignments in the address index.
 SPECIFIC_NEIGHBORHOODS_PATH = DOCS / "specific_neighborhoods.geojson"
+OFFICIAL_NEIGHBORHOOD_ZONES_PATH = DOCS / "official_neighborhood_zones.geojson"
 
 # District 10 covers south San Jose (Almaden / Blossom Valley / Santa Teresa).
 # (south, west, north, east) - the map is held inside this box instead of the whole city.
@@ -167,26 +168,57 @@ def _display_name(name):
     return re.sub(r"\s+N\.?A\.?C?\.?$", "", name, flags=re.IGNORECASE).strip()
 
 
-# Read the pre-filtered GeoJSON and tag every neighborhood with its own color.
-# (HOAs, apartments, mobile homes, senior housing, and clubs were removed already.)
-def load_specific_neighborhoods():
+# Recreate the previous map's 48-zone layer for before/after comparison.
+def load_tracked_neighborhoods():
     data = json.loads(SPECIFIC_NEIGHBORHOODS_PATH.read_text(encoding="utf-8"))
     features = data.get("features", [])
     for feature, color in zip(features, _distinct_colors(len(features))):
         properties = feature.setdefault("properties", {})
+        name = properties.get("NAME", "")
         properties["COLOR"] = color
-        properties["LABEL"] = _display_name(properties.get("NAME", ""))
+        properties["LABEL"] = _display_name(name)
+        properties["PROGRESS_TRACKED"] = True
         properties["COMPLETION_RATE"] = "Not enough data"
     return data
 
 
+# Read official map areas, but only allow existing address-assignment areas to
+# receive checklist progress shading.
+def load_official_neighborhood_zones():
+    assigned_data = json.loads(SPECIFIC_NEIGHBORHOODS_PATH.read_text(encoding="utf-8"))
+    assigned_features = assigned_data.get("features", [])
+    assigned_names = {
+        (feature.get("properties") or {}).get("NAME")
+        for feature in assigned_features
+    }
+
+    data = json.loads(OFFICIAL_NEIGHBORHOOD_ZONES_PATH.read_text(encoding="utf-8"))
+    features = data.get("features")
+    if not isinstance(features, list) or not features:
+        raise ValueError(
+            f"{OFFICIAL_NEIGHBORHOOD_ZONES_PATH} must contain neighborhood features"
+        )
+
+    for feature, color in zip(features, _distinct_colors(len(features))):
+        properties = feature.setdefault("properties", {})
+        name = properties.get("NAME", "")
+        progress_tracked = name in assigned_names
+        properties["COLOR"] = color
+        properties["LABEL"] = _display_name(name)
+        properties["PROGRESS_TRACKED"] = progress_tracked
+        properties["COMPLETION_RATE"] = (
+            "Not enough data" if progress_tracked else "Reference boundary only"
+        )
+    return data
+
+
 # Thin white outline behind each specific boundary so it stays visible over the hazard colors.
-def specific_neighborhood_halo_style(feature):
+def official_area_halo_style(feature):
     return {"color": "#ffffff", "weight": 4, "opacity": 0.75, "fill": False,
             "lineCap": "round", "lineJoin": "round"}
 
 
-def specific_neighborhood_style(feature):
+def official_area_style(feature):
     return {
         "color": feature["properties"]["COLOR"],
         "weight": 2,
@@ -199,7 +231,7 @@ def specific_neighborhood_style(feature):
     }
 
 
-def specific_neighborhood_highlight(feature):
+def official_area_highlight(feature):
     return {"color": feature["properties"]["COLOR"], "weight": 4, "opacity": 1}
 
 
@@ -220,7 +252,7 @@ LEGEND_HTML = """
     <li><span class="swatch" style="background:#e0a300"></span>Moderate</li>
     <li><span class="swatch" style="background:#9aa5b1"></span>Non-Hazard</li>
   </ul>
-  <p class="map-legend-note">Neighborhoods darken as average checklist progress rises. Shading appears with 5 or more profiles.</p>
+  <p class="map-legend-note">Use the Before and After layers to compare zones. Only tracked areas receive checklist shading; reference-only outlines are not used for address assignment. <a href="https://www.google.com/maps/d/u/0/viewer?mid=1i42wo50aqNLOdvxXQSgE__udbep49R4" target="_blank" rel="noopener noreferrer">Official D10 map</a></p>
 </details>
 """
 
@@ -312,28 +344,54 @@ def main():
             ),
         ).add_to(neighborhood_group)
 
-        # Add the smaller neighborhood areas as their own toggle so the three
-        # general boundaries can still be viewed on their own.
-        specific_hoods = load_specific_neighborhoods()
-        specific_group = folium.FeatureGroup(name="Specific neighborhoods").add_to(sj_map)
+        # Keep the previous 48-zone view available as a separate comparison layer.
+        tracked_hoods = load_tracked_neighborhoods()
+        tracked_group = folium.FeatureGroup(
+            name=f"Before: {len(tracked_hoods['features'])} tracked zones",
+            show=False,
+        ).add_to(sj_map)
 
         folium.GeoJson(
-            specific_hoods, name="Specific neighborhood halo",
-            style_function=specific_neighborhood_halo_style,
+            tracked_hoods, name="Before area halo",
+            style_function=official_area_halo_style,
             smooth_factor=1.5, control=False,
-        ).add_to(specific_group)
+        ).add_to(tracked_group)
 
-        specific_boundary_layer = folium.GeoJson(
-            specific_hoods, name="Specific neighborhood boundaries",
-            style_function=specific_neighborhood_style,
-            highlight_function=specific_neighborhood_highlight, smooth_factor=1.5,
+        tracked_boundary_layer = folium.GeoJson(
+            tracked_hoods, name="Before neighborhood boundaries",
+            style_function=official_area_style,
+            highlight_function=official_area_highlight, smooth_factor=1.5,
             tooltip=folium.GeoJsonTooltip(
                 fields=["LABEL", "COMPLETION_RATE"],
                 aliases=["Neighborhood: ", "Average checklist completion: "],
                 sticky=True,
                 opacity=1,
             ),
-        ).add_to(specific_group)
+        ).add_to(tracked_group)
+
+        # Show all official area outlines without changing address assignments.
+        official_hoods = load_official_neighborhood_zones()
+        official_group = folium.FeatureGroup(
+            name=f"After: {len(official_hoods['features'])} official D10 areas"
+        ).add_to(sj_map)
+
+        folium.GeoJson(
+            official_hoods, name="Official area halo",
+            style_function=official_area_halo_style,
+            smooth_factor=1.5, control=False,
+        ).add_to(official_group)
+
+        official_boundary_layer = folium.GeoJson(
+            official_hoods, name="Official neighborhood boundaries",
+            style_function=official_area_style,
+            highlight_function=official_area_highlight, smooth_factor=1.5,
+            tooltip=folium.GeoJsonTooltip(
+                fields=["LABEL", "COMPLETION_RATE"],
+                aliases=["Neighborhood or area: ", "Checklist progress: "],
+                sticky=True,
+                opacity=1,
+            ),
+        ).add_to(official_group)
 
         # Frame the district itself rather than a city-wide view.
         sj_map.fit_bounds(
@@ -380,7 +438,8 @@ def main():
                         if (legend) legend.removeAttribute("open");
                     }}
 
-                    const specificNeighborhoods = {specific_boundary_layer.get_name()};
+                    const trackedNeighborhoods = {tracked_boundary_layer.get_name()};
+                    const neighborhoodAreas = {official_boundary_layer.get_name()};
                     const normalizeNeighborhood = name =>
                         String(name || "").replace(/\\s+n\\.?a\\.?c?\\.?$/i, "").trim().toLowerCase();
 
@@ -403,7 +462,7 @@ def main():
                             function applyCompletionRate(layer) {{
                                 const feature = layer.feature;
                                 const properties = feature && feature.properties;
-                                if (properties && properties.NAME) {{
+                                if (properties && properties.NAME && properties.PROGRESS_TRACKED) {{
                                     const rate = rates.get(normalizeNeighborhood(properties.NAME));
                                     if (rate !== undefined) {{
                                         properties.COMPLETION_RATE = Math.round(rate) + "%";
@@ -419,7 +478,8 @@ def main():
                                 }}
                             }}
 
-                            applyCompletionRate(specificNeighborhoods);
+                            applyCompletionRate(trackedNeighborhoods);
+                            applyCompletionRate(neighborhoodAreas);
                         }})
                         .catch(function(error) {{
                             console.error(
@@ -533,6 +593,7 @@ def main():
             + generated_html[body_close:]
         )
 
+        generated_html = re.sub(r"[ \t]+$", "", generated_html, flags=re.MULTILINE)
         MAP_PATH.write_text(generated_html, encoding="utf-8")
         print(f"Map was generated at {MAP_PATH.relative_to(ROOT)}")
 
