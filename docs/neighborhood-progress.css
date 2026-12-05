@@ -192,6 +192,11 @@
     text-transform: uppercase;
 }
 
+.neighborhood-chart-head[hidden],
+.neighborhood-chart-list[hidden] {
+    display: none;
+}
+
 .neighborhood-chart-list {
     display: grid;
     gap: 13px;
