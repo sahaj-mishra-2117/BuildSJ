@@ -94,21 +94,17 @@
             });
     }
 
-    function summarizeNeighborhoods(entries, total) {
-        const leaders = entries.filter(entry => entry.completed === entries[0].completed);
-        const otherCount = entries.length - leaders.length;
-        const represented = `${otherCount} other ${otherCount === 1 ? "neighborhood is" : "neighborhoods are"} on the board too.`;
+    function setNeighborhoodRank(element, rank) {
+        if (!element) return;
 
-        if (entries.length === 1) {
-            return `All the prepared neighbors are in ${entries[0].neighborhood}.`;
-        }
-        if (leaders.length > 1) {
-            const names = leaders.map(entry => entry.neighborhood).join(" and ");
-            return otherCount
-                ? `${names} are tied for the most prepared neighbors, with ${represented}`
-                : `${names} are tied for the most prepared neighbors.`;
-        }
-        return `Most prepared neighbors are in ${entries[0].neighborhood}, and ${represented}`;
+        const hasRank = Number.isSafeInteger(rank) && rank > 0;
+        element.textContent = hasRank ? `#${rank}` : "—";
+        element.setAttribute(
+            "aria-label",
+            hasRank
+                ? `Your neighborhood is ranked number ${rank}.`
+                : "Your neighborhood's rank is not available yet."
+        );
     }
 
     function getPieContainer(panel) {
@@ -374,20 +370,15 @@
 
     function render(panel, rows, context) {
         const total = panel.querySelector("[data-neighborhood-total]");
-        const summary = panel.querySelector("[data-neighborhood-summary]");
         const status = panel.querySelector("[data-neighborhood-status]");
         const chart = panel.querySelector("[data-neighborhood-chart]");
-        const chartSummary = panel.querySelector("[data-neighborhood-chart-summary]");
         const list = panel.querySelector("[data-neighborhood-list]");
         const chartSwitch = getChartSwitch(panel);
 
+        setNeighborhoodRank(total, null);
         list.replaceChildren();
         chart.hidden = true;
         if (chartSwitch) chartSwitch.hidden = true;
-        if (chartSummary) {
-            chartSummary.hidden = true;
-            chartSummary.textContent = "";
-        }
         const existingPie = panel.querySelector("[data-neighborhood-pie]");
         if (existingPie) existingPie.hidden = true;
 
@@ -416,18 +407,15 @@
             a.neighborhood.localeCompare(b.neighborhood)
         );
 
+        const ownEntry = context.available && context.signedIn && context.neighborhood
+            ? entries.find(entry =>
+                entry.neighborhood.toLocaleLowerCase() === context.neighborhood.toLocaleLowerCase()
+            )
+            : null;
         const completedTotal = entries.reduce((sum, entry) => sum + entry.completed, 0);
-        const participatingEntries = entries.filter(entry => entry.completed > 0);
-        if (total) total.textContent = String(completedTotal);
-        if (summary) {
-            summary.textContent = completedTotal === 0
-                ? "No neighbors have finished their checklist yet."
-                : `${completedTotal} ${completedTotal === 1 ? "neighbor has" : "neighbors have"} finished their ` +
-                    `${completedTotal === 1 ? "checklist" : "checklists"} across ` +
-                    `${participatingEntries.length} ${participatingEntries.length === 1 ? "neighborhood" : "neighborhoods"}.`;
-        }
 
         if (completedTotal < 2) {
+            setNeighborhoodRank(total, completedTotal === 1 && ownEntry?.completed > 0 ? 1 : null);
             if (status) {
                 status.textContent = completedTotal === 0
                     ? "Be the first neighbor to finish a checklist, and the chart will grow from there."
@@ -435,11 +423,6 @@
             }
             renderPersonalStatus(panel, entries, context);
             return;
-        }
-
-        if (chartSummary) {
-            chartSummary.textContent = summarizeNeighborhoods(participatingEntries, completedTotal);
-            chartSummary.hidden = false;
         }
 
         const highest = entries[0].completed;
@@ -525,6 +508,7 @@
             list.appendChild(item);
         });
 
+        setNeighborhoodRank(total, ownEntry?.completed > 0 ? ownEntry.rank : null);
         chart.hidden = false;
         renderPie(panel, entries, context);
         if (chartSwitch) {
@@ -557,27 +541,17 @@
             console.error("Could not load neighborhood completion totals:", error.message || error);
             panels.forEach(panel => {
                 const total = panel.querySelector("[data-neighborhood-total]");
-                const summary = panel.querySelector("[data-neighborhood-summary]");
                 const status = panel.querySelector("[data-neighborhood-status]");
                 const list = panel.querySelector("[data-neighborhood-list]");
                 const chart = panel.querySelector("[data-neighborhood-chart]");
-                const chartSummary = panel.querySelector("[data-neighborhood-chart-summary]");
                 const chartSwitch = panel.querySelector("[data-neighborhood-chart-switch]");
                 const pie = panel.querySelector("[data-neighborhood-pie]");
                 const personal = panel.querySelector("[data-neighborhood-personal]");
 
-                if (total) total.textContent = "—";
-                if (summary) {
-                    summary.textContent =
-                        "We couldn't load the neighborhood totals just now.";
-                }
+                setNeighborhoodRank(total, null);
                 if (status) status.textContent = "Refresh the page to try again.";
                 if (list) list.replaceChildren();
                 if (chart) chart.hidden = true;
-                if (chartSummary) {
-                    chartSummary.hidden = true;
-                    chartSummary.textContent = "";
-                }
                 if (chartSwitch) chartSwitch.hidden = true;
                 if (pie) pie.hidden = true;
                 if (personal) {
