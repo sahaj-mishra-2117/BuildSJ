@@ -179,6 +179,7 @@ def load_tracked_neighborhoods():
         properties["LABEL"] = _display_name(name)
         properties["PROGRESS_TRACKED"] = True
         properties["COMPLETION_RATE"] = "Not enough data"
+    data["features"] = list(reversed(features))
     return data
 
 
@@ -190,6 +191,10 @@ def load_official_neighborhood_zones():
     assigned_names = {
         (feature.get("properties") or {}).get("NAME")
         for feature in assigned_features
+    }
+    assigned_order = {
+        (feature.get("properties") or {}).get("NAME"): index
+        for index, feature in enumerate(assigned_features)
     }
 
     data = json.loads(OFFICIAL_NEIGHBORHOOD_ZONES_PATH.read_text(encoding="utf-8"))
@@ -209,6 +214,14 @@ def load_official_neighborhood_zones():
         properties["COMPLETION_RATE"] = (
             "Not enough data" if progress_tracked else "Reference boundary only"
         )
+    # Draw reference areas first and assigned areas in reverse lookup order, so
+    # the topmost tooltip matches ShapeIndex.first() for overlapping polygons.
+    features.sort(
+        key=lambda feature: (
+            1 if feature["properties"]["PROGRESS_TRACKED"] else 0,
+            -assigned_order.get(feature["properties"].get("NAME"), -1),
+        )
+    )
     return data
 
 
