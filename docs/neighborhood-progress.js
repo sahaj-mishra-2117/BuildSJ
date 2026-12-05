@@ -198,7 +198,7 @@
         chart.hidden = false;
         if (status) {
             status.textContent =
-                "Only completed checklists count. Names aren't shown.";
+                "Only completed checklists count. Addresses' aren't shown.";
         }
         renderPersonalStatus(panel, entries, context);
     }

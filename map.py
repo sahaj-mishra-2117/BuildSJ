@@ -455,6 +455,26 @@ def main():
                     const neighborhoodAreas = {official_boundary_layer.get_name()};
                     const normalizeNeighborhood = name =>
                         String(name || "").replace(/\\s+n\\.?a\\.?c?\\.?$/i, "").trim().toLowerCase();
+                    const completionStyle = function(feature) {{
+                        const properties = feature && feature.properties || {{}};
+                        const rate = properties.COMPLETION_RATE_VALUE;
+                        const fillOpacity = Number.isFinite(rate)
+                            ? 0.04 + (rate / 100) * 0.34
+                            : 0;
+                        return {{
+                            color: properties.COLOR,
+                            weight: 2,
+                            opacity: 0.9,
+                            fill: true,
+                            fillColor: properties.COLOR,
+                            fillOpacity: fillOpacity,
+                            lineCap: "round",
+                            lineJoin: "round"
+                        }};
+                    }};
+
+                    trackedNeighborhoods.options.style = completionStyle;
+                    neighborhoodAreas.options.style = completionStyle;
 
                     supabaseClient.rpc("get_neighborhood_checklist_completion_rates")
                         .then(function(result) {{
@@ -479,11 +499,8 @@ def main():
                                     const rate = rates.get(normalizeNeighborhood(properties.NAME));
                                     if (rate !== undefined) {{
                                         properties.COMPLETION_RATE = Math.round(rate) + "%";
-                                        layer.setStyle({{
-                                            fill: true,
-                                            fillColor: properties.COLOR,
-                                            fillOpacity: 0.04 + (rate / 100) * 0.34
-                                        }});
+                                        properties.COMPLETION_RATE_VALUE = rate;
+                                        layer.setStyle(completionStyle(feature));
                                     }}
                                 }}
                                 if (typeof layer.eachLayer === "function") {{
