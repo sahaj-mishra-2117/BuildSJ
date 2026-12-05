@@ -457,10 +457,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     const completedBefore = previousCount === checkboxes.length;
 const completedAfter = getProgressState().checkedCount === checkboxes.length;
 
-// Launch confetti when the checklist reaches 100%
-if (completedAfter && !completedBefore) {
-    launchConfetti();
-}
 
 // Allow another celebration if an item is unchecked
 if (!completedAfter) {
