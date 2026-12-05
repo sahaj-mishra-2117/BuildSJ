@@ -521,3 +521,14 @@
 
 </body>
 </html>
+<script>
+    document.querySelectorAll("a[href]").forEach(link => {
+        if (
+            (link.protocol === "https:" || link.protocol === "http:") &&
+            link.origin !== window.location.origin
+        ) {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+        }
+    });
+</script>

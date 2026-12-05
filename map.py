@@ -168,21 +168,6 @@ def _display_name(name):
     return re.sub(r"\s+N\.?A\.?C?\.?$", "", name, flags=re.IGNORECASE).strip()
 
 
-# Recreate the previous map's 48-zone layer for before/after comparison.
-def load_tracked_neighborhoods():
-    data = json.loads(SPECIFIC_NEIGHBORHOODS_PATH.read_text(encoding="utf-8"))
-    features = data.get("features", [])
-    for feature, color in zip(features, _distinct_colors(len(features))):
-        properties = feature.setdefault("properties", {})
-        name = properties.get("NAME", "")
-        properties["COLOR"] = color
-        properties["LABEL"] = _display_name(name)
-        properties["PROGRESS_TRACKED"] = True
-        properties["COMPLETION_RATE"] = "Not enough data"
-    data["features"] = list(reversed(features))
-    return data
-
-
 # Read official map areas, but only allow existing address-assignment areas to
 # receive checklist progress shading.
 def load_official_neighborhood_zones():
@@ -265,7 +250,7 @@ LEGEND_HTML = """
     <li><span class="swatch" style="background:#e0a300"></span>Moderate</li>
     <li><span class="swatch" style="background:#9aa5b1"></span>Non-Hazard</li>
   </ul>
-  <p class="map-legend-note">Use the Before and After layers to compare zones. Only tracked areas receive checklist shading; reference-only outlines are not used for address assignment. <a href="https://www.google.com/maps/d/u/0/viewer?mid=1i42wo50aqNLOdvxXQSgE__udbep49R4" target="_blank" rel="noopener noreferrer">Official D10 map</a></p>
+  <p class="map-legend-note">Only areas with existing address-assignment matches receive checklist shading. Other official boundaries are for reference and do not change address assignment. <a href="https://www.google.com/maps/d/u/0/viewer?mid=1i42wo50aqNLOdvxXQSgE__udbep49R4" target="_blank" rel="noopener noreferrer">Official D10 map</a></p>
 </details>
 """
 
@@ -339,8 +324,7 @@ def main():
             ),
         ).add_to(sj_map)
 
-        # Create the three general boundaries, but start the layer unchecked so the
-        # map opens showing only the 48 specific neighborhoods.
+        # Keep the broader neighborhood outlines optional; official D10 areas are shown by default.
         hoods = load_neighborhoods()
         neighborhood_group = folium.FeatureGroup(name="General neighborhoods", show=False).add_to(sj_map)
 
@@ -354,29 +338,10 @@ def main():
             highlight_function=neighborhood_highlight, smooth_factor=1.5,
         ).add_to(neighborhood_group)
 
-        # Keep the previous 48-zone view available as a separate comparison layer.
-        tracked_hoods = load_tracked_neighborhoods()
-        tracked_group = folium.FeatureGroup(
-            name=f"Before: {len(tracked_hoods['features'])} tracked zones",
-            show=False,
-        ).add_to(sj_map)
-
-        folium.GeoJson(
-            tracked_hoods, name="Before area halo",
-            style_function=official_area_halo_style,
-            smooth_factor=1.5, control=False,
-        ).add_to(tracked_group)
-
-        tracked_boundary_layer = folium.GeoJson(
-            tracked_hoods, name="Before neighborhood boundaries",
-            style_function=official_area_style,
-            highlight_function=official_area_highlight, smooth_factor=1.5,
-        ).add_to(tracked_group)
-
         # Show all official area outlines without changing address assignments.
         official_hoods = load_official_neighborhood_zones()
         official_group = folium.FeatureGroup(
-            name=f"After: {len(official_hoods['features'])} official D10 areas"
+            name="Official D10 Neighborhoods"
         ).add_to(sj_map)
 
         folium.GeoJson(
@@ -436,14 +401,12 @@ def main():
                         if (legend) legend.removeAttribute("open");
                     }}
 
-                    const trackedNeighborhoods = {tracked_boundary_layer.get_name()};
                     const neighborhoodAreas = {official_boundary_layer.get_name()};
                     const normalizeNeighborhood = name =>
                         String(name || "").replace(/\\s+n\\.?a\\.?c?\\.?$/i, "").trim().toLowerCase();
                     const fireZones = {fire_zone_layer.get_name()};
                     const combinedTooltipLayers = [
                         [{general_boundary_layer.get_name()}, "NAME", "Neighborhood: ", false],
-                        [trackedNeighborhoods, "LABEL", "Neighborhood: ", true],
                         [neighborhoodAreas, "LABEL", "Neighborhood or area: ", true]
                     ];
 
@@ -548,7 +511,6 @@ def main():
                         }};
                     }};
 
-                    trackedNeighborhoods.options.style = completionStyle;
                     neighborhoodAreas.options.style = completionStyle;
 
                     supabaseClient.rpc("get_neighborhood_checklist_completion_rates")
@@ -583,7 +545,6 @@ def main():
                                 }}
                             }}
 
-                            applyCompletionRate(trackedNeighborhoods);
                             applyCompletionRate(neighborhoodAreas);
                         }})
                         .catch(function(error) {{
