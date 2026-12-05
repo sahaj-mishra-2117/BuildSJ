@@ -3,6 +3,68 @@
    ========================================= */
 
 let previousFocus;
+let confettiCelebrated = false;
+
+/* =========================================
+   RED AND GOLD CONFETTI ANIMATION
+   ========================================= */
+
+function launchConfetti() {
+
+    if (confettiCelebrated) return;
+
+    if (typeof confetti !== "function") return;
+
+    if (window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) return;
+
+    confettiCelebrated = true;
+
+    const duration = 3000;
+    const end = Date.now() + duration;
+
+    const colors = [
+        "#FF0000",
+        "#A8242B",
+        "#FFD700",
+        "#FFC107",
+        "#DAA520"
+    ];
+
+    function frame() {
+
+        // Confetti from the left side
+        confetti({
+            particleCount: 5,
+            angle: 60,
+            spread: 70,
+            startVelocity: 55,
+            origin: { x: 0, y: 0.7 },
+            colors: colors,
+            zIndex: 10001,
+            disableForReducedMotion: true
+        });
+
+        // Confetti from the right side
+        confetti({
+            particleCount: 5,
+            angle: 120,
+            spread: 70,
+            startVelocity: 55,
+            origin: { x: 1, y: 0.7 },
+            colors: colors,
+            zIndex: 10001,
+            disableForReducedMotion: true
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    }
+
+    frame();
+}
 
 function showCongratulations() {
     const popup = document.getElementById("congrats-popup");
@@ -11,8 +73,10 @@ function showCongratulations() {
     previousFocus = document.activeElement;
     popup.hidden = false;
     popup.querySelector(".congrats-close").focus();
-}
 
+    // Launch red and gold confetti
+    launchConfetti();
+}
 function closeCongratulations() {
     const popup = document.getElementById("congrats-popup");
     if (!popup) return;
@@ -295,10 +359,22 @@ document.addEventListener("DOMContentLoaded", () => {
                     updateProgress();
                     submitStatus.textContent = "Saved. Your checklist is up to date across your devices.";
                     const completedBefore = previousCount === checkboxes.length;
-                    const completedAfter = getProgressState().checkedCount === checkboxes.length;
-                    if (completedBefore !== completedAfter) {
-                        window.neighborhoodProgress?.refresh();
-                    }
+const completedAfter = getProgressState().checkedCount === checkboxes.length;
+
+// Launch confetti when the checklist reaches 100%
+if (completedAfter && !completedBefore) {
+    launchConfetti();
+}
+
+// Allow another celebration if an item is unchecked
+if (!completedAfter) {
+    confettiCelebrated = false;
+}
+
+// Refresh neighborhood progress
+if (completedBefore !== completedAfter) {
+    window.neighborhoodProgress?.refresh();
+}
                 } catch (error) {
                     checkbox.checked = savedChecked;
                     updateProgress();
