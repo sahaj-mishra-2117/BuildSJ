@@ -312,6 +312,14 @@
     opacity: 0.82;
 }
 
+.neighborhood-pie-percentage {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
 .neighborhood-pie-slice.is-current-neighborhood {
     stroke: var(--brand-950);
     stroke-width: 3;

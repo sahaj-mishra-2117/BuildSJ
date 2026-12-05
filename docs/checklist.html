@@ -21,14 +21,14 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="checklist.css?v=4">
-    <link rel="stylesheet" href="neighborhood-progress.css?v=6">
+    <link rel="stylesheet" href="neighborhood-progress.css?v=7">
 
     <!-- Checklist functionality -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js"></script>
     <script src="address-lookup.js?v=2"></script>
     <script src="address-storage.js?v=2"></script>
-    <script src="neighborhood-progress.js?v=7" defer></script>
+    <script src="neighborhood-progress.js?v=8" defer></script>
     <!-- Red and gold confetti library -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
 
@@ -199,7 +199,7 @@
 
             <section class="checklist-address-panel" aria-labelledby="checklist-address-heading">
                 <div>
-                    <h2 id="checklist-address-heading">Find your neighborhood</h2>
+                    <h2 id="checklist-address-heading">Find Your Neighborhood</h2>
                     <p class="checklist-address-description">
                         Save your address to see your hazard zone and count on the board.
                     </p>
@@ -323,13 +323,7 @@
                                     <span class="item-note">Pack a poncho or rain jacket too.</span>
                                 </label>
                             </li>
-                            <li class="checklist-item">
-                                <input type="checkbox" class="task-item" id="check_item16" name="checked" value="true">
-                                <label for="check_item16">
-                                    Emergency blanket
-                                    <span class="item-note">In case you need to stay somewhere overnight.</span>
-                                </label>
-                            </li>
+                    
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item7" name="checked" value="true">
                                 <label for="check_item7">

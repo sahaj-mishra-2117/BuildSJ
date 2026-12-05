@@ -325,7 +325,7 @@ def main():
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map
-        folium.GeoJson(
+        fire_zone_layer = folium.GeoJson(
             load_fire_zones(FIRE_ZONES_PATH),
             name="CAL FIRE hazard zones",
             style_function=map_style,
@@ -349,12 +349,9 @@ def main():
             smooth_factor=1.5, control=False,
         ).add_to(neighborhood_group)
 
-        folium.GeoJson(
+        general_boundary_layer = folium.GeoJson(
             hoods, name="Neighborhood boundaries", style_function=neighborhood_style,
             highlight_function=neighborhood_highlight, smooth_factor=1.5,
-            tooltip=folium.GeoJsonTooltip(
-                fields=["NAME"], aliases=["Neighborhood: "], sticky=True, opacity=1,
-            ),
         ).add_to(neighborhood_group)
 
         # Keep the previous 48-zone view available as a separate comparison layer.
@@ -374,12 +371,6 @@ def main():
             tracked_hoods, name="Before neighborhood boundaries",
             style_function=official_area_style,
             highlight_function=official_area_highlight, smooth_factor=1.5,
-            tooltip=folium.GeoJsonTooltip(
-                fields=["LABEL", "COMPLETION_RATE"],
-                aliases=["Neighborhood: ", "Average checklist progress: "],
-                sticky=True,
-                opacity=1,
-            ),
         ).add_to(tracked_group)
 
         # Show all official area outlines without changing address assignments.
@@ -398,12 +389,6 @@ def main():
             official_hoods, name="Official neighborhood boundaries",
             style_function=official_area_style,
             highlight_function=official_area_highlight, smooth_factor=1.5,
-            tooltip=folium.GeoJsonTooltip(
-                fields=["LABEL", "COMPLETION_RATE"],
-                aliases=["Neighborhood or area: ", "Average checklist progress: "],
-                sticky=True,
-                opacity=1,
-            ),
         ).add_to(official_group)
 
         # Frame the district itself rather than a city-wide view.
@@ -455,6 +440,96 @@ def main():
                     const neighborhoodAreas = {official_boundary_layer.get_name()};
                     const normalizeNeighborhood = name =>
                         String(name || "").replace(/\\s+n\\.?a\\.?c?\\.?$/i, "").trim().toLowerCase();
+                    const fireZones = {fire_zone_layer.get_name()};
+                    const combinedTooltipLayers = [
+                        [{general_boundary_layer.get_name()}, "NAME", "Neighborhood: ", false],
+                        [trackedNeighborhoods, "LABEL", "Neighborhood: ", true],
+                        [neighborhoodAreas, "LABEL", "Neighborhood or area: ", true]
+                    ];
+
+                    function pointInRing(point, ring) {{
+                        let inside = false;
+                        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {{
+                            const current = ring[i];
+                            const previous = ring[j];
+                            const crosses = (current[1] > point.lat) !== (previous[1] > point.lat) &&
+                                point.lng < (previous[0] - current[0]) *
+                                    (point.lat - current[1]) / (previous[1] - current[1]) +
+                                    current[0];
+                            if (crosses) inside = !inside;
+                        }}
+                        return inside;
+                    }}
+
+                    function pointInPolygon(point, rings) {{
+                        if (!rings.length || !pointInRing(point, rings[0])) return false;
+                        return !rings.slice(1).some(ring => pointInRing(point, ring));
+                    }}
+
+                    function geometryContainsPoint(point, geometry) {{
+                        if (geometry.type === "Polygon") {{
+                            return pointInPolygon(point, geometry.coordinates);
+                        }}
+                        if (geometry.type === "MultiPolygon") {{
+                            return geometry.coordinates.some(polygon =>
+                                pointInPolygon(point, polygon)
+                            );
+                        }}
+                        return false;
+                    }}
+
+                    function fireZoneAt(point) {{
+                        const match = fireZones.getLayers().find(layer =>
+                            layer.feature &&
+                            layer.getBounds().contains(point) &&
+                            geometryContainsPoint(point, layer.feature.geometry)
+                        );
+                        const properties = match && match.feature.properties || {{}};
+                        return properties[{json.dumps(FIELD)}] || "No mapped zone";
+                    }}
+
+                    function escapeTooltipValue(value) {{
+                        return String(value == null ? "" : value)
+                            .replace(/&/g, "&amp;")
+                            .replace(/</g, "&lt;")
+                            .replace(/>/g, "&gt;")
+                            .replace(/"/g, "&quot;")
+                            .replace(/'/g, "&#39;");
+                    }}
+
+                    function tooltipRow(label, value) {{
+                        return "<tr><th>" + escapeTooltipValue(label) + "</th><td>" +
+                            escapeTooltipValue(value) + "</td></tr>";
+                    }}
+
+                    combinedTooltipLayers.forEach(function(config) {{
+                        config[0].eachLayer(function(layer) {{
+                            layer.bindTooltip("", {{
+                                sticky: true,
+                                opacity: 1,
+                                className: "foliumtooltip"
+                            }});
+                            function updateTooltip(event) {{
+                                const properties = layer.feature.properties || {{}};
+                                const rows = [
+                                    tooltipRow(config[2], properties[config[1]]),
+                                    tooltipRow("Fire zone: ", fireZoneAt(event.latlng))
+                                ];
+                                if (config[3]) {{
+                                    rows.push(tooltipRow(
+                                        "Average checklist progress: ",
+                                        properties.COMPLETION_RATE
+                                    ));
+                                }}
+                                layer.setTooltipContent(
+                                    "<table><tbody>" + rows.join("") + "</tbody></table>"
+                                );
+                            }}
+                            layer.on("mouseover", updateTooltip);
+                            layer.on("mousemove", updateTooltip);
+                        }});
+                    }});
+
                     const completionStyle = function(feature) {{
                         const properties = feature && feature.properties || {{}};
                         const rate = properties.COMPLETION_RATE_VALUE;

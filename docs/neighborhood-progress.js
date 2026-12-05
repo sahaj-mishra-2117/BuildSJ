@@ -8,8 +8,12 @@
     const SVG_NS = "http://www.w3.org/2000/svg";
     const MAX_PIE_SLICES = 6; // 5 neighborhoods + "Other"
     const PIE_COLORS = [
-        "var(--brand-950)", "var(--brand-800)", "var(--brand-600)",
-        "#c47a61", "#94716b", "#bb9a92"
+        { fill: "var(--brand-950)", text: "#ffffff" },
+        { fill: "var(--brand-800)", text: "#ffffff" },
+        { fill: "var(--brand-600)", text: "#ffffff" },
+        { fill: "#c47a61", text: "var(--brand-950)" },
+        { fill: "#94716b", text: "var(--brand-950)" },
+        { fill: "#bb9a92", text: "var(--brand-950)" }
     ];
 
     function cleanNeighborhood(value) {
@@ -151,6 +155,9 @@
             pie.hidden = true;
             return;
         }
+        slices.forEach(slice => {
+            slice.percent = Math.round((slice.value / total) * 100);
+        });
 
         const size = 200;
         const cx = size / 2;
@@ -164,25 +171,28 @@
         svg.setAttribute(
             "aria-label",
             "Pie chart of completed checklists by neighborhood: " +
-            slices.map(s => `${s.label}, ${s.value}`).join("; ")
+            slices.map(s => `${s.label}, ${s.value} (${s.percent}%)`).join("; ")
         );
 
         let angle = -Math.PI / 2; // start at 12 o'clock
         slices.forEach((slice, index) => {
             const fraction = slice.value / total;
-            const color = PIE_COLORS[index % PIE_COLORS.length];
-            slice.color = color;
-            slice.percent = Math.round(fraction * 100);
+            const colors = PIE_COLORS[index % PIE_COLORS.length];
+            slice.color = colors.fill;
 
             let shape;
+            let middleAngle;
             if (fraction >= 0.9999) {
                 // A single slice can't be drawn as an arc, so use a full circle
                 shape = document.createElementNS(SVG_NS, "circle");
                 shape.setAttribute("cx", cx);
                 shape.setAttribute("cy", cy);
                 shape.setAttribute("r", radius);
+                middleAngle = angle + Math.PI;
             } else {
-                const end = angle + fraction * 2 * Math.PI;
+                const sliceAngle = fraction * 2 * Math.PI;
+                const end = angle + sliceAngle;
+                middleAngle = angle + sliceAngle / 2;
                 const [x1, y1] = polarPoint(cx, cy, radius, angle);
                 const [x2, y2] = polarPoint(cx, cy, radius, end);
                 const largeArc = fraction > 0.5 ? 1 : 0;
@@ -194,7 +204,7 @@
                 angle = end;
             }
 
-            shape.setAttribute("fill", color);
+            shape.setAttribute("fill", colors.fill);
             shape.setAttribute(
                 "class",
                 "neighborhood-pie-slice" + (slice.isCurrent ? " is-current-neighborhood" : "")
@@ -203,6 +213,23 @@
             title.textContent = `${slice.label}: ${slice.value} (${slice.percent}%)`;
             shape.appendChild(title);
             svg.appendChild(shape);
+
+            const percentageText = `${slice.percent}%`;
+            const labelRadius = radius * 0.62;
+            const availableArc = 2 * Math.PI * labelRadius * fraction;
+            if (availableArc >= percentageText.length * 8 + 8) {
+                const [x, y] = polarPoint(cx, cy, labelRadius, middleAngle);
+                const label = document.createElementNS(SVG_NS, "text");
+                label.setAttribute("x", x);
+                label.setAttribute("y", y);
+                label.setAttribute("class", "neighborhood-pie-percentage");
+                label.setAttribute("fill", colors.text);
+                label.setAttribute("text-anchor", "middle");
+                label.setAttribute("dominant-baseline", "central");
+                label.setAttribute("aria-hidden", "true");
+                label.textContent = percentageText;
+                svg.appendChild(label);
+            }
         });
 
         const legend = document.createElement("ul");
