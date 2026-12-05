@@ -24,6 +24,7 @@ function closeCongratulations() {
     } else {
         submitButton?.focus();
     }
+     window.location.href = "home.html";
 }
 
 document.addEventListener("keydown", event => {
