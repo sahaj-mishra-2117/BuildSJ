@@ -760,3 +760,17 @@ h1 {
         font-size: 42px !important;
     }
 }
+/* Match branding with the regular pages */
+
+.site-nav .logo.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 24px;
+    letter-spacing: 1.2px;
+    text-decoration: none;
+    white-space: nowrap;
+}
