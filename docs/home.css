@@ -1930,22 +1930,64 @@ html {
 
 .scroll-indicator {
     position: absolute;
-    bottom: 30px;
+    bottom: 35px;
     left: 50%;
     transform: translateX(-50%);
+
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+
     gap: 8px;
     color: white;
     text-decoration: none;
-    font-size: 13px;
+    text-align: center;
+    font-size: 14px;
     font-weight: 500;
-    letter-spacing: 1.5px;
     white-space: nowrap;
-    opacity: 0.85;
-    z-index: 5;
-    transition: opacity 0.3s ease;
+
+    z-index: 100;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.scroll-arrow {
+    display: block;
+    margin: 0 auto;
+    animation: arrowBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes arrowBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+.hero {
+    position: relative;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+#next-section {
+    scroll-margin-top: 90px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-arrow {
+        animation: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 .scroll-indicator:hover {
