@@ -540,11 +540,21 @@
             Congratulations!<br> You've completed the wildfire preparation checklist!
         </h2>
 
-        <button class="congrats-close"
-                type="button"
-                onclick="closeCongratulations()">
-            Back to Home
-        </button>
+      <div class="congrats-actions">
+
+    <button class="congrats-close"
+            type="button"
+            onclick="closeCongratulations()">
+        Back to Home
+    </button>
+
+    <button class="congrats-explore"
+            type="button"
+            onclick="document.getElementById('congrats-popup').hidden = true;">
+        Keep exploring
+    </button>
+
+</div>
 
     </div>
 

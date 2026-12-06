@@ -1725,3 +1725,35 @@ body.checklist-page {
     stroke-linecap: round;
     vector-effect: non-scaling-stroke;
 }
+/* Congratulations popup buttons */
+
+.congrats-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.congrats-explore {
+    background: transparent;
+    color: var(--brand-900);
+    border: 2px solid var(--brand-900);
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.congrats-explore:hover {
+    background: var(--brand-900);
+    color: white;
+}
+
+#congrats-popup[hidden] {
+    display: none !important;
+}
