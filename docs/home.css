@@ -1916,3 +1916,67 @@ width: 100%;
     }
 }
 
+/* =========================================
+   ANIMATED SCROLL INDICATOR
+   ========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.hero {
+    position: relative;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+    opacity: 0.85;
+    z-index: 5;
+    transition: opacity 0.3s ease;
+}
+
+.scroll-indicator:hover {
+    opacity: 1;
+}
+
+.scroll-arrow {
+    animation: arrowBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes arrowBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-arrow {
+        animation: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+#next-section {
+    scroll-margin-top: 100px;
+}
