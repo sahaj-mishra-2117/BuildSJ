@@ -1257,3 +1257,419 @@ body.information-page {
         font-size: 1rem;
     }
 }
+/* =========================================
+   FINAL INFORMATION MOBILE OPTIMIZATION
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    /* MOBILE HEADER */
+
+    .information-page .site-header {
+        position: sticky;
+        top: 0;
+        height: auto;
+        min-height: var(--header-height);
+        z-index: 1000;
+    }
+
+    .information-page .site-header .nav-links {
+        overflow: visible;
+    }
+
+    /* HERO SECTION */
+
+    .information-page .hero {
+        width: 100%;
+        height: auto;
+        min-height: calc(100svh - 68px);
+        background-position: 60% center;
+        align-items: center;
+    }
+
+    /* DARKER BACKGROUND OVERLAY */
+
+    .information-page .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.78),
+            rgba(0, 0, 0, 0.48)
+        );
+    }
+
+    .information-page .hero-content {
+        width: 100%;
+        padding: 60px 25px;
+    }
+
+    .information-page .hero .eyebrow {
+        font-size: 0.9rem;
+        letter-spacing: 1.5px;
+        margin-bottom: 24px;
+    }
+
+    /* BEFORE YOU LEAVE HEADING */
+
+    .information-page .hero h1 {
+        max-width: 100%;
+        font-size: clamp(2.2rem, 6vw, 3.2rem);
+        line-height: 1.15;
+        letter-spacing: -0.8px;
+        margin-bottom: 24px;
+    }
+
+    .information-page .hero-description {
+        max-width: 550px;
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 28px;
+    }
+
+    .information-page .hero-button {
+        justify-content: center;
+        min-height: 48px;
+        margin-top: 0;
+        padding: 14px 22px;
+        gap: 18px;
+    }
+
+    /* INTRODUCTION SECTION */
+
+    .information-page .intro-section {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        padding: 50px 24px;
+    }
+
+    .information-page .intro-image {
+        width: 100%;
+        min-height: 300px;
+        border-radius: 10px;
+    }
+
+    .information-page .intro-content {
+        max-width: 100%;
+    }
+
+    .information-page .intro-content h2 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+        margin-bottom: 20px;
+    }
+
+    .information-page .intro-content > p:not(.section-label) {
+        font-size: 1rem;
+        line-height: 1.75;
+    }
+
+    .information-page .section-label {
+        font-size: 0.85rem;
+        margin-bottom: 14px;
+    }
+
+    .information-page .text-link {
+        min-height: 44px;
+    }
+
+    /* SAFETY INSTRUCTIONS */
+
+    .information-page .safety-section {
+        padding: 50px 24px;
+    }
+
+    .information-page .section-heading {
+        margin-bottom: 28px;
+    }
+
+    .information-page .section-heading h2 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+        line-height: 1.25;
+        letter-spacing: -0.8px;
+    }
+
+    .information-page .section-heading > p:last-child {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    /* EXPANDABLE EVACUATION INSTRUCTIONS */
+
+    .information-page .action-list {
+        gap: 14px;
+    }
+
+    .information-page .action-item {
+        border-radius: 10px;
+    }
+
+    .information-page .action-item > summary {
+        padding: 18px;
+        gap: 12px;
+        min-height: 70px;
+        align-items: flex-start;
+    }
+
+    .information-page .action-number {
+        width: 34px;
+        height: 34px;
+        font-size: 0.85rem;
+    }
+
+    .information-page .action-title {
+        font-size: 1.1rem;
+        line-height: 1.4;
+        letter-spacing: -0.2px;
+        overflow-wrap: anywhere;
+    }
+
+    .information-page .action-summary {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .information-page .action-toggle {
+        width: 28px;
+        height: 28px;
+        margin-top: 3px;
+    }
+
+    .information-page .action-body {
+        padding: 0 20px 24px;
+    }
+
+    .information-page .action-steps {
+        padding-left: 18px;
+        gap: 15px;
+    }
+
+    .information-page .action-steps li {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .information-page .action-note {
+        padding: 14px;
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .information-page .action-source {
+        overflow-wrap: anywhere;
+    }
+
+    /* EVACUATION WARNING BANNER */
+
+    .information-page .evacuation-banner {
+        width: calc(100% - 40px);
+        margin: 45px auto;
+        padding: 30px 25px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-radius: 12px;
+    }
+
+    .information-page .warning-content h2 {
+        font-size: clamp(1.7rem, 5vw, 2.4rem);
+        line-height: 1.25;
+        letter-spacing: -0.6px;
+        margin-bottom: 16px;
+    }
+
+    .information-page .warning-content > p:last-child {
+        font-size: 1rem;
+        line-height: 1.75;
+    }
+
+    .information-page .warning-symbol {
+        width: 55px;
+        height: 55px;
+        font-size: 1.8rem;
+    }
+
+    /* MORE EMERGENCY RESOURCES */
+
+    .information-page .additional-section {
+        width: calc(100% - 40px);
+        margin: 45px auto 55px;
+    }
+
+    .information-page .additional-heading {
+        margin-bottom: 24px;
+    }
+
+    .information-page .additional-heading h2 {
+        font-size: clamp(1.7rem, 5vw, 2.4rem);
+        line-height: 1.25;
+        letter-spacing: -0.6px;
+    }
+
+    .information-page .additional-heading > p:last-child {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .information-page .resource-panel {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding: 24px 20px;
+        border-radius: 12px;
+    }
+
+    .information-page .resource-info h3 {
+        font-size: 1.35rem;
+        line-height: 1.4;
+    }
+
+    .information-page .resource-info p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .information-page .resource-select {
+        min-width: 0;
+    }
+
+    .information-page .resource-select label {
+        font-size: 0.9rem;
+        letter-spacing: 0.8px;
+    }
+
+    .information-page .resource-select select {
+        width: 100%;
+        min-height: 48px;
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .information-page .resource-open-link {
+        min-height: 44px;
+        font-size: 0.95rem;
+        margin-top: 12px;
+    }
+
+    /* ACCOUNT POPUP */
+
+    .information-page #popup {
+        padding: 16px;
+    }
+
+    .information-page .popup-content {
+        max-width: 100%;
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+    }
+
+    .information-page .popup-content:not(.account-popup) {
+        padding: 24px;
+    }
+
+    /* SCROLL POSITION */
+
+    #preparation {
+        scroll-margin-top: 85px;
+    }
+
+    /* FOOTER */
+
+    .information-page .site-footer {
+        min-height: auto;
+        padding: 25px 18px;
+    }
+
+    .information-page .site-footer p {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+}
+
+
+/* =========================================
+   PHONE SCREEN OPTIMIZATION
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .information-page .hero-content {
+        padding: 45px 22px;
+    }
+
+    .information-page .hero-button {
+        width: 100%;
+        max-width: 380px;
+    }
+
+    .information-page .intro-section {
+        padding: 40px 20px;
+    }
+
+    .information-page .intro-image {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+    }
+
+    .information-page .safety-section {
+        padding: 40px 18px;
+    }
+
+    .information-page .evacuation-banner {
+        width: calc(100% - 32px);
+        padding: 25px 20px;
+    }
+
+    .information-page .additional-section {
+        width: calc(100% - 32px);
+    }
+
+    .information-page .resource-panel {
+        padding: 20px 18px;
+    }
+}
+
+
+/* =========================================
+   EXTRA SMALL PHONES
+   ========================================= */
+
+@media (max-width: 380px) {
+
+    .information-page .hero-content {
+        padding: 35px 18px;
+    }
+
+    .information-page .hero h1 {
+        font-size: 2rem;
+    }
+
+    .information-page .intro-section {
+        padding: 35px 16px;
+    }
+
+    .information-page .safety-section {
+        padding: 35px 14px;
+    }
+
+    .information-page .action-item > summary {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .information-page .action-number {
+        width: 28px;
+        height: 28px;
+    }
+
+    .information-page .action-title {
+        font-size: 1rem;
+    }
+
+    .information-page .action-toggle {
+        width: 24px;
+        height: 24px;
+    }
+
+    .information-page .additional-heading h2 {
+        font-size: 1.6rem;
+    }
+}

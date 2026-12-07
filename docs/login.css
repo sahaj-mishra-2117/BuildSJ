@@ -774,3 +774,312 @@ h1 {
     text-decoration: none;
     white-space: nowrap;
 }
+/* =========================================
+   FINAL LOGIN AND SIGNUP MOBILE OPTIMIZATION
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    html {
+        scroll-padding-top: 80px;
+    }
+
+    body {
+        min-height: 100dvh;
+        padding-top: 68px !important;
+        height: auto !important;
+        overflow-y: auto !important;
+    }
+
+    /* MOBILE HEADER */
+
+    .site-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 68px;
+        padding: 12px 16px;
+        gap: 10px;
+    }
+
+    /* WEBSITE TITLE */
+
+    .site-nav .logo.brand {
+        font-size: clamp(15px, 4vw, 20px);
+        font-weight: 400;
+        letter-spacing: 0;
+        gap: 5px;
+        white-space: nowrap;
+    }
+
+    /* ANIMATED FLAME */
+
+    .site-nav .natural-fire {
+        width: 20px;
+        height: 25px;
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    /* BACK TO HOME BUTTON */
+
+    .back-home {
+        position: static;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 13px;
+        letter-spacing: 0;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    /* BACKGROUND OVERLAY */
+
+    .bg-overlay {
+        background: rgba(0, 0, 0, 0.35);
+    }
+
+    /* MAIN CONTENT */
+
+    .auth-main {
+        width: 100%;
+        padding: 40px 20px 35px !important;
+    }
+
+    /* SMALL TEXT ABOVE TITLE */
+
+    .eyebrow {
+        margin-top: 15px;
+        margin-bottom: 12px;
+        font-size: 0.85rem;
+        letter-spacing: 1.5px;
+    }
+
+    /* LOGIN AND SIGNUP HEADINGS */
+
+    h1 {
+        font-size: clamp(32px, 8vw, 48px) !important;
+        line-height: 1.2;
+        margin-bottom: 16px;
+    }
+
+    /* INTRODUCTION TEXT */
+
+    .intro {
+        max-width: 440px;
+        padding: 0 8px;
+        margin-bottom: 25px;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    /* LOGIN FORM CARD */
+
+    #auth-form {
+        width: 100%;
+        max-width: 420px;
+        padding: 24px;
+        border-radius: 14px;
+        box-sizing: border-box;
+    }
+
+    #email-form {
+        gap: 16px;
+    }
+
+    .auth-field {
+        gap: 8px;
+    }
+
+    .auth-field label {
+        font-size: 14px;
+    }
+
+    /* EMAIL AND PASSWORD INPUTS */
+
+    #auth-form input {
+        width: 100%;
+        min-height: 50px;
+        padding: 14px;
+        font-size: 16px;
+        border-radius: 8px;
+    }
+
+    /* LOGIN AND SIGNUP BUTTON */
+
+    #email-form button[type="submit"] {
+        min-height: 50px;
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    /* GOOGLE AND MICROSOFT BUTTONS */
+
+    .oauth-btn {
+        min-height: 50px;
+        padding: 14px 10px;
+        font-size: 15px;
+        gap: 10px;
+    }
+
+    .google-icon,
+    .microsoft-icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* OR DIVIDER */
+
+    .divider {
+        margin: 18px 0;
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    /* LOGIN ERROR MESSAGE */
+
+    #message {
+        margin-top: 16px;
+        font-size: 14px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    /* SWITCH BETWEEN LOGIN AND SIGNUP */
+
+    .auth-switch {
+        margin: 22px 0 15px;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* SCROLL ANIMATION */
+
+    .scroll-cue {
+        width: 24px;
+        height: 38px;
+        margin: 25px 0;
+    }
+
+    /* FEATURE PANELS */
+
+    .panel {
+        min-height: 420px;
+        padding: 45px 22px;
+        background-position: center;
+    }
+
+    .panel-text {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .panel h2 {
+        font-size: clamp(26px, 6vw, 36px);
+        line-height: 1.25;
+    }
+
+    .panel p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .panel .btn {
+        width: 100%;
+        max-width: 320px;
+        min-width: 0;
+        min-height: 48px;
+        padding: 14px 20px;
+        font-size: 15px;
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 25px 18px;
+        gap: 10px;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        line-height: 1.6;
+    }
+}
+
+
+/* =========================================
+   SMALL PHONE OPTIMIZATION
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .auth-main {
+        padding: 30px 18px !important;
+    }
+
+    #auth-form {
+        padding: 22px 18px;
+    }
+
+    .site-nav {
+        padding: 12px;
+    }
+
+    .site-nav .logo.brand {
+        font-size: 16px;
+    }
+
+    .back-home {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .panel {
+        min-height: 360px;
+        padding: 35px 18px;
+    }
+}
+
+
+/* =========================================
+   EXTRA SMALL PHONES
+   ========================================= */
+
+@media (max-width: 380px) {
+
+    .site-nav .logo.brand {
+        font-size: 14px;
+        gap: 4px;
+    }
+
+    .site-nav .natural-fire {
+        width: 16px;
+        height: 20px;
+    }
+
+    .back-home {
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+
+    .auth-main {
+        padding: 25px 14px !important;
+    }
+
+    h1 {
+        font-size: 30px !important;
+    }
+
+    #auth-form {
+        padding: 20px 16px;
+    }
+
+    .oauth-btn {
+        font-size: 14px;
+    }
+}

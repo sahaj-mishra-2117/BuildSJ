@@ -1033,3 +1033,315 @@ html {
         white-space: nowrap;
     }
 }
+/* =========================================
+   FINAL MAP MOBILE OPTIMIZATION
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    /* FULL SCREEN MAP */
+
+    body.map-page {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .map-page .site-header {
+        position: relative;
+        height: auto;
+        min-height: 68px;
+        flex-shrink: 0;
+        z-index: 1000;
+    }
+
+    .map-page .site-header :is(.brand, .logo) {
+        font-size: clamp(1rem, 4.2vw, 1.3rem);
+        letter-spacing: 0;
+        margin-left: 0;
+        gap: 5px;
+    }
+
+    .map-page .nav-links {
+        overflow: visible;
+    }
+
+    /* MAP CONTAINER */
+
+    .map-page .map-main {
+        display: flex;
+        flex: 1 1 auto;
+        width: 100%;
+        min-height: 0;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .map-page .map-frame {
+        display: block;
+        flex: 1 1 auto;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        border: none;
+    }
+
+    /* MAP TITLE */
+
+    .map-title {
+        top: 10px;
+        left: 10px;
+        max-width: calc(100% - 20px);
+        padding: 10px 14px;
+        border-radius: 8px;
+    }
+
+    .map-title h2 {
+        font-size: 0.95rem;
+        line-height: 1.3;
+        margin: 0;
+    }
+
+    .map-title p {
+        display: none;
+    }
+
+    /* MAP CONTROL POSITIONS */
+
+    .leaflet-top.leaflet-left {
+        top: 65px;
+    }
+
+    .leaflet-top.leaflet-right {
+        top: 65px;
+    }
+
+    /* LARGER ZOOM BUTTONS */
+
+    .leaflet-control-zoom a {
+        width: 44px !important;
+        height: 44px !important;
+        line-height: 44px !important;
+        font-size: 22px !important;
+    }
+
+    /* ADDRESS SEARCH */
+
+    .leaflet-control-geocoder {
+        min-height: 46px;
+        max-width: calc(100vw - 85px);
+        padding: 5px 8px;
+        box-sizing: border-box;
+        border-radius: 10px !important;
+    }
+
+    .leaflet-control-geocoder input {
+        width: clamp(110px, 40vw, 220px);
+        max-width: 100%;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .leaflet-control-geocoder-icon {
+        width: 34px !important;
+        height: 34px !important;
+        flex: 0 0 34px;
+    }
+
+    /* ADDRESS SEARCH RESULTS */
+
+    .buildsj-address-suggestions,
+    .buildsj-address-status {
+        width: min(280px, calc(100vw - 24px));
+        max-height: min(35dvh, 280px);
+        box-sizing: border-box;
+        overflow-y: auto;
+    }
+
+    .buildsj-address-suggestion {
+        min-height: 48px;
+        padding: 12px;
+        font-size: 0.95rem;
+        overflow-wrap: anywhere;
+    }
+
+    /* MAP LAYERS */
+
+    .leaflet-control-layers {
+        min-width: 0;
+        max-width: calc(100vw - 85px);
+        font-size: 0.85rem;
+        border-radius: 8px !important;
+        box-sizing: border-box;
+    }
+
+    .leaflet-control-layers-expanded {
+        width: min(190px, calc(100vw - 85px));
+        max-height: 30dvh;
+        overflow-y: auto;
+        padding: 10px 12px !important;
+    }
+
+    .leaflet-control-layers label {
+        display: block;
+        padding: 5px 0;
+        margin: 3px 0;
+        line-height: 1.4;
+    }
+
+    .leaflet-control-layers input {
+        width: 17px;
+        height: 17px;
+        vertical-align: middle;
+    }
+
+    /* MAP LEGEND */
+
+    .map-legend {
+        right: 10px;
+        bottom: 35px;
+        width: max-content;
+        max-width: min(220px, calc(100vw - 24px));
+        max-height: 35dvh;
+        overflow-y: auto;
+        box-sizing: border-box;
+        padding: 10px 14px;
+        border-radius: 8px;
+    }
+
+    .map-legend summary {
+        min-height: 28px;
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+        gap: 15px;
+    }
+
+    .map-legend li {
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+
+    .map-legend-note {
+        font-size: 0.75rem;
+        line-height: 1.5;
+    }
+
+    /* MAP TOOLTIPS */
+
+    .leaflet-tooltip {
+        max-width: calc(100vw - 40px);
+        white-space: normal;
+        font-size: 0.85rem;
+        padding: 8px 10px;
+    }
+
+    /* HOME ADDRESS CONFIRMATION */
+
+    .buildsj-home-confirmation {
+        width: calc(100vw - 32px);
+        max-width: 420px;
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+
+    .buildsj-home-confirmation-content {
+        padding: 22px;
+    }
+
+    .buildsj-home-confirmation h2 {
+        font-size: 1.3rem;
+        line-height: 1.4;
+    }
+
+    .buildsj-home-confirmation-actions button {
+        min-height: 46px;
+    }
+
+    /* ACCOUNT POPUP */
+
+    .map-page .popup {
+        padding: 16px;
+    }
+
+    .map-page .popup-content {
+        max-width: 100%;
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+        box-sizing: border-box;
+        padding: 22px;
+    }
+
+    /* MAP ATTRIBUTION */
+
+    .leaflet-control-attribution {
+        max-width: calc(100vw - 12px);
+        font-size: 10px;
+        white-space: normal;
+    }
+}
+
+
+/* =========================================
+   PHONE SCREEN OPTIMIZATION
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .map-title {
+        padding: 8px 12px;
+    }
+
+    .map-title h2 {
+        font-size: 0.9rem;
+    }
+
+    .leaflet-control-geocoder input {
+        width: clamp(100px, 36vw, 160px);
+    }
+
+    .leaflet-control-layers-expanded {
+        width: min(170px, calc(100vw - 85px));
+    }
+
+    .map-legend {
+        max-width: 190px;
+        padding: 9px 12px;
+    }
+
+    .buildsj-home-confirmation-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .buildsj-home-confirmation-actions button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   EXTRA SMALL PHONES
+   ========================================= */
+
+@media (max-width: 380px) {
+
+    .leaflet-control-geocoder input {
+        width: 110px;
+    }
+
+    .leaflet-control-layers-expanded {
+        width: min(155px, calc(100vw - 85px));
+    }
+
+    .map-legend {
+        max-width: 170px;
+    }
+
+    .buildsj-home-confirmation-content {
+        padding: 18px;
+    }
+}
