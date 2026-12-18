@@ -258,58 +258,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!checkboxes.length || !submitButton || !progressBar || !progressText || !submitStatus) return;
 
     const legacyStorageKey = checkbox => `buildSJ.checklist.${checkbox.id}`;
-    const previousItemIdByCurrentId = new Map([
-        ["check_item4", "check_item15"],
-        ["check_item5", "check_item4"],
-        ["check_item6", "check_item8"],
-        ["check_item7", "check_item14"],
-        ["check_item8", "check_item6"],
-        ["check_item9", "check_item7"],
-        ["check_item10", "check_item5"],
-        ["check_item11", "check_item13"],
-        ["check_item12", "check_item10"],
-        ["check_item13", "check_item17"],
-        ["check_item14", "check_item33"],
-        ["check_item15", "check_item34"],
-        ["check_item16", "check_item35"],
-        ["check_item17", "check_item36"],
-        ["check_item18", "check_item37"],
-        ["check_item19", "check_item38"],
-        ["check_item20", "check_item39"],
-        ["check_item21", "check_item40"],
-        ["check_item22", "check_item41"],
-        ["check_item23", "check_item42"]
-    ]);
-    const localStorageMigrationKey = "buildSJ.checklist.item-ids-1-23";
-    if (localStorage.getItem(localStorageMigrationKey) !== "true") {
-        const legacyItemIds = [
-            ...Array.from({ length: 17 }, (_, index) => `check_item${index + 1}`),
-            ...Array.from({ length: 10 }, (_, index) => `check_item${index + 33}`)
-        ];
-        const stagedAnswers = checkboxes.map(checkbox => {
-            const stagedKey = `buildSJ.checklist.renumbering.${checkbox.id}`;
-            const previousId = previousItemIdByCurrentId.get(checkbox.id) || checkbox.id;
-            const previousValue = localStorage.getItem(stagedKey)
-                || localStorage.getItem(`buildSJ.checklist.${previousId}`);
-            if (previousValue === "true" || previousValue === "false") {
-                localStorage.setItem(stagedKey, previousValue);
-            }
-            return { checkbox, stagedKey };
-        });
-
-        legacyItemIds.forEach(itemId => {
-            localStorage.removeItem(`buildSJ.checklist.${itemId}`);
-        });
-        stagedAnswers.forEach(({ checkbox, stagedKey }) => {
-            const value = localStorage.getItem(stagedKey);
-            if (value === "true" || value === "false") {
-                localStorage.setItem(legacyStorageKey(checkbox), value);
-            }
-        });
-        localStorage.setItem(localStorageMigrationKey, "true");
-        stagedAnswers.forEach(({ stagedKey }) => localStorage.removeItem(stagedKey));
-    }
-
     signInPrompt?.querySelector(".checklist-signin-dismiss")
         .addEventListener("click", closeChecklistSignInPrompt);
     signInPrompt?.addEventListener("click", event => {
