@@ -1766,19 +1766,14 @@ width: 100%;
 
 .home-page .home-action-intro {
     align-self: start;
-    padding: clamp(26px, 3.5vw, 40px);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-top: 4px solid var(--brand-700);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
+    padding-top: 4px;
 }
 
 .home-page .home-action-intro h2 {
     max-width: 13ch;
     margin: 0;
-    color: var(--brand-950);
-    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    color: var(--ink);
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
     line-height: 1.15;
 }
 
