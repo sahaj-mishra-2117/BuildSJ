@@ -23,8 +23,8 @@
           href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Prata&display=swap">
 
     <link rel="stylesheet" href="theme.css?v=4">
-    <link rel="stylesheet" href="home.css?v=9">
-    <link rel="stylesheet" href="neighborhood-progress.css?v=13">
+    <link rel="stylesheet" href="home.css?v=10">
+    <link rel="stylesheet" href="neighborhood-progress.css?v=14">
 
 </head>
 
@@ -37,35 +37,7 @@
         <nav class="site-nav">
 
             <a href="home.html" class="brand" style="font-weight: 600;">
-    District 10 Fire Safety
-
-    <svg class="natural-fire"
-         viewBox="0 0 32 40"
-         aria-hidden="true">
-
-        <path class="outer-flame"
-              fill="#FF6500"
-              d="M16 1 C24 11 20 14 25 19
-                 C26 15 27 13 27 13
-                 C36 28 29 39 16 39
-                 C2 39 -2 27 7 16
-                 C6 24 13 20 12 13
-                 C12 8 16 5 16 1Z"/>
-
-        <path class="inner-flame"
-              fill="#FFB921"
-              d="M17 15 C23 23 20 25 24 28
-                 C28 36 21 39 16 39
-                 C7 39 5 32 10 26
-                 C10 31 16 25 17 15Z"/>
-
-        <path class="fire-core"
-              fill="#FFF19A"
-              d="M16 26 C17 30 22 32 21 35
-                 C20 40 11 40 11 35
-                 C11 32 15 30 16 26Z"/>
-
-    </svg>
+    D10 Fire Safety
 </a>
             <div class="nav-links">
 
@@ -317,29 +289,6 @@
                 </a>
 
             </div>
-<!-- Animated scroll indicator -->
-
-<a href="#next-section" class="scroll-indicator">
-
-    <span>Scroll down for more</span>
-
-    <svg class="scroll-arrow"
-         width="26"
-         height="26"
-         viewBox="0 0 24 24"
-         fill="none"
-         stroke="currentColor"
-         stroke-width="1.8"
-         stroke-linecap="round"
-         stroke-linejoin="round"
-         aria-hidden="true">
-
-        <path d="M12 3v17M5 13l7 7 7-7"/>
-
-    </svg>
-
-</a>
-       
 </section>
 
         <section class="neighborhood-count-panel"
@@ -347,7 +296,7 @@
          id="next-section"
          aria-labelledby="home-neighborhood-count-heading">
             <div class="neighborhood-count-intro">
-                <h2 id="home-neighborhood-count-heading">Your Neighborhood's Progress</h2>
+                <h2 id="home-neighborhood-count-heading">D10 Progress</h2>
                 <p>
                     Complete all 24 items to count toward our neighborhood.
                 </p>
@@ -360,7 +309,6 @@
                     <strong data-neighborhood-total>—</strong>
                     <span class="neighborhood-count-caption" data-neighborhood-caption></span>
                 </p>
-                <p class="neighborhood-count-generated-summary" data-neighborhood-summary hidden></p>
                 <div class="neighborhood-chart" data-neighborhood-chart role="group"
                      aria-label="Completed checklists by neighborhood" hidden>
                     <div class="neighborhood-chart-head" aria-hidden="true">
@@ -370,15 +318,12 @@
                     <ol class="neighborhood-chart-list" data-neighborhood-list
                         aria-label="Neighborhoods ranked by completed checklists"></ol>
                 </div>
-                <p class="neighborhood-count-note" data-neighborhood-status>
-                    Only completed checklists count. Addresses aren't shown.
-                </p>
             </div>
         </section>
 
         <section class="home-action-section" aria-labelledby="home-action-heading">
             <div class="home-action-intro">
-                <h2 id="home-action-heading">Start With These Three Steps.</h2>
+                <h2 id="home-action-heading">Next Steps</h2>
             </div>
             <ol class="home-action-list">
                 <li>
@@ -424,26 +369,6 @@
             </div>
         </section>
 
-        <section class="home-alert-strip" aria-labelledby="home-alerts-heading">
-            <div>
-                <h2 id="home-alerts-heading">Get emergency alerts from Santa Clara County.</h2>
-            </div>
-            <div class="home-alert-actions">
-                <a href="https://www.alertscc.org/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Register for AlertSCC (opens in a new tab)">
-                    Register for AlertSCC
-                </a>
-                <a href="https://www.weather.gov/alerts"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Check National Weather Service alerts (opens in a new tab)">
-                    NWS weather alerts
-                </a>
-            </div>
-        </section>
-
     </main>
 
 
@@ -451,9 +376,19 @@
     <!-- ===== FOOTER ===== -->
 
     <footer class="site-footer">
-
-         2026 Build SJ
-
+        <span class="footer-brand">BuildSJ</span>
+        <div class="footer-alerts">
+            <a href="https://www.alertscc.org/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Get Emergency Alerts from Santa Clara County
+            </a>
+            <a class="footer-alert-secondary" href="https://www.weather.gov/alerts"
+               target="_blank"
+               rel="noopener noreferrer">
+                NWS Weather Alerts
+            </a>
+        </div>
     </footer>
 
 
@@ -463,7 +398,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script src="supabase-client.js"></script>
-    <script src="neighborhood-progress.js?v=14"></script>
+    <script src="neighborhood-progress.js?v=15"></script>
 
     <script src="address-lookup.js?v=2"></script>
     <script src="address-storage.js?v=2"></script>

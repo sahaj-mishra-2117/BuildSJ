@@ -116,33 +116,10 @@
                 : "neighbors have finished their checklists.";
     }
 
-    function setChartSummary(element, entries) {
+    function setChartSummary(element) {
         if (!element) return;
-
-        const prepared = entries.filter(entry => entry.completed > 0);
-        if (prepared.length < 2) {
-            element.textContent = "";
-            element.hidden = true;
-            return;
-        }
-
-        const leadingCount = prepared[0].completed;
-        const leaders = prepared.filter(entry => entry.completed === leadingCount);
-        const others = prepared.length - leaders.length;
-        if (leaders.length === 1) {
-            const otherText = others === 1
-                ? "1 other neighborhood is represented too."
-                : `${others} other neighborhoods are represented too.`;
-            element.textContent =
-                `Most prepared neighbors are in ${leaders[0].neighborhood}, and ${otherText}`;
-        } else {
-            const names = leaders.map(entry => entry.neighborhood).join(" and ");
-            element.textContent = others === 0
-                ? `${names} share the most completed checklists.`
-                : `The top spot is shared by ${names}, with ${others} other ` +
-                    `neighborhood${others === 1 ? "" : "s"} represented too.`;
-        }
-        element.hidden = false;
+        element.textContent = "";
+        element.hidden = true;
     }
 
     function getPieContainer(panel) {
@@ -564,8 +541,7 @@
             setChartMode(panel, panel.dataset.neighborhoodChartMode || "pie");
         }
         if (status) {
-            status.textContent =
-                "Only completed checklists count. Addresses aren't shown.";
+            status.textContent = "";
         }
         renderPersonalStatus(panel, entries, context);
     }
