@@ -1760,7 +1760,7 @@ width: 100%;
     grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
     align-items: start;
     gap: clamp(28px, 5vw, 64px);
-    width: min(1100px, calc(100% - 48px));
+    width: min(1200px, calc(100% - 48px));
     margin: 0 auto 80px;
 }
 
@@ -1819,7 +1819,7 @@ width: 100%;
 .home-page .home-project-feature {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    width: min(1100px, calc(100% - 48px));
+    width: min(1200px, calc(100% - 48px));
     margin: 0 auto 80px;
     background: var(--surface);
 }
