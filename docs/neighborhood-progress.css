@@ -2,7 +2,7 @@
     display: grid;
     grid-template-columns: 1fr;
     align-items: start;
-    gap: 24px;
+    gap: 36px;
     width: min(1200px, calc(100% - 48px));
     margin: 0 auto;
     padding: clamp(26px, 4vw, 42px);
@@ -50,25 +50,27 @@
 }
 
 .neighborhood-count-intro h2 {
-    margin: 0 0 10px;
+    margin: 0 0 16px;
     color: var(--brand-950);
-    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+    font-size: clamp(1.55rem, 2.6vw, 2rem);
     line-height: 1.2;
 }
 
 .neighborhood-count-intro > p:not(.eyebrow) {
-    max-width: 42ch;
+    max-width: 46ch;
     margin: 0;
     color: var(--muted);
-    line-height: 1.5;
+    font-size: 1.05rem;
+    line-height: 1.65;
 }
 
 .neighborhood-count-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-top: 16px;
-    padding: 9px 13px;
+    margin-top: 24px;
+    padding: 12px 20px;
+    font-size: 1rem;
     color: var(--surface);
     background: var(--brand-800);
     border: 1px solid var(--brand-800);
@@ -302,7 +304,7 @@
 .neighborhood-pie-svg {
     display: block;
     justify-self: center;
-    width: min(100%, 190px);
+    width: min(100%, 300px);
     height: auto;
     filter: drop-shadow(var(--shadow-pie));
 }
@@ -415,7 +417,7 @@
 }
 
 .checklist-page .neighborhood-pie-svg {
-    width: min(100%, 220px);
+    width: min(100%, 320px);
 }
 
 .checklist-page .neighborhood-pie-legend li {
@@ -450,7 +452,7 @@
 
     .neighborhood-pie-svg,
     .checklist-page .neighborhood-pie-svg {
-        width: min(220px, 70vw);
+        width: min(280px, 80vw);
     }
 
     .neighborhood-pie-legend {

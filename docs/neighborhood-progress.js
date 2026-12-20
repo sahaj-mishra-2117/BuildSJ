@@ -107,13 +107,10 @@
         );
     }
 
-    function setCompletedCaption(element, total) {
+    function setCompletedCaption(element) {
         if (!element) return;
-        element.textContent = !Number.isSafeInteger(total) || total < 0
-            ? ""
-            : total === 1
-                ? "neighbor has finished a checklist."
-                : "neighbors have finished their checklists.";
+        element.textContent = "";
+        element.hidden = true;
     }
 
     function setChartSummary(element) {
