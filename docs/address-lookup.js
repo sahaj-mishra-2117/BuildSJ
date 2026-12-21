@@ -419,9 +419,11 @@
 
       return {
         async geocode(query) {
+          if (String(query || "").trim().length < 3) return [];
           return (await suggest(query)).map(toLeaflet);
         },
         async suggest(query) {
+          if (String(query || "").trim().length < 3) return [];
           return (await suggest(query)).map(toLeaflet);
         },
         async reverse(latlng) {

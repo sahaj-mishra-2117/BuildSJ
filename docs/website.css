@@ -283,6 +283,32 @@ html {
   border: 1px solid var(--line-neutral);
   border-radius: var(--radius-control);
   box-shadow: var(--shadow-dropdown);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+
+.leaflet-control-geocoder-alternatives,
+.leaflet-control-geocoder-options-open .leaflet-control-geocoder-alternatives {
+  display: block !important;
+  position: absolute !important;
+  top: calc(100% + 6px) !important;
+  left: 0 !important;
+  right: auto !important;
+  width: 280px !important;
+  max-width: calc(100vw - 32px) !important;
+  max-height: 360px !important;
+  margin: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: #fff !important;
+  opacity: 1 !important;
+  box-sizing: border-box;
+  border: 1px solid var(--line-neutral) !important;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-dropdown) !important;
+  transform: none !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
 }
 
 .buildsj-address-suggestions[hidden],
