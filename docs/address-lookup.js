@@ -423,7 +423,11 @@
 
   document.addEventListener("input", event => {
     if (!event.target.matches(".leaflet-control-geocoder input")) return;
-    if (String(event.target.value || "").trim().length >= 3) return;
+    const length = String(event.target.value || "").trim().length;
+    if (length >= 3) {
+      requestAnimationFrame(() => styleLeafletResults(event.target));
+      return;
+    }
 
     const control = event.target.closest(".leaflet-control-geocoder");
     if (!control) return;
@@ -432,6 +436,43 @@
       panel.replaceChildren();
       panel.hidden = true;
       panel.style.display = "none";
+    });
+  });
+
+  function styleLeafletResults(input) {
+    const control = input && input.closest(".leaflet-control-geocoder");
+    if (!control) return;
+
+    control.querySelectorAll(
+      ".leaflet-control-geocoder-alternatives, .buildsj-address-suggestions, .buildsj-address-status"
+    ).forEach(panel => {
+      panel.style.setProperty("position", "absolute", "important");
+      panel.style.setProperty("top", "calc(100% + 6px)", "important");
+      panel.style.setProperty("left", "0", "important");
+      panel.style.setProperty("right", "auto", "important");
+      panel.style.setProperty("transform", "none", "important");
+      panel.style.setProperty("margin", "0", "important");
+      panel.style.setProperty("width", "280px", "important");
+      panel.style.setProperty("max-width", "calc(100vw - 32px)", "important");
+      panel.style.setProperty("max-height", "360px", "important");
+      panel.style.setProperty("overflow-y", "auto", "important");
+      panel.style.setProperty("overflow-x", "hidden", "important");
+      panel.style.setProperty("background", "#fff", "important");
+      panel.style.setProperty("opacity", "1", "important");
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const observer = new MutationObserver(() => {
+      document.querySelectorAll(".leaflet-control-geocoder input").forEach(input => {
+        if (String(input.value || "").trim().length >= 3) styleLeafletResults(input);
+      });
+    });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class", "style", "hidden"],
     });
   });
 
