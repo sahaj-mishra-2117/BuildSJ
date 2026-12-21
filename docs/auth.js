@@ -3,6 +3,7 @@ const emailEl = document.getElementById('email');
 const passwordEl = document.getElementById('password');
 const messageEl = document.getElementById('message');
 const invalidPasswordShakeClass = 'invalid-password-shake';
+const captchaSelector = '#auth-captcha';
 const query = new URLSearchParams(window.location.search);
 const returnPage = query.get('returnTo') === 'checklist.html'
   ? 'checklist.html'
@@ -28,23 +29,30 @@ supabaseClient.auth.getSession().then(({ data: { session } }) => {
   if (session) window.location.href = returnUrl;
 });
 
+// Email sign-up and login (protected by Turnstile)
 document.getElementById('email-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   messageEl.textContent = '';
+  const isSignup = e.currentTarget.dataset.authAction === 'signup';
 
-  if (e.currentTarget.dataset.authAction === 'signup') {
-    if (!emailEl.value || passwordEl.value.length < 8) {
-      messageEl.textContent = 'Add your email and choose a password with at least 8 characters.';
-      return;
-    }
+  if (isSignup && (!emailEl.value || passwordEl.value.length < 8)) {
+    messageEl.textContent = 'Add your email and choose a password with at least 8 characters.';
+    return;
+  }
 
+  const captchaToken = window.turnstile?.getResponse(captchaSelector);
+  if (!captchaToken) {
+    messageEl.textContent = 'Please wait for the security check to finish, then try again.';
+    return;
+  }
+
+  if (isSignup) {
     const { data, error } = await supabaseClient.auth.signUp({
       email: emailEl.value,
       password: passwordEl.value,
-      options: {
-        emailRedirectTo: returnUrl,
-      },
+      options: { emailRedirectTo: returnUrl, captchaToken },
     });
+    window.turnstile.reset(captchaSelector);
     if (error) {
       messageEl.textContent = error.message;
     } else if (data.session) {
@@ -58,7 +66,9 @@ document.getElementById('email-form').addEventListener('submit', async (e) => {
   const { error } = await supabaseClient.auth.signInWithPassword({
     email: emailEl.value,
     password: passwordEl.value,
+    options: { captchaToken },
   });
+  window.turnstile.reset(captchaSelector);
   if (error) {
     messageEl.textContent = error.message;
     const invalidCredentials = error.code === 'invalid_credentials'
@@ -81,6 +91,7 @@ document.getElementById('google-btn')?.addEventListener('click', async () => {
   if (error) messageEl.textContent = error.message;
 });
 
+// Continue with Microsoft
 document.getElementById('microsoft-btn')?.addEventListener('click', async () => {
   messageEl.textContent = '';
   const { error } = await supabaseClient.auth.signInWithOAuth({
