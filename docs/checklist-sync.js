@@ -246,6 +246,18 @@ document.addEventListener("keydown", event => {
 
 document.addEventListener("DOMContentLoaded", () => {
     const checkboxes = Array.from(document.querySelectorAll(".task-item"));
+    const legacyItemIdMap = {
+        check_item11: "check_item10",
+        check_item12: "check_item11",
+        check_item13: "check_item12",
+        check_item14: "check_item13",
+        check_item15: "check_item14",
+        check_item16: "check_item15",
+        check_item18: "check_item16",
+        check_item19: "check_item17",
+        check_item20: "check_item18",
+        check_item22: "check_item19"
+    };
     const checklistTabs = Array.from(document.querySelectorAll(".checklist-tab"));
     const progressBar = document.getElementById("progress-bar");
     const progressText = document.getElementById("progress-text");
@@ -382,6 +394,16 @@ document.addEventListener("DOMContentLoaded", () => {
             !Array.isArray(storedAnswers)
             ? storedAnswers
             : {};
+        const normalizedAnswers = { ...answers };
+        Object.entries(legacyItemIdMap).forEach(([legacyId, newId]) => {
+            if (
+                Object.prototype.hasOwnProperty.call(normalizedAnswers, legacyId) &&
+                !Object.prototype.hasOwnProperty.call(normalizedAnswers, newId)
+            ) {
+                normalizedAnswers[newId] = normalizedAnswers[legacyId];
+            }
+        });
+        Object.assign(answers, normalizedAnswers);
 
         const hasSavedAnswers = Object.keys(answers).some(id =>
             checkboxes.some(checkbox => checkbox.id === id)
@@ -564,7 +586,7 @@ if (completedBefore !== completedAfter) {
             submitStatus.textContent = `Your checklist is ${percentage}% complete and saved.`;
 
             if (percentage === 100) {
-                submitStatus.textContent = "All 23 items are checked. Give your supplies and plan one last look.";
+                submitStatus.textContent = "All 19 items are checked. Give your supplies and plan one last look.";
                 showCongratulations();
             }
 
