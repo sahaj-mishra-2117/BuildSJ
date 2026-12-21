@@ -316,7 +316,7 @@
 ],
 ],
   "zoom": 13,
-  "zoomControl": true,
+  "zoomControl": false,
   "preferCanvas": true,
   "zoomSnap": 1,
   "maxBounds": [
@@ -357,6 +357,10 @@
 
             );
 
+            L.control.zoom({
+  "position": "topright"
+}).addTo(map_fe833f961e7bf6f97c83c13f9c65719b);
+
 
             tile_layer_51b394de954acdd78c28ec7162a5ce4d.addTo(map_fe833f961e7bf6f97c83c13f9c65719b);
 
@@ -364,7 +368,7 @@
 
             var geocoderOpts_geocoder_bdca2d48a60c2bd03dd10df701f55788 = {
   "collapsed": window.matchMedia("(max-width: 700px)").matches,
-  "position": "topright",
+              "position": "topleft",
   "defaultMarkGeocode": true,
   "zoom": 15,
   "provider": "localindex",

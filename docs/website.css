@@ -113,8 +113,31 @@ html {
 
 .map-title {
   top: 16px;
+  right: auto;
   left: 16px;
   max-width: min(280px, calc(100% - 32px));
+}
+
+.leaflet-top.leaflet-left {
+  top: 112px !important;
+}
+
+.leaflet-top.leaflet-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  top: 16px !important;
+}
+
+.leaflet-top.leaflet-right .leaflet-control-layers {
+  order: 1;
+}
+
+.leaflet-top.leaflet-right .leaflet-control-zoom {
+  order: 2;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .map-title h2 {
@@ -151,9 +174,6 @@ html {
   text-align: left;
   box-shadow: var(--shadow-md);
 }
-/* Push the zoom buttons below the title card so they never overlap */
-.leaflet-top.leaflet-left { top: 110px; }
-
 .map-legend {
   right: 16px;
   bottom: 34px;
@@ -247,7 +267,9 @@ html {
 .buildsj-address-status {
   position: absolute;
   top: calc(100% + 6px);
-  right: 0;
+  left: 0;
+  right: auto;
+  transform: none;
   z-index: 1000;
   width: 280px;
   max-width: calc(100vw - 32px);
@@ -578,9 +600,10 @@ html {
 
 @media (max-width: 700px) {
   .map-title {
-    top: 12px;
-    left: 12px;
-    max-width: min(200px, calc(100% - 24px));
+    top: 10px;
+    right: auto;
+    left: 10px;
+    max-width: min(220px, calc(100% - 20px));
     padding: 8px 10px;
   }
 
@@ -593,8 +616,8 @@ html {
     display: none;
   }
 
-  .leaflet-top.leaflet-left { top: 64px; }
-  .leaflet-top.leaflet-right { top: 56px; }
+  .leaflet-top.leaflet-left { top: 58px !important; }
+  .leaflet-top.leaflet-right { top: 10px !important; }
 
   .map-legend {
     right: 12px;
@@ -1093,6 +1116,7 @@ html {
 
     .map-title {
         top: 10px;
+        right: auto;
         left: 10px;
         max-width: calc(100% - 20px);
         padding: 10px 14px;
@@ -1112,11 +1136,11 @@ html {
     /* MAP CONTROL POSITIONS */
 
     .leaflet-top.leaflet-left {
-        top: 65px;
+        top: 58px;
     }
 
     .leaflet-top.leaflet-right {
-        top: 65px;
+        top: 10px;
     }
 
     /* LARGER ZOOM BUTTONS */
