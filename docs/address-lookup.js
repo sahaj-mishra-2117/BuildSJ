@@ -258,7 +258,7 @@
   async function suggest(query, limit = SUGGESTION_LIMIT) {
     const index = await loadIndex();
     const text = String(query || "").trim();
-    if (!text) return [];
+    if (text.length < 3) return [];
 
     if (/^\d+$/.test(text)) {
       return firstHousesWithNumberPrefix(index, text, limit);

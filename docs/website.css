@@ -276,7 +276,10 @@ html {
   max-height: 360px;
   overflow: auto;
   padding: 5px;
-  background: white;
+  background: var(--surface) !important;
+  opacity: 1;
+  backdrop-filter: none;
+  box-sizing: border-box;
   border: 1px solid var(--line-neutral);
   border-radius: var(--radius-control);
   box-shadow: var(--shadow-dropdown);

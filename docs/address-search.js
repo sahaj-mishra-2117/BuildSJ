@@ -35,7 +35,7 @@
       results.hidden = true;
       status.hidden = true;
 
-      if (query.length < 2) return;
+      if (query.length < 3) return;
 
       status.textContent = "Loading addresses…";
       status.hidden = false;
