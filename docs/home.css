@@ -2429,3 +2429,53 @@ html {
         justify-content: center;
     }
 }
+
+/* =========================================================
+   PHONE USABILITY FIXES
+   ========================================================= */
+
+@media (max-width: 700px) {
+    .home-page .hero .btn {
+        font-size: 1rem;
+    }
+
+    .home-page .home-action-number {
+        font-size: 1rem;
+    }
+
+    .home-page .home-action-list a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 1rem;
+    }
+
+    .home-page .home-project-copy > p {
+        font-size: 1rem;
+    }
+
+    .home-page .home-project-copy > a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 1rem;
+    }
+
+    .home-page .site-footer .footer-alerts {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        width: 100%;
+    }
+
+    .home-page .site-footer .footer-alerts a,
+    .home-page .site-footer .footer-alerts .footer-alert-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 4px 8px;
+        font-size: 1rem;
+        text-align: center;
+    }
+}

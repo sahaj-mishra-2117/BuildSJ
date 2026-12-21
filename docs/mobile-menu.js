@@ -29,6 +29,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
     nav.classList.add("mobile-ready");
 
+    /* Keep the links and account buttons in one dropdown panel, so the open
+       menu sits over the page content and does not push it down on phones. */
+    const panel = document.createElement("div");
+    panel.className = "mobile-nav-panel";
+    nav.insertBefore(panel, links);
+    panel.appendChild(links);
+
+    const authActions = nav.querySelector(".auth-actions");
+    if (authActions) panel.appendChild(authActions);
+
     function closeMenu() {
         nav.classList.remove("menu-open");
         menuButton.setAttribute("aria-expanded", "false");

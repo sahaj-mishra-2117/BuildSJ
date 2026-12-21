@@ -2224,3 +2224,94 @@ body.checklist-page {
         justify-content: center;
     }
 }
+
+/* =========================================================
+   PHONE USABILITY FIXES
+   ========================================================= */
+
+@media (max-width: 700px) {
+    .checklist-page .progress-description {
+        font-size: 1rem;
+    }
+
+    .checklist-page #readiness-next-summary {
+        font-size: 1rem;
+    }
+
+    .checklist-page #readiness-next-button {
+        min-height: 44px;
+        font-size: 1rem;
+    }
+
+    .checklist-page .checklist-address-description {
+        font-size: 1rem;
+    }
+
+    .checklist-page .checklist-address-option {
+        min-height: 44px;
+        font-size: 1rem;
+    }
+
+    .checklist-page .checklist-address-option small {
+        font-size: 1rem;
+    }
+
+    .checklist-page .checklist-tab {
+        min-height: 44px;
+        font-size: 1rem;
+    }
+
+    .checklist-page .checklist-tab-count {
+        font-size: 1rem;
+    }
+
+    .checklist-page .item-note {
+        font-size: 1rem;
+    }
+
+    .checklist-page .checklist-note {
+        font-size: 1rem;
+    }
+
+    .checklist-page .checklist-source {
+        font-size: 1rem;
+    }
+
+    .checklist-page .checklist-source a {
+        display: inline-block;
+        min-height: 44px;
+        padding: 9px 2px;
+    }
+
+    .checklist-page .checklist-signin-dismiss {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 8px 6px;
+        font-size: 1rem;
+    }
+
+    .checklist-page .checklist-item label {
+        padding: 10px 0;
+        margin: -10px 0;
+        font-size: 1rem;
+    }
+
+    .checklist-page .site-footer .footer-alerts {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        width: 100%;
+    }
+
+    .checklist-page .site-footer .footer-alerts a,
+    .checklist-page .site-footer .footer-alerts .footer-alert-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 4px 8px;
+        font-size: 1rem;
+        text-align: center;
+    }
+}

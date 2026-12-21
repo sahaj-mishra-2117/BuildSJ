@@ -306,7 +306,7 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=6")]
+        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=16")]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map
@@ -370,7 +370,7 @@ def main():
             folium.Element(
                 '<link rel="preconnect" href="https://fonts.googleapis.com"/>'
                 '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>'
-                '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Prata&display=swap"/>'
+                '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap"/>'
             )
         )
         sj_map.get_root().header.add_child(

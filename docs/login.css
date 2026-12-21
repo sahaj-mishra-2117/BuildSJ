@@ -1166,3 +1166,77 @@ h1 {
         justify-content: center;
     }
 }
+
+/* =========================================================
+   PHONE USABILITY FIXES
+   ========================================================= */
+
+@media (max-width: 700px) {
+    .site-nav .logo.brand {
+        align-items: center;
+        min-height: 44px;
+        font-size: 1rem;
+        letter-spacing: 0.01em;
+    }
+
+    .back-home {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: 1rem;
+        letter-spacing: 0;
+    }
+
+    .intro {
+        font-size: 1rem;
+    }
+
+    .auth-field label {
+        font-size: 1rem;
+    }
+
+    .divider {
+        font-size: 1rem;
+        letter-spacing: 0.08em;
+    }
+
+    .oauth-btn {
+        font-size: 1rem;
+    }
+
+    #message {
+        font-size: 1rem;
+    }
+
+    .auth-switch {
+        font-size: 1rem;
+    }
+
+    .auth-switch a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 4px;
+        vertical-align: middle;
+    }
+
+    .site-footer .footer-alerts {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        width: 100%;
+    }
+
+    .site-footer .footer-alerts a,
+    .site-footer .footer-alerts .footer-alert-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 4px 8px;
+        font-size: 1rem;
+        text-align: center;
+    }
+}

@@ -463,3 +463,71 @@
         left: 50%;
     }
 }
+
+/* =========================================================
+   PHONE USABILITY FIXES
+   ========================================================= */
+
+@media (max-width: 700px) {
+    .neighborhood-count-intro .eyebrow {
+        font-size: 1rem;
+    }
+
+    .neighborhood-count-intro > p:not(.eyebrow) {
+        font-size: 1rem;
+    }
+
+    .neighborhood-count-cta {
+        min-height: 44px;
+    }
+
+    .neighborhood-chart-switch-button {
+        min-height: 44px;
+        padding: 8px 14px;
+        font-size: 1rem;
+    }
+
+    .neighborhood-chart-head {
+        font-size: 1rem;
+        letter-spacing: 0.02em;
+    }
+
+    .neighborhood-chart-rank,
+    .neighborhood-chart-name,
+    .checklist-page .neighborhood-chart-name,
+    .neighborhood-chart-value,
+    .checklist-page .neighborhood-chart-value {
+        font-size: 1rem;
+    }
+
+    .neighborhood-chart-you {
+        font-size: 1rem;
+        white-space: normal;
+    }
+
+    .neighborhood-pie-legend li,
+    .checklist-page .neighborhood-pie-legend li {
+        font-size: 1rem;
+        padding: 8px 9px;
+    }
+
+    .neighborhood-pie-legend strong {
+        font-size: 1rem;
+    }
+
+    .neighborhood-pie-legend li.is-current-neighborhood .neighborhood-pie-label::after {
+        font-size: 1rem;
+    }
+
+    .neighborhood-pie-tooltip {
+        font-size: 1rem;
+    }
+
+    .neighborhood-pie-percentage {
+        font-size: 14px;
+    }
+
+    .neighborhood-personal-status {
+        font-size: 1rem;
+    }
+}

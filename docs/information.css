@@ -1756,3 +1756,67 @@ body.information-page {
         justify-content: center;
     }
 }
+
+/* =========================================================
+   PHONE USABILITY FIXES
+   ========================================================= */
+
+@media (max-width: 700px) {
+    .information-page .action-number {
+        font-size: 1rem;
+    }
+
+    .information-page .action-summary {
+        font-size: 1rem;
+    }
+
+    .information-page .action-note {
+        font-size: 1rem;
+    }
+
+    .information-page .action-source {
+        font-size: 1rem;
+    }
+
+    .information-page .action-source a {
+        display: inline-block;
+        min-height: 44px;
+        padding: 9px 2px;
+    }
+
+    .information-page .resource-info p {
+        font-size: 1rem;
+    }
+
+    .information-page .resource-select label {
+        font-size: 1rem;
+    }
+
+    .information-page .resource-open-link {
+        min-height: 44px;
+        font-size: 1rem;
+    }
+
+    .information-page .text-link {
+        min-height: 44px;
+        font-size: 1rem;
+    }
+
+    .information-page .site-footer .footer-alerts {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        width: 100%;
+    }
+
+    .information-page .site-footer .footer-alerts a,
+    .information-page .site-footer .footer-alerts .footer-alert-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 4px 8px;
+        font-size: 1rem;
+        text-align: center;
+    }
+}
