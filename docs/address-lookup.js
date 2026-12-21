@@ -421,59 +421,76 @@
     fireZoneFor,
   };
 
-  document.addEventListener("input", event => {
-    if (!event.target.matches(".leaflet-control-geocoder input")) return;
-    const length = String(event.target.value || "").trim().length;
-    if (length >= 3) {
-      requestAnimationFrame(() => styleLeafletResults(event.target));
+  let directSearchTimer = null;
+
+  function directResultsPanel(control) {
+    let panel = control.querySelector("[data-buildsj-direct-results]");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.setAttribute("data-buildsj-direct-results", "");
+      panel.className = "buildsj-address-suggestions";
+      control.appendChild(panel);
+    }
+    return panel;
+  }
+
+  async function showDirectResults(input) {
+    const control = input.closest(".leaflet-control-geocoder");
+    if (!control) return;
+
+    const panel = directResultsPanel(control);
+    const query = String(input.value || "").trim();
+    panel.replaceChildren();
+
+    control.querySelectorAll(".leaflet-control-geocoder-alternatives").forEach(native => {
+      native.hidden = true;
+      native.style.setProperty("display", "none", "important");
+    });
+
+    if (query.length < 3) {
+      panel.hidden = true;
       return;
     }
 
-    const control = event.target.closest(".leaflet-control-geocoder");
-    if (!control) return;
-    control.classList.remove("leaflet-control-geocoder-options-open");
-    control.querySelectorAll(".leaflet-control-geocoder-alternatives").forEach(panel => {
-      panel.replaceChildren();
+    const records = await suggest(query, 20);
+    if (String(input.value || "").trim() !== query) return;
+
+    if (!records.length) {
       panel.hidden = true;
-      panel.style.display = "none";
-    });
-  });
+      return;
+    }
 
-  function styleLeafletResults(input) {
-    const control = input && input.closest(".leaflet-control-geocoder");
-    if (!control) return;
-
-    control.querySelectorAll(
-      ".leaflet-control-geocoder-alternatives, .buildsj-address-suggestions, .buildsj-address-status"
-    ).forEach(panel => {
-      panel.style.setProperty("position", "absolute", "important");
-      panel.style.setProperty("top", "calc(100% + 6px)", "important");
-      panel.style.setProperty("left", "0", "important");
-      panel.style.setProperty("right", "auto", "important");
-      panel.style.setProperty("transform", "none", "important");
-      panel.style.setProperty("margin", "0", "important");
-      panel.style.setProperty("width", "280px", "important");
-      panel.style.setProperty("max-width", "calc(100vw - 32px)", "important");
-      panel.style.setProperty("max-height", "360px", "important");
-      panel.style.setProperty("overflow-y", "auto", "important");
-      panel.style.setProperty("overflow-x", "hidden", "important");
-      panel.style.setProperty("background", "#fff", "important");
-      panel.style.setProperty("opacity", "1", "important");
+    panel.hidden = false;
+    records.forEach(record => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "buildsj-address-suggestion";
+      button.textContent = record.label;
+      button.addEventListener("mousedown", event => event.preventDefault());
+      button.addEventListener("click", () => {
+        input.value = record.label;
+        panel.hidden = true;
+        const leafletMap = typeof L !== "undefined"
+          ? Object.values(window).find(value =>
+              value && typeof value === "object" && typeof value.setView === "function"
+            )
+          : null;
+        if (leafletMap) leafletMap.setView([record.lat, record.lng], 15);
+        window.dispatchEvent(new CustomEvent("map-address-selected", {
+          detail: {
+            address: record.label,
+            coordinates: [record.lng, record.lat],
+          },
+        }));
+      });
+      panel.appendChild(button);
     });
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    const observer = new MutationObserver(() => {
-      document.querySelectorAll(".leaflet-control-geocoder input").forEach(input => {
-        if (String(input.value || "").trim().length >= 3) styleLeafletResults(input);
-      });
-    });
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["class", "style", "hidden"],
-    });
+  document.addEventListener("input", event => {
+    if (!event.target.matches(".leaflet-control-geocoder input")) return;
+    clearTimeout(directSearchTimer);
+    directSearchTimer = setTimeout(() => showDirectResults(event.target), 50);
   });
 
   /* Let the map's search box use the same index instead of a remote geocoder. */
