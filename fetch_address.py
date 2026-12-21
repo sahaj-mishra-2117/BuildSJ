@@ -14,17 +14,6 @@ SOUTH, WEST, NORTH, EAST = 37.15, -121.97, 37.30, -121.72
 PRIORITY = {"node": 0, "way": 1, "relation": 2}
 
 
-def house_number_sort_key(value):
-    text = str(value or "").strip()
-    digits = ""
-    for character in text:
-        if not character.isdigit():
-            break
-        digits += character
-    number = int(digits) if digits else 0
-    return (number, text.casefold())
-
-
 def main():
     bounds = f"{SOUTH},{WEST},{NORTH},{EAST}"
     query = f"""
@@ -104,8 +93,8 @@ def main():
     features = sorted(
         addresses.values(),
         key=lambda f: (
-            house_number_sort_key(f["properties"]["housenumber"]),
             f["properties"]["street"].casefold(),
+            f["properties"]["housenumber"].casefold(),
         ),
     )
     data = {
