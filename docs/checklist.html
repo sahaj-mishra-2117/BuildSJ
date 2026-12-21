@@ -26,7 +26,7 @@
     <!-- Checklist functionality -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js"></script>
-    <script src="address-lookup.js?v=2"></script>
+    <script src="address-lookup.js?v=4"></script>
     <script src="address-storage.js?v=2"></script>
     <script src="neighborhood-progress.js?v=17" defer></script>
     <!-- Red and gold confetti library -->
@@ -257,14 +257,13 @@
 
                     <section class="checklist-tab-panel" id="panel-kit" role="tabpanel"
                              aria-labelledby="tab-kit" tabindex="0">
-                             
-                        <h3 class="checklist-group">Essentials</h3>
+                        
                         <ul class="checklist">
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item1" name="checked" value="true">
                                 <label for="check_item1">
-                                    Backpack/Duffel Bag
-                                    <span class="item-note"></span>
+                                    A bag you can carry
+                                    <span class="item-note">Choose a backpack or duffel you can carry easily.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
@@ -277,15 +276,15 @@
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item3" name="checked" value="true">
                                 <label for="check_item3">
-                                    Three days worth of food
-                                    <span class="item-note">Non-perishables</span>
+                                    Three days of food
+                                    <span class="item-note">Choose food that won't spoil and doesn't need cooking.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item4" name="checked" value="true">
                                 <label for="check_item4">
                                     Medications
-                                    <span class="item-note">Bring prescriptions & pain relievers</span>
+                                    <span class="item-note">Bring prescriptions, pain relievers, and backup glasses or contacts.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
@@ -321,10 +320,24 @@
                                 <input type="checkbox" class="task-item" id="check_item8" name="checked" value="true">
                                 <label for="check_item8">
                                     A change of clothes and sturdy shoes
-                                    <span class="item-note"></span>
+                                    <span class="item-note">Pack a poncho or rain jacket too.</span>
                                 </label>
                             </li>
-            
+                    
+                            <li class="checklist-item">
+                                <input type="checkbox" class="task-item" id="check_item9" name="checked" value="true">
+                                <label for="check_item9">
+                                    Toothbrush, toothpaste, and soap
+                                </label>
+                                
+                            </li>
+                            <li class="checklist-item">
+                                <input type="checkbox" class="task-item" id="check_item10" name="checked" value="true">
+                                <label for="check_item10">
+                                    Sanitation and safety supplies
+                                    <span class="item-note">Bring sanitizer, masks, and bags.</span>
+                                </label>
+                            </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item11" name="checked" value="true">
                                 <label for="check_item11">
@@ -336,7 +349,7 @@
                                 <input type="checkbox" class="task-item" id="check_item12" name="checked" value="true">
                                 <label for="check_item12">
                                     Cash, a card, and spare car keys
-                                    <span class="item-note"></span>
+                                    <span class="item-note">ATMs and card readers may not be available.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
@@ -374,18 +387,24 @@
                                     <span class="item-note">Pick someone outside the area everyone can call.</span>
                                 </label>
                             </li>
-                    
+                            <li class="checklist-item">
+                                <input type="checkbox" class="task-item" id="check_item17" name="checked" value="true">
+                                <label for="check_item17">
+                                    Line up rides
+                                    <span class="item-note">Plan how everyone will get to the same place.</span>
+                                </label>
+                            </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item18" name="checked" value="true">
                                 <label for="check_item18">
-                                    Extra support
+                                    Plan for extra support
                                     <span class="item-note">Children, older adults, and people with disabilities may need extra help.</span>
                                 </label>
                             </li>
                             <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item19" name="checked" value="true">
                                 <label for="check_item19">
-                                    Plan for pets
+                                    Plan for pets and livestock
                                     <span class="item-note">Decide now who will move them, how, and where they'll go.</span>
                                 </label>
                             </li>
@@ -401,10 +420,23 @@
                                 </label>
                             </li>
                             <li class="checklist-item">
+                                <input type="checkbox" class="task-item" id="check_item21" name="checked" value="true">
+                                <label for="check_item21">
+                                    Keep a fire extinguisher handy
+                                </label>
+                            </li>
+                            <li class="checklist-item">
                                 <input type="checkbox" class="task-item" id="check_item22" name="checked" value="true">
                                 <label for="check_item22">
                                     Sign up for emergency alerts
                                     <span class="item-note">Sign up for AlertSCC and download the Genasys Protect app.</span>
+                                </label>
+                            </li>
+                            <li class="checklist-item">
+                                <input type="checkbox" class="task-item" id="check_item23" name="checked" value="true">
+                                <label for="check_item23">
+                                    Post emergency contacts
+                                    <span class="item-note">Keep important numbers by the phone and in your kit.</span>
                                 </label>
                             </li>
                         </ul>
@@ -412,7 +444,7 @@
                 </div>
 
                 <p class="checklist-source">
-                    Based on the San Jose Fire Department:
+                    Based on guidance from the San Jose Fire Department:
                     <a href="https://www.sanjoseca.gov/your-government/departments-offices/fire-department/public-education/wildfire-preparedness/pre-evacuation">Pre-Evacuation</a>,
                     <a href="https://www.sanjoseca.gov/your-government/departments-offices/fire-department/public-education/wildfire-preparedness/emergency-supply-kit">Emergency Supply Kit</a>, and
                     <a href="https://www.sanjoseca.gov/your-government/departments-offices/fire-department/public-education/wildfire-preparedness/wildfire-action-plan">Wildfire Action Plan</a>.

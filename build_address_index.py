@@ -14,6 +14,7 @@ geocoder is involved at runtime.
 
 import gzip
 import json
+import re
 import time
 import unicodedata
 from datetime import datetime, timezone
@@ -47,6 +48,13 @@ def _plain(text):
     """Lowercase and drop accents so "San José" matches "San Jose"."""
     decomposed = unicodedata.normalize("NFKD", str(text or ""))
     return "".join(char for char in decomposed if not unicodedata.combining(char)).strip().lower()
+
+
+def house_number_sort_key(value):
+    text = str(value or "").strip()
+    match = re.match(r"\d+", text)
+    number = int(match.group()) if match else 0
+    return (number, text.casefold())
 
 
 def in_district_city(value):
@@ -228,14 +236,7 @@ def main():
     fire_zones = ShapeIndex()
     fire_zones.add_file(FIRE_ZONE_FILE, FIRE_ZONE_FIELD)
 
-    nbhds = Registry()
-    zones = Registry()
-    zips = Registry()
-
-    streets = []
-    street_ids = {}
-    points = []
-    areas = []
+    addresses = []
     skipped_city = 0
 
     for feature in features:
@@ -254,38 +255,26 @@ def main():
         lng = float(coordinates[0])
         lat = float(coordinates[1])
 
-        street_id = street_ids.get(street)
-        if street_id is None:
-            street_id = len(streets)
-            streets.append(street)
-            street_ids[street] = street_id
+        unit = str(properties.get("unit") or "").strip()
+        postcode = str(properties.get("postcode") or "").strip()
+        addresses.append({
+            "house_number": number,
+            "street": street,
+            "unit": unit or None,
+            "city": CITY,
+            "state": STATE,
+            "postcode": postcode or None,
+            "neighborhood": neighborhoods.first(lng, lat),
+            "fire_zone": fire_zones.highest(lng, lat),
+            "latitude": lat,
+            "longitude": lng,
+        })
 
-        points.append([street_id, number, round(lat * 1_000_000), round(lng * 1_000_000)])
-        areas.append((
-            nbhds.id(neighborhoods.first(lng, lat)),
-            zones.id(fire_zones.highest(lng, lat)),
-            zips.id(properties.get("postcode")),
-        ))
-
-    # Most addresses on a street share one neighborhood, zone and ZIP. Store
-    # that once per street and keep exceptions per point, which is much smaller
-    # than repeating area ids for all 124,000 points.
-    votes = {}
-    for position, point in enumerate(points):
-        counter = votes.setdefault(point[0], {})
-        area = areas[position]
-        counter[area] = counter.get(area, 0) + 1
-
-    street_area = []
-    for street_id in range(len(streets)):
-        counter = votes.get(street_id) or {}
-        street_area.append(list(max(counter.items(), key=lambda item: item[1])[0]) if counter else [-1, -1, -1])
-
-    overrides = {
-        str(position): list(area)
-        for position, area in enumerate(areas)
-        if list(area) != street_area[points[position][0]]
-    }
+    addresses.sort(key=lambda address: (
+        house_number_sort_key(address["house_number"]),
+        address["street"].casefold(),
+        address["unit"].casefold() if address["unit"] else "",
+    ))
 
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -294,30 +283,24 @@ def main():
         "license": "ODbL-1.0",
         "city": CITY,
         "state": STATE,
-        "nbhds": nbhds.values,
-        "zones": zones.values,
-        "zips": zips.values,
-        "streets": streets,
-        "streetArea": street_area,
-        "areas": overrides,
-        "points": points,
+        "address_count": len(addresses),
+        "addresses": addresses,
     }
 
     DOCS.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
     OUTPUT.write_text(text, encoding="utf-8")
 
     raw_bytes = len(text.encode("utf-8"))
     gzipped = len(gzip.compress(text.encode("utf-8"), 9))
-    missing_nbhd = sum(1 for area in areas if area[0] < 0)
-    missing_zone = sum(1 for area in areas if area[1] < 0)
+    missing_nbhd = sum(address["neighborhood"] is None for address in addresses)
+    missing_zone = sum(address["fire_zone"] is None for address in addresses)
 
     print(f"Source:  {source.relative_to(ROOT)} ({len(features)} features)")
-    print(f"Points:  {len(points)} across {len(streets)} streets")
+    print(f"Addresses: {len(addresses)}")
     print(f"Skipped: {skipped_city} addresses outside {CITY}")
-    print(f"Areas:   {len(nbhds.values)} neighborhoods, {len(zones.values)} fire zones, {len(zips.values)} ZIP codes")
+    print(f"Areas:   {len(neighborhoods.shapes)} neighborhood shapes")
     print(f"Missing: {missing_nbhd} points without a neighborhood, {missing_zone} without a zone")
-    print(f"Shared:  {len(overrides)} point overrides ({len(overrides) / max(len(points), 1):.1%} of points)")
     print(f"Output:  {OUTPUT.relative_to(ROOT)} - {raw_bytes / 1e6:.2f} MB, {gzipped / 1e6:.2f} MB gzipped")
     print(f"Built in {time.perf_counter() - started:.1f}s")
 
