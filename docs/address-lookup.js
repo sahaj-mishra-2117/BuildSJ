@@ -76,59 +76,39 @@
   }
 
   function buildIndex(json) {
-    if (!json || !Array.isArray(json.streets) || !Array.isArray(json.points)) {
+    if (!json || !Array.isArray(json.addresses)) {
       throw new Error("Address index is malformed.");
     }
 
     /* Two source names can normalize to the same street ("Aaron Court" /
        "Aaron Ct"); they share one index entry. */
     const byName = new Map();
-    const entriesById = [];
+    const entriesByAddress = [];
 
-    json.streets.forEach((name, id) => {
+    json.addresses.forEach((address, position) => {
+      const name = address.street;
       const key = normalize(name);
       let entry = byName.get(key);
       if (!entry) {
-        entry = { id, name, key, numbers: [] };
+        entry = { name, key, numbers: [] };
         byName.set(key, entry);
       }
-      entriesById[id] = entry;
-    });
-
-    const entries = Array.from(new Set(entriesById));
-    json.points.forEach((point, position) => {
-      const entry = entriesById[point[0]];
-      if (entry) entry.numbers.push({
-        raw: String(point[1]),
-        value: numberValue(point[1]),
+      entriesByAddress[position] = entry;
+      entry.numbers.push({
+        raw: String(address.house_number),
+        value: numberValue(address.house_number),
         index: position,
       });
     });
 
+    const entries = Array.from(new Set(entriesByAddress));
     entries.forEach(entry => {
       entry.numbers.sort((a, b) =>
         a.value - b.value || a.raw.localeCompare(b.raw, undefined, { numeric: true })
       );
     });
 
-    return { json, entries, entriesById, byName };
-  }
-
-  function areaFor(index, position, streetId) {
-    const overrides = index.json.areas;
-    const override = overrides && overrides[String(position)];
-    const area = override || (index.json.streetArea && index.json.streetArea[streetId]);
-    if (!Array.isArray(area)) return { nbhd: null, zone: null, postcode: null };
-
-    const nbhds = index.json.nbhds || [];
-    const zones = index.json.zones || [];
-    const zips = index.json.zips || [];
-
-    return {
-      nbhd: nbhds[area[0]] || null,
-      zone: zones[area[1]] || null,
-      postcode: zips[area[2]] || null,
-    };
+    return { json, entries, entriesByAddress, byName };
   }
 
   function labelFor(index, street, housenumber, postcode) {
@@ -142,21 +122,20 @@
   }
 
   function recordFor(index, position, extra = {}) {
-    const point = index.json.points[position];
-    const entry = index.entriesById[point[0]];
-    const street = entry ? entry.name : "";
-    const housenumber = String(point[1] || "");
-    const area = areaFor(index, position, point[0]);
+    const address = index.json.addresses[position];
+    const housenumber = String(address.house_number || "");
+    const street = address.street || "";
 
     return {
       street,
       housenumber,
-      lat: point[2] / 1e6,
-      lng: point[3] / 1e6,
-      neighborhood: area.nbhd,
-      fireZone: area.zone,
-      postcode: area.postcode,
-      label: labelFor(index, street, housenumber, area.postcode),
+      unit: address.unit,
+      lat: address.latitude,
+      lng: address.longitude,
+      neighborhood: address.neighborhood,
+      fireZone: address.fire_zone,
+      postcode: address.postcode,
+      label: labelFor(index, street, housenumber, address.postcode),
       ...extra,
     };
   }
@@ -239,10 +218,51 @@
     return closestGap <= NEARBY_HOUSE_NUMBERS ? closest : null;
   }
 
+  function firstHousesWithNumberPrefix(index, prefix, limit) {
+    const addresses = index.json.addresses;
+    if (!addresses.length) return [];
+
+    const target = Number(prefix);
+    let low = 0;
+    let high = addresses.length - 1;
+
+    while (low <= high) {
+      const middle = (low + high) >> 1;
+      const value = numberValue(addresses[middle].house_number);
+      if (value < target) low = middle + 1;
+      else high = middle - 1;
+    }
+
+    const results = [];
+    const seen = new Set();
+
+    for (let position = low; position < addresses.length; position++) {
+      const address = addresses[position];
+      const houseNumber = String(address.house_number);
+      if (numberValue(houseNumber) > target && !houseNumber.startsWith(prefix)) break;
+      if (!houseNumber.startsWith(prefix)) continue;
+
+      const record = recordFor(index, position, {
+        exactHouse: String(address.house_number) === prefix,
+      });
+      if (!seen.has(record.label)) {
+        seen.add(record.label);
+        results.push(record);
+        if (results.length >= limit) break;
+      }
+    }
+
+    return results;
+  }
+
   async function suggest(query, limit = SUGGESTION_LIMIT) {
     const index = await loadIndex();
     const text = String(query || "").trim();
-    if (text.length < 2) return [];
+    if (!text) return [];
+
+    if (/^\d+$/.test(text)) {
+      return firstHousesWithNumberPrefix(index, text, limit);
+    }
 
     const { number, streetText } = splitQuery(text);
     const streetQuery = normalize(streetText);
@@ -297,15 +317,16 @@
       radius < 0
     ) return [];
 
-    const points = index.json.points;
+    const addresses = index.json.addresses;
     const cos = Math.cos((latitude * Math.PI) / 180);
     const nearestByStreet = new Map();
 
-    for (let i = 0; i < points.length; i++) {
-      const street = index.entriesById[points[i][0]];
+    for (let i = 0; i < addresses.length; i++) {
+      const address = addresses[i];
+      const street = index.entriesByAddress[i];
       if (!street) continue;
-      const dLat = points[i][2] / 1e6 - latitude;
-      const dLng = (points[i][3] / 1e6 - longitude) * cos;
+      const dLat = address.latitude - latitude;
+      const dLng = (address.longitude - longitude) * cos;
       const squared = dLat * dLat + dLng * dLng;
       const meters = Math.sqrt(squared) * METERS_PER_DEGREE_LAT;
       if (meters > radius) continue;
@@ -368,7 +389,7 @@
   function ready() {
     return loadIndex().then(index => ({
       streets: index.entries.length,
-      points: index.json.points.length,
+      points: index.json.addresses.length,
       generatedAt: index.json.generated_at || null,
     }));
   }
