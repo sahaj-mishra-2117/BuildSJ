@@ -285,6 +285,8 @@ html {
   box-shadow: var(--shadow-dropdown);
   -webkit-overflow-scrolling: touch;
   scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 .leaflet-control-geocoder-alternatives,
@@ -309,6 +311,8 @@ html {
   transform: none !important;
   -webkit-overflow-scrolling: touch;
   scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 .leaflet-control-geocoder-alternatives {

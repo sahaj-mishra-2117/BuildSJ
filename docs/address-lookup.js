@@ -443,6 +443,14 @@
     fireZoneFor,
   };
 
+  document.addEventListener("wheel", event => {
+    if (event.target.closest(
+      ".buildsj-address-suggestions, .buildsj-address-status, .leaflet-control-geocoder-alternatives"
+    )) {
+      event.stopPropagation();
+    }
+  }, { passive: true });
+
   let directSearchTimer = null;
 
   function directResultsPanel(control) {
@@ -451,6 +459,9 @@
       panel = document.createElement("div");
       panel.setAttribute("data-buildsj-direct-results", "");
       panel.className = "buildsj-address-suggestions";
+      panel.addEventListener("wheel", event => {
+        event.stopPropagation();
+      }, { passive: true });
       control.appendChild(panel);
     }
     return panel;
