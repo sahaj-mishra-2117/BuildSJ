@@ -311,6 +311,18 @@ html {
   scrollbar-gutter: stable;
 }
 
+.leaflet-control-geocoder-alternatives {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.leaflet-control-geocoder-alternatives ul,
+.leaflet-control-geocoder-alternatives li,
+.leaflet-control-geocoder-alternatives a {
+  max-height: none;
+  overflow: visible;
+}
+
 .buildsj-address-suggestions[hidden],
 .buildsj-address-status[hidden] {
   display: none;

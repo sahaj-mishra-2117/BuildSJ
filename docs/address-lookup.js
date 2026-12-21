@@ -273,6 +273,23 @@
 
     for (const entry of rankStreets(index, streetQuery).slice(0, 8)) {
       if (number) {
+        const prefixMatches = entry.numbers.filter(item =>
+          item.raw.toLowerCase().startsWith(number.toLowerCase())
+        );
+        if (prefixMatches.length) {
+          for (const match of prefixMatches.slice(0, limit)) {
+            const record = recordFor(index, match.index, {
+              exactHouse: match.raw.toLowerCase() === number.toLowerCase(),
+            });
+            if (!seen.has(record.label)) {
+              seen.add(record.label);
+              results.push(record);
+            }
+            if (results.length >= limit) break;
+          }
+          continue;
+        }
+
         const exact = entry.numbers.find(item => item.raw.toLowerCase() === number.toLowerCase());
         if (exact) {
           const record = recordFor(index, exact.index, { exactHouse: true });
@@ -403,6 +420,20 @@
     neighborhoodFor,
     fireZoneFor,
   };
+
+  document.addEventListener("input", event => {
+    if (!event.target.matches(".leaflet-control-geocoder input")) return;
+    if (String(event.target.value || "").trim().length >= 3) return;
+
+    const control = event.target.closest(".leaflet-control-geocoder");
+    if (!control) return;
+    control.classList.remove("leaflet-control-geocoder-options-open");
+    control.querySelectorAll(".leaflet-control-geocoder-alternatives").forEach(panel => {
+      panel.replaceChildren();
+      panel.hidden = true;
+      panel.style.display = "none";
+    });
+  });
 
   /* Let the map's search box use the same index instead of a remote geocoder. */
   function registerLeafletProvider() {
