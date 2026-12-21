@@ -271,6 +271,28 @@
     const results = [];
     const seen = new Set();
 
+    /* Direct address queries such as "123 Main" must match one address
+       record, rather than treating the number as an approximate street hint. */
+    if (number) {
+      const numberText = number.toLowerCase();
+      for (let position = 0; position < index.json.addresses.length; position++) {
+        const address = index.json.addresses[position];
+        const houseNumber = String(address.house_number || "").toLowerCase();
+        if (!houseNumber.startsWith(numberText)) continue;
+        if (!normalize(address.street).startsWith(streetQuery)) continue;
+
+        const record = recordFor(index, position, {
+          exactHouse: houseNumber === numberText,
+        });
+        if (!seen.has(record.label)) {
+          seen.add(record.label);
+          results.push(record);
+        }
+        if (results.length >= limit) break;
+      }
+      if (results.length) return results;
+    }
+
     for (const entry of rankStreets(index, streetQuery).slice(0, 8)) {
       if (number) {
         const prefixMatches = entry.numbers.filter(item =>
