@@ -316,6 +316,8 @@
 
         const legend = document.createElement("ul");
         legend.className = "neighborhood-pie-legend";
+        legend.tabIndex = 0;
+        legend.setAttribute("aria-label", "Scrollable neighborhood legend");
         slices.forEach(slice => {
             const item = document.createElement("li");
             if (slice.isCurrent) item.classList.add("is-current-neighborhood");

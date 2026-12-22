@@ -270,6 +270,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!checkboxes.length || !submitButton || !progressBar || !progressText || !submitStatus) return;
 
     const legacyStorageKey = checkbox => `buildSJ.checklist.${checkbox.id}`;
+    function getLegacyLocalAnswer(checkbox) {
+        const currentValue = localStorage.getItem(legacyStorageKey(checkbox));
+        if (currentValue === "true" || currentValue === "false") return currentValue;
+
+        const oldItemId = Object.entries(legacyItemIdMap)
+            .find(([, newItemId]) => newItemId === checkbox.id)?.[0];
+        return oldItemId
+            ? localStorage.getItem(`buildSJ.checklist.${oldItemId}`)
+            : null;
+    }
     signInPrompt?.querySelector(".checklist-signin-dismiss")
         .addEventListener("click", closeChecklistSignInPrompt);
     signInPrompt?.addEventListener("click", event => {
@@ -394,16 +404,6 @@ document.addEventListener("DOMContentLoaded", () => {
             !Array.isArray(storedAnswers)
             ? storedAnswers
             : {};
-        const normalizedAnswers = { ...answers };
-        Object.entries(legacyItemIdMap).forEach(([legacyId, newId]) => {
-            if (
-                Object.prototype.hasOwnProperty.call(normalizedAnswers, legacyId) &&
-                !Object.prototype.hasOwnProperty.call(normalizedAnswers, newId)
-            ) {
-                normalizedAnswers[newId] = normalizedAnswers[legacyId];
-            }
-        });
-        Object.assign(answers, normalizedAnswers);
 
         const hasSavedAnswers = Object.keys(answers).some(id =>
             checkboxes.some(checkbox => checkbox.id === id)
@@ -418,7 +418,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const legacyAnswers = checkboxes
             .map(checkbox => ({
                 checkbox,
-                value: localStorage.getItem(legacyStorageKey(checkbox))
+                value: getLegacyLocalAnswer(checkbox)
             }))
             .filter(answer => answer.value === "true" || answer.value === "false");
         const hasLocalCheckedAnswers = legacyAnswers.some(answer => answer.value === "true");
@@ -451,7 +451,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 answers[answer.checkbox.id] = answer.value === "true";
             }
 
-            legacyAnswers.forEach(answer => localStorage.removeItem(legacyStorageKey(answer.checkbox)));
+            legacyAnswers.forEach(answer => {
+                localStorage.removeItem(legacyStorageKey(answer.checkbox));
+                const oldItemId = Object.entries(legacyItemIdMap)
+                    .find(([, newItemId]) => newItemId === answer.checkbox.id)?.[0];
+                if (oldItemId) {
+                    localStorage.removeItem(`buildSJ.checklist.${oldItemId}`);
+                }
+            });
             localStorage.removeItem(migrationKey);
             submitStatus.textContent = "Your checklist is saved to your account.";
         }
@@ -485,7 +492,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             } else {
                 checkboxes.forEach(checkbox => {
-                    checkbox.checked = localStorage.getItem(legacyStorageKey(checkbox)) === "true";
+                    checkbox.checked = getLegacyLocalAnswer(checkbox) === "true";
                 });
                 submitStatus.textContent =
                     "Your checklist stays in this browser. Sign in to save it to your account.";
@@ -515,6 +522,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     if (!data.session) {
                         localStorage.setItem(legacyStorageKey(checkbox), String(requestedValue));
+                        const oldItemId = Object.entries(legacyItemIdMap)
+                            .find(([, newItemId]) => newItemId === checkbox.id)?.[0];
+                        if (oldItemId) {
+                            localStorage.removeItem(`buildSJ.checklist.${oldItemId}`);
+                        }
                         savedChecked = requestedValue;
                         updateProgress();
                         const completedAfter = getProgressState().checkedCount === checkboxes.length;

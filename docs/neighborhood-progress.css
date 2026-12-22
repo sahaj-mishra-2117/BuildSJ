@@ -207,9 +207,19 @@
 .neighborhood-chart-list {
     display: grid;
     gap: var(--space-3);
+    max-height: 360px;
+    overflow-x: hidden;
+    overflow-y: auto;
     margin: 0;
-    padding: 0;
+    padding: 0 8px 0 0;
+    scrollbar-gutter: stable;
     list-style: none;
+}
+
+.neighborhood-chart-list:focus-visible,
+.neighborhood-pie-legend:focus-visible {
+    outline: 2px solid var(--brand-700);
+    outline-offset: 3px;
 }
 
 .neighborhood-chart-row {
@@ -367,8 +377,12 @@
     flex: 1 1 220px;
     gap: var(--space-2);
     min-width: 0;
+    max-height: 300px;
+    overflow-x: hidden;
+    overflow-y: auto;
     margin: 0;
-    padding: 0;
+    padding: 0 8px 0 0;
+    scrollbar-gutter: stable;
     list-style: none;
 }
 

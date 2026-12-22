@@ -9,16 +9,16 @@ WITH item_id_map(old_item_id, new_item_id) AS (
         ('check_item7', 'check_item7'),
         ('check_item8', 'check_item8'),
         ('check_item9', 'check_item9'),
-        ('check_item11', 'check_item10'),
-        ('check_item12', 'check_item11'),
-        ('check_item13', 'check_item12'),
-        ('check_item14', 'check_item13'),
-        ('check_item15', 'check_item14'),
-        ('check_item16', 'check_item15'),
-        ('check_item18', 'check_item16'),
-        ('check_item19', 'check_item17'),
-        ('check_item20', 'check_item18'),
-        ('check_item22', 'check_item19')
+        ('check_item10', 'check_item10'),
+        ('check_item11', 'check_item11'),
+        ('check_item12', 'check_item12'),
+        ('check_item13', 'check_item13'),
+        ('check_item14', 'check_item14'),
+        ('check_item15', 'check_item15'),
+        ('check_item16', 'check_item16'),
+        ('check_item17', 'check_item17'),
+        ('check_item18', 'check_item18'),
+        ('check_item19', 'check_item19')
 ),
 default_answers AS (
     SELECT pg_catalog.jsonb_object_agg(
