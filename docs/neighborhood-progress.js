@@ -6,7 +6,6 @@
 
     // ---- Pie chart settings ----
     const SVG_NS = "http://www.w3.org/2000/svg";
-    const MAX_PIE_SLICES = 6; // 5 neighborhoods + "Other"
     const PIE_COLORS = [
         { fill: "var(--brand-950)", text: "var(--surface)" },
         { fill: "var(--brand-800)", text: "var(--surface)" },
@@ -60,22 +59,11 @@
     function buildPieSlices(entries, currentNeighborhood) {
         const positive = entries.filter(entry => entry.completed > 0);
         const current = currentNeighborhood.toLocaleLowerCase();
-        const toSlice = entry => ({
+        return positive.map(entry => ({
             label: entry.neighborhood,
             value: entry.completed,
             isCurrent: !!current && entry.neighborhood.toLocaleLowerCase() === current
-        });
-
-        if (positive.length <= MAX_PIE_SLICES) return positive.map(toSlice);
-
-        const top = positive.slice(0, MAX_PIE_SLICES - 1).map(toSlice);
-        const otherEntries = positive.slice(MAX_PIE_SLICES - 1);
-        top.push({
-            label: "Other neighborhoods",
-            value: otherEntries.reduce((sum, entry) => sum + entry.completed, 0),
-            isCurrent: false
-        });
-        return top;
+        }));
     }
 
     function assignPiePercentages(slices, total) {

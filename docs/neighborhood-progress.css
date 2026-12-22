@@ -380,10 +380,19 @@
     max-height: 300px;
     overflow-x: hidden;
     overflow-y: auto;
+    overscroll-behavior: contain;
     margin: 0;
     padding: 0 8px 0 0;
     scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--brand-700) var(--brand-50);
     list-style: none;
+}
+
+.neighborhood-chart-list {
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--brand-700) var(--brand-50);
 }
 
 .neighborhood-pie-legend li {
