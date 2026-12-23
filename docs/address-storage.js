@@ -66,7 +66,6 @@
       .filter(([, value]) => value);
 
     /* Only update the neighborhood when coordinates are available. */
-    const changes = { };
     if (Array.isArray(coordinates)) {
       changes.neighborhood = await findNeighborhood(coordinates);
       changes.fire_zone = await findFireZone(coordinates);
@@ -75,7 +74,7 @@
     let updateError = null;
 
     for (const [column, value] of selectors) {
-      let query = supabaseClient.from("profiles").update(changes);
+      let query = supabaseClient.from("profiles");
       query = column === "id" ? query.eq(column, value) : query.ilike(column, value);
       const { data, error } = await query.select("id").limit(1);
       if (error) {
@@ -104,5 +103,5 @@
     return { neighborhood: changes.neighborhood || null };
   }
 
-  window.profileAddress = { read, save, saveFireZone, neighborhoodFor: findNeighborhood };
+  window.profileAddress = {saveFireZone, neighborhoodFor: findNeighborhood };
 })();
