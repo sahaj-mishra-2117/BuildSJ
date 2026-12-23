@@ -250,6 +250,100 @@ html {
   line-height: 1.4;
 }
 
+/* Small completed-checklist counter on the left of the map. */
+.map-top-neighborhoods {
+  position: absolute;
+  z-index: 600;
+  top: 100px;
+  left: 16px;
+  width: 210px;
+  max-width: calc(100% - 32px);
+  padding: 10px 12px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.map-top-neighborhoods h2 {
+  margin: 0 0 8px;
+  color: var(--brand-700);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.map-top-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-top-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.map-top-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.map-top-rank {
+  flex: 0 0 auto;
+  width: 16px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.map-top-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.map-top-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+.map-top-name {
+  color: var(--ink-soft);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.map-top-count {
+  flex: 0 0 auto;
+  color: var(--brand-800);
+}
+
+.map-top-track {
+  height: 5px;
+  margin-top: 3px;
+  overflow: hidden;
+  background: var(--surface-muted);
+  border-radius: 999px;
+}
+
+.map-top-bar {
+  display: block;
+  height: 100%;
+  background: var(--brand-600);
+  border-radius: 999px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .leaflet-overlay-pane path.leaflet-interactive {
     transition: fill 0.35s ease, fill-opacity 0.35s ease;
@@ -431,14 +525,14 @@ html {
   box-shadow: var(--shadow-md);
 }
 
-/* Keep all address result panels directly beneath the search bar. */
+/* Keep all address result panels directly beneath the right-side search bar. */
 .leaflet-control-geocoder > .buildsj-address-suggestions,
 .leaflet-control-geocoder > .buildsj-address-status,
 .leaflet-control-geocoder-alternatives {
   position: absolute !important;
   top: calc(100% + 6px) !important;
-  left: 0 !important;
-  right: auto !important;
+  right: 0 !important;
+  left: auto !important;
   margin: 0 !important;
   transform: none !important;
 }
@@ -463,7 +557,7 @@ html {
   border-bottom-color: var(--line) !important;
 }
 
-/* Layer control: kept open and highlighted so it reads as a clickable control */
+/* Layer control: a large labelled button that expands when clicked. */
 .leaflet-control-layers {
   min-width: 200px;
   padding: 10px 12px !important;
@@ -471,6 +565,33 @@ html {
   border: 1px solid var(--line) !important;
   box-shadow: var(--shadow-sm) !important;
   font-size: 1rem;
+}
+
+.leaflet-control-layers.leaflet-control-layers-collapsed {
+  min-width: 0;
+  padding: 0 !important;
+}
+
+.leaflet-control-layers-toggle {
+  display: flex !important;
+  align-items: center;
+  width: auto !important;
+  min-height: 44px;
+  height: 44px !important;
+  padding: 0 14px 0 42px !important;
+  color: var(--brand-800);
+  background-position: 10px center !important;
+  background-size: 22px 22px !important;
+  background-repeat: no-repeat;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none !important;
+}
+
+.leaflet-control-layers-toggle::after {
+  content: "Map layers";
 }
 
 .leaflet-control-layers::before {
@@ -483,6 +604,10 @@ html {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.leaflet-control-layers:not(.leaflet-control-layers-expanded)::before {
+  display: none;
 }
 
 .leaflet-control-layers label {
@@ -700,13 +825,20 @@ html {
   }
 
   .leaflet-control-layers:not(.leaflet-control-layers-expanded) {
-    width: 36px;
-    height: 36px;
+    width: auto;
+    height: auto;
     padding: 0 !important;
   }
 
-  .leaflet-control-layers:not(.leaflet-control-layers-expanded)::before {
-    display: none;
+  .map-top-neighborhoods {
+    top: 64px;
+    left: 10px;
+    width: 180px;
+    padding: 8px 10px;
+  }
+
+  .map-top-neighborhoods h2 {
+    font-size: 0.7rem;
   }
 
   .leaflet-control-layers-expanded {
@@ -1608,8 +1740,22 @@ html {
 
     /* Layer list: each row is a full 44px tap target */
     .leaflet-control-layers:not(.leaflet-control-layers-expanded) {
-        width: 44px;
-        height: 44px;
+        width: auto;
+        height: auto;
+    }
+
+    .leaflet-control-layers-toggle {
+        min-height: 44px;
+        height: 44px !important;
+        padding: 0 14px 0 42px !important;
+        font-size: 1rem;
+    }
+
+    .map-top-neighborhoods {
+        top: 64px;
+        left: 10px;
+        width: 180px;
+        padding: 8px 10px;
     }
 
     .leaflet-control-layers label {

@@ -250,8 +250,16 @@ LEGEND_HTML = """
     <li><span class="swatch" style="background:#e0a300"></span>Moderate</li>
     <li><span class="swatch" style="background:#9aa5b1"></span>Non-Hazard</li>
   </ul>
-  <p class="map-legend-note">Only areas with existing address-assignment matches receive checklist shading. Other official boundaries are for reference and do not change address assignment. <a href="https://www.google.com/maps/d/u/0/viewer?mid=1i42wo50aqNLOdvxXQSgE__udbep49R4" target="_blank" rel="noopener noreferrer">Official D10 map</a></p>
+  <p class="map-legend-note"><a href="https://www.google.com/maps/d/u/0/viewer?mid=1i42wo50aqNLOdvxXQSgE__udbep49R4" target="_blank" rel="noopener noreferrer">Official D10 map</a></p>
 </details>
+"""
+
+TOP_NEIGHBORHOODS_HTML = """
+<section class="map-top-neighborhoods" id="map-top-neighborhoods" aria-labelledby="map-top-neighborhoods-title">
+  <h2 id="map-top-neighborhoods-title">Most completed checklists</h2>
+  <ol class="map-top-list" data-map-top-list></ol>
+  <p class="map-top-empty" data-map-top-empty>Loading&hellip;</p>
+</section>
 """
 
 
@@ -299,6 +307,7 @@ def main():
         # calling a remote geocoder, so results stay inside District 10 and
         # always describe a real address rather than a shop or a street midpoint.
         geocoder = Geocoder(
+            position="topright",
             provider="localindex",
             provider_options={},
             add_marker=True,
@@ -306,7 +315,7 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=16")]
+        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=17")]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map
@@ -387,9 +396,10 @@ def main():
         # Small floating cards so the map explains itself without a key sitting elsewhere.
         sj_map.get_root().html.add_child(folium.Element(TITLE_HTML))
         sj_map.get_root().html.add_child(folium.Element(LEGEND_HTML))
+        sj_map.get_root().html.add_child(folium.Element(TOP_NEIGHBORHOODS_HTML))
 
-        # Keep the layer list open on larger screens; mobile starts with compact controls.
-        folium.LayerControl(position="topright", collapsed=False).add_to(sj_map)
+        # The layer list starts as a large labelled button; it opens when clicked.
+        folium.LayerControl(position="topright", collapsed=True).add_to(sj_map)
 
         map_name = sj_map.get_name()
         sj_map.get_root().script.add_child(
@@ -554,6 +564,78 @@ def main():
                             );
                         }});
 
+                    const topList = document.querySelector("[data-map-top-list]");
+                    const topEmpty = document.querySelector("[data-map-top-empty]");
+                    supabaseClient.rpc("get_neighborhood_completed_checklist_counts")
+                        .then(function(result) {{
+                            if (result.error) throw result.error;
+                            const rows = (Array.isArray(result.data) ? result.data : [])
+                                .map(function(row) {{
+                                    return {{
+                                        name: String(row.neighborhood || "").trim().replace(/\\s+NA$/i, "").trim(),
+                                        completed: Number(row.completed) || 0
+                                    }};
+                                }})
+                                .filter(function(row) {{ return row.name && row.completed > 0; }})
+                                .sort(function(a, b) {{
+                                    return b.completed - a.completed || a.name.localeCompare(b.name);
+                                }})
+                                .slice(0, 3);
+                            if (!topList || !topEmpty) return;
+                            topList.replaceChildren();
+                            if (!rows.length) {{
+                                topEmpty.textContent = "No completed checklists yet.";
+                                topEmpty.hidden = false;
+                                return;
+                            }}
+                            const highest = rows[0].completed;
+                            rows.forEach(function(row, index) {{
+                                const item = document.createElement("li");
+                                item.className = "map-top-row";
+                                item.setAttribute(
+                                    "aria-label",
+                                    "Rank " + (index + 1) + ", " + row.name + ": " + row.completed +
+                                        " completed " + (row.completed === 1 ? "checklist" : "checklists")
+                                );
+                                const rank = document.createElement("span");
+                                rank.className = "map-top-rank";
+                                rank.setAttribute("aria-hidden", "true");
+                                rank.textContent = String(index + 1);
+                                const body = document.createElement("div");
+                                body.className = "map-top-body";
+                                const head = document.createElement("div");
+                                head.className = "map-top-head";
+                                const name = document.createElement("span");
+                                name.className = "map-top-name";
+                                name.textContent = row.name;
+                                const count = document.createElement("strong");
+                                count.className = "map-top-count";
+                                count.textContent = String(row.completed);
+                                head.append(name, count);
+                                const track = document.createElement("div");
+                                track.className = "map-top-track";
+                                track.setAttribute("aria-hidden", "true");
+                                const bar = document.createElement("span");
+                                bar.className = "map-top-bar";
+                                bar.style.width = Math.round((row.completed / highest) * 100) + "%";
+                                track.appendChild(bar);
+                                body.append(head, track);
+                                item.append(rank, body);
+                                topList.appendChild(item);
+                            }});
+                            topEmpty.hidden = true;
+                        }})
+                        .catch(function(error) {{
+                            console.error(
+                                "Could not load top neighborhood checklist counts:",
+                                error.message || error
+                            );
+                            if (topEmpty) {{
+                                topEmpty.textContent = "Checklist totals are not available right now.";
+                                topEmpty.hidden = false;
+                            }}
+                        }});
+
                     {map_name}.on("popupopen", function(event) {{
                         const marker = event.popup._source;
                         if (!(marker instanceof L.Marker) || marker.options.isLocalHouseMarker) return;
@@ -637,15 +719,6 @@ def main():
         )
         if geocoder_collapsed_count != 1:
             raise ValueError("Could not configure the mobile address search control.")
-
-        generated_html, layers_collapsed_count = re.subn(
-            r'("position": "topright",\s*"collapsed": )false',
-            r'\1window.matchMedia("(max-width: 700px)").matches',
-            generated_html,
-            count=1,
-        )
-        if layers_collapsed_count != 1:
-            raise ValueError("Could not configure the mobile map layers control.")
 
         body_tag = re.search(r"<body[^>]*>", generated_html)
         body_close = generated_html.rfind("</body>")
