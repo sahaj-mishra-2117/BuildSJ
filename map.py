@@ -505,9 +505,8 @@ def main():
 
                     const completionStyle = function(feature) {{
                         const properties = feature && feature.properties || {{}};
-                        const rate = properties.COMPLETION_RATE_VALUE;
-                        const fillOpacity = Number.isFinite(rate)
-                            ? 0.04 + (rate / 100) * 0.34
+                        const fillOpacity = Number.isFinite(properties.FILL_OPACITY)
+                            ? properties.FILL_OPACITY
                             : 0;
                         return {{
                             color: properties.COLOR,
@@ -546,8 +545,6 @@ def main():
                                     const rate = rates.get(normalizeNeighborhood(properties.NAME));
                                     if (rate !== undefined) {{
                                         properties.COMPLETION_RATE = Math.round(rate) + "%";
-                                        properties.COMPLETION_RATE_VALUE = rate;
-                                        layer.setStyle(completionStyle(feature));
                                     }}
                                 }}
                                 if (typeof layer.eachLayer === "function") {{
@@ -569,14 +566,48 @@ def main():
                     supabaseClient.rpc("get_neighborhood_completed_checklist_counts")
                         .then(function(result) {{
                             if (result.error) throw result.error;
-                            const rows = (Array.isArray(result.data) ? result.data : [])
+                            const allRows = (Array.isArray(result.data) ? result.data : [])
                                 .map(function(row) {{
                                     return {{
                                         name: String(row.neighborhood || "").trim().replace(/\\s+NA$/i, "").trim(),
                                         completed: Number(row.completed) || 0
                                     }};
                                 }})
-                                .filter(function(row) {{ return row.name && row.completed > 0; }})
+                                .filter(function(row) {{ return row.name && row.completed > 0; }});
+
+                            // Darker fill for the neighborhood with the most completed
+                            // checklists; neighborhoods with fewer get a lighter shade
+                            // of the same border color.
+                            const counts = new Map();
+                            let highestCount = 0;
+                            allRows.forEach(function(row) {{
+                                const neighborhood = normalizeNeighborhood(row.name);
+                                if (neighborhood) {{
+                                    counts.set(neighborhood, row.completed);
+                                    highestCount = Math.max(highestCount, row.completed);
+                                }}
+                            }});
+                            const MIN_FILL_OPACITY = 0.06;
+                            const MAX_FILL_OPACITY = 0.45;
+                            function applyCompletedCounts(layer) {{
+                                const feature = layer.feature;
+                                const properties = feature && feature.properties;
+                                if (properties && properties.NAME && properties.PROGRESS_TRACKED) {{
+                                    const completed = counts.get(normalizeNeighborhood(properties.NAME)) || 0;
+                                    properties.COMPLETED_COUNT = completed;
+                                    properties.FILL_OPACITY = highestCount > 0 && completed > 0
+                                        ? MIN_FILL_OPACITY +
+                                            (completed / highestCount) * (MAX_FILL_OPACITY - MIN_FILL_OPACITY)
+                                        : 0;
+                                    layer.setStyle(completionStyle(feature));
+                                }}
+                                if (typeof layer.eachLayer === "function") {{
+                                    layer.eachLayer(applyCompletedCounts);
+                                }}
+                            }}
+                            applyCompletedCounts(neighborhoodAreas);
+
+                            const rows = allRows
                                 .sort(function(a, b) {{
                                     return b.completed - a.completed || a.name.localeCompare(b.name);
                                 }})
