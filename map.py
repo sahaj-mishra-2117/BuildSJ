@@ -20,6 +20,26 @@ FIRE_ZONES_PATH = DOCS / "fire_zones_d10.geojson"
 # These 48 areas also define neighborhood assignments in the address index.
 SPECIFIC_NEIGHBORHOODS_PATH = DOCS / "specific_neighborhoods.geojson"
 OFFICIAL_NEIGHBORHOOD_ZONES_PATH = DOCS / "official_neighborhood_zones.geojson"
+# The 10 proposed emergency response zones and their neighborhood assignments.
+# Source: https://sanjose-district10-response-zones.sansfaith.chatgpt.site
+RESPONSE_ZONES_PATH = DOCS / "response_zones_d10.geojson"
+RESPONSE_ZONE_NEIGHBORHOODS_PATH = DOCS / "response_zone_neighborhoods.json"
+RESPONSE_ZONE_COLORS = [
+    "#167d83", "#4268af", "#a25529", "#7661a7", "#438443",
+    "#b14c78", "#86721e", "#3c799c", "#b34750", "#4b6d38",
+]
+RESPONSE_ZONE_MEETINGS = {
+    1: "Graystone Elementary School, 6982 Shearwater Dr.",
+    2: "Williams Elementary School, 1150 Rajkovich Way",
+    3: "Guadalupe Oak Grove Park, Vargas Dr. at Maracaibo Dr.",
+    4: "Almaden Winery Park, 5730 Chambertin Dr.",
+    5: "Cahalan Park, Pearwood Way & Cahalan Ave.",
+    6: "Sakamoto Elementary School, 6280 Shadelands Dr.",
+    7: "Earl Frost Elementary School, 530 Gettysburg Dr.",
+    8: "La Colina Park, Ansdell Way & Los Pinos Way",
+    9: "Santa Teresa Elementary School, 6200 Encinal Dr.",
+    10: "Avenida Espana Park, Downs Dr. & N. Creek Dr.",
+}
 
 # District 10 covers south San Jose (Almaden / Blossom Valley / Santa Teresa).
 # (south, west, north, east) - the map is held inside this box instead of the whole city.
@@ -233,6 +253,53 @@ def official_area_highlight(feature):
     return {"color": feature["properties"]["COLOR"], "weight": 4, "opacity": 1}
 
 
+# Load the 10 proposed emergency response zones and add labels for the map.
+def load_response_zones():
+    data = json.loads(RESPONSE_ZONES_PATH.read_text(encoding="utf-8"))
+    features = data.get("features") or []
+    if len(features) != 10:
+        raise ValueError(f"{RESPONSE_ZONES_PATH} must contain 10 response zones")
+    for feature in features:
+        geometry = feature.get("geometry") or {}
+        if "coordinates" in geometry:
+            geometry["coordinates"] = _round_coords(geometry["coordinates"])
+        properties = feature.setdefault("properties", {})
+        zone = int(properties.get("zone"))
+        properties["COLOR"] = RESPONSE_ZONE_COLORS[zone - 1]
+        properties["ZONE"] = f"Zone {zone}"
+        properties["RESIDENTS"] = f"About {properties.get('population_acs_2024', 0):,} residents"
+        properties["MEETING_SPOT"] = RESPONSE_ZONE_MEETINGS.get(zone, "")
+    return data
+
+
+def response_zone_halo_style(feature):
+    return {"color": "#ffffff", "weight": 5, "opacity": 0.7, "fill": False,
+            "lineCap": "round", "lineJoin": "round"}
+
+
+def response_zone_style(feature):
+    color = feature["properties"]["COLOR"]
+    return {
+        "color": color,
+        "weight": 2,
+        "opacity": 0.95,
+        "fill": True,
+        "fillColor": color,
+        "fillOpacity": 0.12,
+        "lineCap": "round",
+        "lineJoin": "round",
+    }
+
+
+def response_zone_highlight(feature):
+    color = feature["properties"]["COLOR"]
+    return {"color": color, "weight": 4, "opacity": 1, "fillOpacity": 0.3}
+
+
+def load_response_zone_neighborhoods():
+    return json.loads(RESPONSE_ZONE_NEIGHBORHOODS_PATH.read_text(encoding="utf-8"))
+
+
 TITLE_HTML = """
 <div class="map-title">
   <h1 class="visually-hidden">Emergency Map</h1>
@@ -257,8 +324,19 @@ LEGEND_HTML = """
 TOP_NEIGHBORHOODS_HTML = """
 <section class="map-top-neighborhoods" id="map-top-neighborhoods" aria-labelledby="map-top-neighborhoods-title">
   <h2 id="map-top-neighborhoods-title">Most completed checklists</h2>
-  <ol class="map-top-list" data-map-top-list></ol>
-  <p class="map-top-empty" data-map-top-empty>Loading&hellip;</p>
+  <div class="map-top-tabs" role="tablist" aria-label="Completed checklists by area">
+    <button type="button" class="map-top-tab" role="tab" id="map-top-tab-neighborhoods" aria-controls="map-top-panel-neighborhoods" aria-selected="true" data-map-top-tab="neighborhoods">Neighborhoods</button>
+    <button type="button" class="map-top-tab" role="tab" id="map-top-tab-zones" aria-controls="map-top-panel-zones" aria-selected="false" tabindex="-1" data-map-top-tab="zones">Zones</button>
+  </div>
+  <div class="map-top-panel" id="map-top-panel-neighborhoods" role="tabpanel" aria-labelledby="map-top-tab-neighborhoods" data-map-top-panel="neighborhoods">
+    <ol class="map-top-list" data-map-top-list></ol>
+    <p class="map-top-empty" data-map-top-empty>Loading&hellip;</p>
+  </div>
+  <div class="map-top-panel" id="map-top-panel-zones" role="tabpanel" aria-labelledby="map-top-tab-zones" data-map-top-panel="zones" hidden>
+    <p class="map-top-total" data-map-zone-total hidden></p>
+    <ol class="map-top-list" data-map-zone-list></ol>
+    <p class="map-top-empty" data-map-zone-empty>Loading&hellip;</p>
+  </div>
 </section>
 """
 
@@ -315,7 +393,7 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=17")]
+        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=18")]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map
@@ -364,6 +442,46 @@ def main():
             style_function=official_area_style,
             highlight_function=official_area_highlight, smooth_factor=1.5,
         ).add_to(official_group)
+
+        # Optional layer with the 10 proposed emergency response zones.
+        response_zones = load_response_zones()
+        response_zone_group = folium.FeatureGroup(
+            name="Response zones (10)", show=False
+        ).add_to(sj_map)
+
+        folium.GeoJson(
+            response_zones, name="Response zone halo",
+            style_function=response_zone_halo_style,
+            smooth_factor=1.2, control=False,
+        ).add_to(response_zone_group)
+
+        folium.GeoJson(
+            response_zones, name="Response zone boundaries",
+            style_function=response_zone_style,
+            highlight_function=response_zone_highlight,
+            smooth_factor=1.2,
+            tooltip=folium.GeoJsonTooltip(
+                fields=["ZONE", "RESIDENTS", "MEETING_SPOT"],
+                aliases=["", "", "Meeting spot: "],
+                sticky=True,
+                opacity=1,
+            ),
+        ).add_to(response_zone_group)
+
+        for feature in response_zones.get("features", []):
+            properties = feature["properties"]
+            label_lat, label_lng = properties["label"]
+            folium.Marker(
+                location=[label_lat, label_lng],
+                icon=folium.DivIcon(
+                    html=f'<span class="response-zone-label" style="--zone-color: {properties["COLOR"]}">{properties["zone"]}</span>',
+                    icon_size=(28, 28),
+                    icon_anchor=(14, 14),
+                    class_name="response-zone-marker",
+                ),
+                tooltip=f"{properties['ZONE']} · {properties['RESIDENTS']}",
+                interactive=True,
+            ).add_to(response_zone_group)
 
         # Frame the district itself rather than a city-wide view.
         sj_map.fit_bounds(
@@ -415,6 +533,8 @@ def main():
                     const normalizeNeighborhood = name =>
                         String(name || "").replace(/\\s+n\\.?a\\.?c?\\.?$/i, "").trim().toLowerCase();
                     const fireZones = {fire_zone_layer.get_name()};
+                    const zoneNeighborhoods = {json.dumps(load_response_zone_neighborhoods())};
+                    const zoneColors = {json.dumps(RESPONSE_ZONE_COLORS)};
                     const combinedTooltipLayers = [
                         [{general_boundary_layer.get_name()}, "NAME", "Neighborhood: ", false],
                         [neighborhoodAreas, "LABEL", "Neighborhood or area: ", true]
@@ -561,8 +681,98 @@ def main():
                             );
                         }});
 
+                    const topTabs = Array.from(document.querySelectorAll("[data-map-top-tab]"));
+                    function selectTopTab(mode) {{
+                        topTabs.forEach(function(tab) {{
+                            const selected = tab.getAttribute("data-map-top-tab") === mode;
+                            tab.setAttribute("aria-selected", String(selected));
+                            tab.tabIndex = selected ? 0 : -1;
+                            const panel = document.getElementById(tab.getAttribute("aria-controls"));
+                            if (panel) panel.hidden = !selected;
+                        }});
+                    }}
+                    topTabs.forEach(function(tab, index) {{
+                        tab.addEventListener("click", function() {{
+                            selectTopTab(tab.getAttribute("data-map-top-tab"));
+                        }});
+                        tab.addEventListener("keydown", function(event) {{
+                            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                            event.preventDefault();
+                            const offset = event.key === "ArrowRight" ? 1 : -1;
+                            const next = topTabs[(index + offset + topTabs.length) % topTabs.length];
+                            selectTopTab(next.getAttribute("data-map-top-tab"));
+                            next.focus();
+                        }});
+                    }});
+
                     const topList = document.querySelector("[data-map-top-list]");
                     const topEmpty = document.querySelector("[data-map-top-empty]");
+                    const zoneList = document.querySelector("[data-map-zone-list]");
+                    const zoneEmpty = document.querySelector("[data-map-zone-empty]");
+                    const zoneTotal = document.querySelector("[data-map-zone-total]");
+
+                    function renderZoneCounts(allRows) {{
+                        if (!zoneList || !zoneEmpty) return;
+                        const zoneCounts = Array.from({{ length: zoneColors.length }}, () => 0);
+                        allRows.forEach(function(row) {{
+                            const zone = zoneNeighborhoods[normalizeNeighborhood(row.name)];
+                            if (zone >= 1 && zone <= zoneCounts.length) {{
+                                zoneCounts[zone - 1] += row.completed;
+                            }}
+                        }});
+                        const total = zoneCounts.reduce(function(sum, value) {{ return sum + value; }}, 0);
+                        zoneList.replaceChildren();
+                        if (zoneTotal) {{
+                            zoneTotal.textContent = total
+                                ? "Total completed checklists: " + total
+                                : "Total completed checklists: 0";
+                            zoneTotal.hidden = false;
+                        }}
+                        if (!total) {{
+                            zoneEmpty.textContent = "No completed checklists yet.";
+                            zoneEmpty.hidden = false;
+                            return;
+                        }}
+                        const highest = Math.max.apply(null, zoneCounts);
+                        zoneCounts.forEach(function(completed, index) {{
+                            const zoneNumber = index + 1;
+                            const item = document.createElement("li");
+                            item.className = "map-top-row";
+                            item.setAttribute(
+                                "aria-label",
+                                "Zone " + zoneNumber + ": " + completed + " completed " +
+                                    (completed === 1 ? "checklist" : "checklists")
+                            );
+                            const swatch = document.createElement("span");
+                            swatch.className = "map-top-zone-swatch";
+                            swatch.style.background = zoneColors[index];
+                            swatch.setAttribute("aria-hidden", "true");
+                            const body = document.createElement("div");
+                            body.className = "map-top-body";
+                            const head = document.createElement("div");
+                            head.className = "map-top-head";
+                            const name = document.createElement("span");
+                            name.className = "map-top-name";
+                            name.textContent = "Zone " + zoneNumber;
+                            const count = document.createElement("strong");
+                            count.className = "map-top-count";
+                            count.textContent = String(completed);
+                            head.append(name, count);
+                            const track = document.createElement("div");
+                            track.className = "map-top-track";
+                            track.setAttribute("aria-hidden", "true");
+                            const bar = document.createElement("span");
+                            bar.className = "map-top-bar";
+                            bar.style.width = (highest > 0 ? Math.round((completed / highest) * 100) : 0) + "%";
+                            bar.style.background = zoneColors[index];
+                            track.appendChild(bar);
+                            body.append(head, track);
+                            item.append(swatch, body);
+                            zoneList.appendChild(item);
+                        }});
+                        zoneEmpty.hidden = true;
+                    }}
+
                     supabaseClient.rpc("get_neighborhood_completed_checklist_counts")
                         .then(function(result) {{
                             if (result.error) throw result.error;
@@ -606,6 +816,7 @@ def main():
                                 }}
                             }}
                             applyCompletedCounts(neighborhoodAreas);
+                            renderZoneCounts(allRows);
 
                             const rows = allRows
                                 .sort(function(a, b) {{
@@ -664,6 +875,10 @@ def main():
                             if (topEmpty) {{
                                 topEmpty.textContent = "Checklist totals are not available right now.";
                                 topEmpty.hidden = false;
+                            }}
+                            if (zoneEmpty) {{
+                                zoneEmpty.textContent = "Checklist totals are not available right now.";
+                                zoneEmpty.hidden = false;
                             }}
                         }});
 
