@@ -225,6 +225,9 @@
                 tooltip.textContent =
                     `${activeSlice.label}: ${activeSlice.value} of ${total} ` +
                     `${total === 1 ? "neighbor" : "neighbors"}`;
+                // Match the info block to the hovered slice color.
+                tooltip.style.background = activeSlice.color;
+                tooltip.style.color = activeSlice.textColor;
             }
         }
 
@@ -233,6 +236,7 @@
             const fraction = slice.value / total;
             const colors = PIE_COLORS[index % PIE_COLORS.length];
             slice.color = colors.fill;
+            slice.textColor = colors.text;
 
             let shape;
             let middleAngle;
