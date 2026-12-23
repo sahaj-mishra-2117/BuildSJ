@@ -81,6 +81,7 @@
   const label = record.label;
 
   window.saveAddressLocally(label);
+  window.loadSavedAddressLocally();
   savedAddress = label;
   input.value = label;
 
