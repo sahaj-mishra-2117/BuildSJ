@@ -54,9 +54,7 @@
     if (error) throw error;
     if (!data.session || data.session.user.id !== userId) return;
 
-    if (selection.address) {
-      await window.profileAddress.save(data.session, selection.address, selection.coordinates);
-    }
+   
     await window.profileAddress.saveFireZone(data.session, selection.coordinates);
   }
 

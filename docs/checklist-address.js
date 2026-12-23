@@ -78,25 +78,15 @@
   }
 
   async function saveRecord(record) {
-    const label = record.label;
-    status.textContent = "Saving your address…";
+  const label = record.label;
 
-    const { data, error } = await supabaseClient.auth.getSession();
-    if (error) throw error;
-    if (!data.session) {
-      input.value = label;
-      status.textContent = "Sign in first to save your address.";
-      return;
-    }
+  window.saveAddressLocally(label);
+  savedAddress = label;
+  input.value = label;
 
-    const saved = await window.profileAddress.save(data.session, label, [record.lng, record.lat]);
-    savedAddress = label;
-    input.value = label;
-    window.neighborhoodProgress?.refresh();
-    status.textContent = saved.neighborhood
-      ? `Saved ${saved.neighborhood} as your preferred address. It will be the default on the map.`
-      : "Your address is saved and will be the default on the map.";
-  }
+  window.neighborhoodProgress?.refresh();
+  status.textContent = "Your address is saved on this device.";
+}
 
   async function saveAddress(text) {
     const query = text.trim();
@@ -121,18 +111,13 @@
   }
 
   async function loadSavedAddress() {
-    const { data, error } = await supabaseClient.auth.getSession();
-    if (error) throw error;
-    if (!data.session) {
-      savedAddress = "";
-      if (!editedByUser) input.value = "";
-      return;
-    }
+  const address = window.loadSavedAddressLocally();
+  savedAddress = address;
 
-    const address = await window.profileAddress.read(data.session);
-    savedAddress = address;
-    if (!editedByUser) input.value = address;
+  if (!editedByUser) {
+    input.value = address;
   }
+}
 
   input.addEventListener("input", () => {
     editedByUser = true;

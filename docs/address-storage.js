@@ -60,27 +60,13 @@
     return fireZone;
   }
 
-  async function read(session) {
-    const selectors = [["id", session.user.id], ["email", session.user.email]]
-      .filter(([, value]) => value);
-
-    for (const [column, value] of selectors) {
-      let query = supabaseClient.from("profiles").select("address");
-      query = column === "id" ? query.eq(column, value) : query.ilike(column, value);
-      const { data, error } = await query.limit(1).maybeSingle();
-      if (error) throw error;
-      if (data) return data.address || "";
-    }
-
-    return "";
-  }
-
-  async function save(session, address, coordinates) {
+  
+  async function save(session, coordinates) {
     const selectors = [["id", session.user.id], ["email", session.user.email]]
       .filter(([, value]) => value);
 
     /* Only update the neighborhood when coordinates are available. */
-    const changes = { address };
+    const changes = { };
     if (Array.isArray(coordinates)) {
       changes.neighborhood = await findNeighborhood(coordinates);
       changes.fire_zone = await findFireZone(coordinates);
@@ -106,7 +92,6 @@
     const newProfile = {
       id: session.user.id,
       email: session.user.email,
-      address,
       neighborhood: changes.neighborhood || null,
     };
     if (Object.prototype.hasOwnProperty.call(changes, "fire_zone")) {

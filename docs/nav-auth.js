@@ -22,6 +22,7 @@ const AVATAR_TYPES = {
   "image/png": "png",
   "image/webp": "webp",
 };
+const address = localStorage.getItem("checklist-address") || "";
 
 function updateAvatar(element, initial, avatarUrl) {
   if (!element) return;
@@ -185,25 +186,7 @@ async function updateAccountDetails(session) {
     return;
   }
 
-  accountAddress.textContent = "Finding your saved address…";
-  if (accountAddressLink) accountAddressLink.textContent = "Update";
-
-  try {
-    if (!window.profileAddress) {
-      throw new Error("The profile address service is unavailable.");
-    }
-    const address = await window.profileAddress.read(session);
-    if (request !== accountDetailsRequest) return;
-
-    accountAddress.textContent = address || "You haven't saved an address yet.";
-    if (accountAddressLink) {
-      accountAddressLink.textContent = address ? "Update" : "Add address";
-    }
-  } catch (error) {
-    if (request !== accountDetailsRequest) return;
-    console.error("Could not load the account's saved address:", error.message || error);
-    accountAddress.textContent = "We couldn't load your saved address.";
-  }
+  
 }
 
 function refreshAccountDetails() {

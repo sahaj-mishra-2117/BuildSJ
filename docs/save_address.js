@@ -1,2 +1,19 @@
-const address = document.getElementById('checklist-address-input');
-localStorage.setItem('checklist-address', address.value);
+const ADDRESS_STORAGE_KEY = "checklist-address";
+
+function saveAddressToLocalStorage(address) {
+  const input = document.getElementById("checklist-address-input");
+  const value = String(address || input?.value || "").trim();
+
+  if (value) {
+    localStorage.setItem(ADDRESS_STORAGE_KEY, value);
+  } else {
+    localStorage.removeItem(ADDRESS_STORAGE_KEY);
+  }
+}
+
+function loadAddressFromLocalStorage() {
+  return localStorage.getItem(ADDRESS_STORAGE_KEY) || "";
+}
+
+window.saveAddressLocally = saveAddressToLocalStorage;
+window.loadSavedAddressLocally = loadAddressFromLocalStorage;
