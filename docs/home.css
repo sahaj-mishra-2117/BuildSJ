@@ -2479,3 +2479,72 @@ html {
         text-align: center;
     }
 }
+
+/* =========================================
+   HOME HERO LOGO + MOBILE FIT FIX
+   ========================================= */
+
+.home-page .hero .hi > .hero-logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    min-width: 0;
+    margin-top: 10px;
+}
+
+.home-page .hero .hero-logo img {
+    display: block;
+    width: 70%;
+    max-width: 420px;
+    height: auto;
+    margin-left: 10px;
+    object-fit: contain;
+}
+
+@media (max-width: 700px) {
+    .home-page .hero {
+        height: auto;
+        min-height: auto;
+        justify-content: flex-start;
+        padding: 32px 20px 28px;
+        background-size: cover;
+    }
+
+    .home-page .hero .hi {
+        gap: 16px;
+    }
+
+    .home-page .hero h1 {
+        font-size: clamp(1.8rem, 8vw, 2.4rem);
+        letter-spacing: -0.6px;
+    }
+
+    .home-page .hero .hi > .hero-logo {
+        justify-content: center;
+        margin-top: 0;
+    }
+
+    .home-page .hero .hero-logo img {
+        width: 55%;
+        max-width: 170px;
+        margin: 0 auto;
+    }
+
+    .home-page .hero-actions {
+        gap: 10px;
+    }
+
+    .home-page .hero .btn {
+        min-height: 44px;
+        padding: 11px 18px;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .home-page .hero .hero-logo img {
+        width: 50%;
+        max-width: 140px;
+    }
+}
