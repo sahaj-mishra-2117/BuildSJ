@@ -172,9 +172,5 @@
     });
   }
 
-  supabaseClient.auth.onAuthStateChange(() => {
-    loadSavedAddress().catch(error => {
-      console.error("Could not load the saved address:", error.message || error);
-    });
-  });
+  
 })();
