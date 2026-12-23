@@ -23,6 +23,7 @@ const AVATAR_TYPES = {
   "image/webp": "webp",
 };
 const address = localStorage.getItem("checklist-address") || "";
+accountAddress.textContent = address || "You haven't saved an address yet.";
 
 function updateAvatar(element, initial, avatarUrl) {
   if (!element) return;
@@ -180,13 +181,21 @@ async function updateAccountDetails(session) {
   updateHomeMarker(session);
 
   if (!accountAddress) return;
+
   if (!session) {
     accountAddress.textContent = "Sign in to see the address saved to your account.";
     if (accountAddressLink) accountAddressLink.textContent = "Add address";
     return;
   }
 
-  
+  const address = localStorage.getItem("checklist-address") || "";
+
+  if (request !== accountDetailsRequest) return;
+
+  accountAddress.textContent = address || "You haven't saved an address yet.";
+  if (accountAddressLink) {
+    accountAddressLink.textContent = address ? "Update" : "Add address";
+  }
 }
 
 function refreshAccountDetails() {
