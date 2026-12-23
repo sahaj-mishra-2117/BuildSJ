@@ -393,7 +393,7 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=19")]
+        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=21")]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map

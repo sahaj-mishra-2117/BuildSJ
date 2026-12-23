@@ -2528,10 +2528,11 @@ html {
     .home-page .hero .hero-logo img {
         width: 55%;
         max-width: 170px;
-        margin: 0 auto;
+        margin: -10px auto 0;
     }
 
     .home-page .hero-actions {
+        margin-top: 18px;
         gap: 10px;
     }
 

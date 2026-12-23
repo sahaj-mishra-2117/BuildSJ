@@ -1958,11 +1958,29 @@ html {
     display: none !important;
   }
 
-  /* Right-side controls column */
+  /* Search and layers buttons: stacked and centered at the top */
   .leaflet-top.leaflet-right {
-    top: 8px !important;
-    right: 8px !important;
+    top: 32px !important;
+    right: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    align-items: center !important;
     gap: 5px !important;
+  }
+
+  .leaflet-top.leaflet-right .leaflet-control {
+    margin: 0 !important;
+  }
+
+  /* Zoom buttons: top-right, below the layers button */
+  .leaflet-top.leaflet-left {
+    top: 112px !important;
+    right: 8px !important;
+    left: auto !important;
+  }
+
+  .leaflet-top.leaflet-left .leaflet-control {
+    margin: 0 !important;
   }
 
   .leaflet-control-zoom a {
@@ -2068,7 +2086,7 @@ html {
     top: 40px !important;
     bottom: auto !important;
     left: 8px !important;
-    width: min(170px, calc(100vw - 56px)) !important;
+    width: min(140px, calc(50vw - 28px)) !important;
     max-height: calc(100% - 185px) !important;
     padding: 5px 7px !important;
     border-radius: 6px !important;
