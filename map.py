@@ -393,13 +393,13 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=18")]
+        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=19")]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map
         fire_zone_layer = folium.GeoJson(
             load_fire_zones(FIRE_ZONES_PATH),
-            name="CAL FIRE hazard zones",
+            name="CAL FIRE Hazard Zones",
             style_function=map_style,
             highlight_function=map_highlight,
             smooth_factor=1.2,
@@ -413,7 +413,7 @@ def main():
 
         # Keep the broader neighborhood outlines optional; official D10 areas are shown by default.
         hoods = load_neighborhoods()
-        neighborhood_group = folium.FeatureGroup(name="General neighborhoods", show=False).add_to(sj_map)
+        neighborhood_group = folium.FeatureGroup(name="General Neighborhoods", show=False).add_to(sj_map)
 
         folium.GeoJson(
             hoods, name="Neighborhood halo", style_function=neighborhood_halo_style,
@@ -446,7 +446,7 @@ def main():
         # Optional layer with the 10 proposed emergency response zones.
         response_zones = load_response_zones()
         response_zone_group = folium.FeatureGroup(
-            name="Response zones (10)", show=False
+            name="Response Zones (10)", show=False
         ).add_to(sj_map)
 
         folium.GeoJson(
@@ -681,6 +681,7 @@ def main():
                             );
                         }});
 
+                    const mapTitle = document.querySelector(".map-title");
                     const topTabs = Array.from(document.querySelectorAll("[data-map-top-tab]"));
                     function selectTopTab(mode) {{
                         topTabs.forEach(function(tab) {{
@@ -690,6 +691,7 @@ def main():
                             const panel = document.getElementById(tab.getAttribute("aria-controls"));
                             if (panel) panel.hidden = !selected;
                         }});
+                        if (mapTitle) mapTitle.hidden = mode === "zones";
                     }}
                     topTabs.forEach(function(tab, index) {{
                         tab.addEventListener("click", function() {{

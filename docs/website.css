@@ -118,6 +118,10 @@ html {
   max-width: min(280px, calc(100% - 32px));
 }
 
+.map-title[hidden] {
+  display: none;
+}
+
 .leaflet-top.leaflet-left {
   top: 112px !important;
 }
@@ -261,6 +265,9 @@ html {
   left: 16px;
   width: 280px;
   max-width: calc(100% - 32px);
+  max-height: calc(100% - 224px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   box-sizing: border-box;
   padding: 14px 16px;
   color: var(--ink);
@@ -436,7 +443,7 @@ html {
   right: auto;
   transform: none;
   z-index: 1000;
-  width: 280px;
+  width: min(360px, calc(100vw - 32px));
   max-width: calc(100vw - 32px);
   max-height: 360px;
   overflow: auto;
@@ -461,7 +468,7 @@ html {
   top: calc(100% + 6px) !important;
   left: 0 !important;
   right: auto !important;
-  width: 280px !important;
+  width: min(360px, calc(100vw - 32px)) !important;
   max-width: calc(100vw - 32px) !important;
   max-height: 360px !important;
   margin: 0 !important;
@@ -546,8 +553,8 @@ html {
   gap: 8px;
   position: relative;
   overflow: visible !important;
-  width: 248px;
-  max-width: calc(100% - 32px);
+  width: min(360px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
   box-sizing: border-box;
   min-height: 44px;
   padding: 5px 10px 5px 8px;
@@ -559,6 +566,7 @@ html {
 }
 
 .leaflet-control-geocoder:focus-within {
+  z-index: 1150 !important;
   border-color: var(--focus-border) !important;
   box-shadow:
     0 0 0 2px var(--focus-shadow),
@@ -1849,5 +1857,68 @@ html {
   .leaflet-control-layers-expanded {
     width: min(248px, calc(100vw - 32px));
     max-width: calc(100vw - 32px);
+  }
+}
+
+/* Mobile: stack the title, search bar, controls and checklist so they do not overlap. */
+@media (max-width: 700px) {
+  .map-title {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    max-width: none;
+  }
+
+  .leaflet-top.leaflet-right {
+    top: 56px !important;
+    right: 10px !important;
+    gap: 8px;
+  }
+
+  .leaflet-top.leaflet-right .leaflet-control {
+    margin: 0;
+  }
+
+  .leaflet-top.leaflet-left {
+    top: 162px !important;
+    right: 10px !important;
+    left: auto !important;
+  }
+
+  .leaflet-top.leaflet-left .leaflet-control {
+    margin: 0;
+  }
+
+  .leaflet-control-geocoder {
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
+  }
+
+  .leaflet-control-geocoder input {
+    width: 100%;
+    max-width: none;
+  }
+
+  .leaflet-control-geocoder > .buildsj-address-suggestions,
+  .leaflet-control-geocoder > .buildsj-address-status,
+  .leaflet-control-geocoder-alternatives {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: min(50dvh, 320px) !important;
+  }
+
+  .leaflet-control-layers-expanded {
+    width: min(248px, calc(100vw - 20px));
+    max-width: calc(100vw - 20px);
+    max-height: 40dvh;
+  }
+
+  .map-top-neighborhoods {
+    top: 110px;
+    bottom: auto;
+    left: 10px;
+    width: min(280px, calc(100vw - 82px));
+    max-height: calc(100% - 194px);
+    padding: 10px 12px;
   }
 }

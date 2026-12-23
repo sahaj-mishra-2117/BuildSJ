@@ -1,0 +1,1 @@
+address = document.getElementById('address').value;
