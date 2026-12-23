@@ -112,7 +112,7 @@ html {
 }
 
 .map-title {
-  top: 16px;
+  top: 8px;
   right: auto;
   left: 16px;
   max-width: min(280px, calc(100% - 32px));
@@ -127,6 +127,7 @@ html {
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
+  right: 6px !important;
   top: 16px !important;
 }
 
@@ -177,7 +178,9 @@ html {
 .map-legend {
   right: 16px;
   bottom: 34px;
-  max-width: 220px;
+  width: 248px;
+  max-width: 248px;
+  box-sizing: border-box;
 }
 
 .map-legend summary {
@@ -250,15 +253,16 @@ html {
   line-height: 1.4;
 }
 
-/* Small completed-checklist counter on the left of the map. */
+/* Completed-checklist counter on the left, level with the hazard legend. */
 .map-top-neighborhoods {
   position: absolute;
   z-index: 600;
-  top: 100px;
+  bottom: 34px;
   left: 16px;
-  width: 210px;
+  width: 280px;
   max-width: calc(100% - 32px);
-  padding: 10px 12px;
+  box-sizing: border-box;
+  padding: 14px 16px;
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -267,9 +271,9 @@ html {
 }
 
 .map-top-neighborhoods h2 {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   color: var(--brand-700);
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -277,7 +281,7 @@ html {
 
 .map-top-list {
   display: grid;
-  gap: 7px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -286,20 +290,20 @@ html {
 .map-top-empty {
   margin: 0;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
 }
 
 .map-top-row {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
+  gap: 8px;
 }
 
 .map-top-rank {
   flex: 0 0 auto;
-  width: 16px;
+  width: 18px;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -313,9 +317,9 @@ html {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 6px;
-  font-size: 0.78rem;
-  line-height: 1.3;
+  gap: 8px;
+  font-size: 0.95rem;
+  line-height: 1.35;
 }
 
 .map-top-name {
@@ -330,8 +334,8 @@ html {
 }
 
 .map-top-track {
-  height: 5px;
-  margin-top: 3px;
+  height: 8px;
+  margin-top: 5px;
   overflow: hidden;
   background: var(--surface-muted);
   border-radius: 999px;
@@ -475,6 +479,9 @@ html {
   gap: 8px;
   position: relative;
   overflow: visible !important;
+  width: 248px;
+  max-width: calc(100% - 32px);
+  box-sizing: border-box;
   min-height: 44px;
   padding: 5px 10px 5px 8px;
   background: var(--surface) !important;
@@ -557,41 +564,17 @@ html {
   border-bottom-color: var(--line) !important;
 }
 
-/* Layer control: a large labelled button that expands when clicked. */
+/* Layer control: regular expandable checkbox list. */
 .leaflet-control-layers {
-  min-width: 200px;
+  width: 248px;
+  min-width: 0;
+  max-width: calc(100% - 32px);
+  box-sizing: border-box;
   padding: 10px 12px !important;
   color: var(--ink-soft) !important;
   border: 1px solid var(--line) !important;
   box-shadow: var(--shadow-sm) !important;
   font-size: 1rem;
-}
-
-.leaflet-control-layers.leaflet-control-layers-collapsed {
-  min-width: 0;
-  padding: 0 !important;
-}
-
-.leaflet-control-layers-toggle {
-  display: flex !important;
-  align-items: center;
-  width: auto !important;
-  min-height: 44px;
-  height: 44px !important;
-  padding: 0 14px 0 42px !important;
-  color: var(--brand-800);
-  background-position: 10px center !important;
-  background-size: 22px 22px !important;
-  background-repeat: no-repeat;
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 700;
-  white-space: nowrap;
-  text-decoration: none !important;
-}
-
-.leaflet-control-layers-toggle::after {
-  content: "Map layers";
 }
 
 .leaflet-control-layers::before {
@@ -606,10 +589,6 @@ html {
   text-transform: uppercase;
 }
 
-.leaflet-control-layers:not(.leaflet-control-layers-expanded)::before {
-  display: none;
-}
-
 .leaflet-control-layers label {
   margin: 5px 0;
   font-weight: 600;
@@ -619,7 +598,7 @@ html {
 
 
 .leaflet-control-geocoder input {
-  width: 190px;
+  width: 100%;
   height: 32px;
   padding: 0 2px !important;
   color: var(--ink);
@@ -825,20 +804,13 @@ html {
   }
 
   .leaflet-control-layers:not(.leaflet-control-layers-expanded) {
-    width: auto;
-    height: auto;
+    width: 36px;
+    height: 36px;
     padding: 0 !important;
   }
 
-  .map-top-neighborhoods {
-    top: 64px;
-    left: 10px;
-    width: 180px;
-    padding: 8px 10px;
-  }
-
-  .map-top-neighborhoods h2 {
-    font-size: 0.7rem;
+  .leaflet-control-layers:not(.leaflet-control-layers-expanded)::before {
+    display: none;
   }
 
   .leaflet-control-layers-expanded {
@@ -1740,22 +1712,8 @@ html {
 
     /* Layer list: each row is a full 44px tap target */
     .leaflet-control-layers:not(.leaflet-control-layers-expanded) {
-        width: auto;
-        height: auto;
-    }
-
-    .leaflet-control-layers-toggle {
-        min-height: 44px;
-        height: 44px !important;
-        padding: 0 14px 0 42px !important;
-        font-size: 1rem;
-    }
-
-    .map-top-neighborhoods {
-        top: 64px;
-        left: 10px;
-        width: 180px;
-        padding: 8px 10px;
+        width: 44px;
+        height: 44px;
     }
 
     .leaflet-control-layers label {
@@ -1786,4 +1744,35 @@ html {
     .leaflet-control-scale-line {
         font-size: 1rem;
     }
+}
+
+/* Mobile: keep the checklist clear of the title and line up right-side controls. */
+@media (max-width: 700px) {
+  .map-top-neighborhoods {
+    top: 56px;
+    bottom: auto;
+    left: 10px;
+    width: min(230px, calc(100vw - 20px));
+    padding: 10px 12px;
+  }
+
+  .map-top-neighborhoods h2 {
+    margin-bottom: 8px;
+    font-size: 0.78rem;
+  }
+
+  .map-top-head {
+    font-size: 0.85rem;
+  }
+
+  .map-legend {
+    right: 16px;
+    width: min(248px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+  }
+
+  .leaflet-control-layers-expanded {
+    width: min(248px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+  }
 }

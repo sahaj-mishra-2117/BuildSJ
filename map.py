@@ -398,8 +398,8 @@ def main():
         sj_map.get_root().html.add_child(folium.Element(LEGEND_HTML))
         sj_map.get_root().html.add_child(folium.Element(TOP_NEIGHBORHOODS_HTML))
 
-        # The layer list starts as a large labelled button; it opens when clicked.
-        folium.LayerControl(position="topright", collapsed=True).add_to(sj_map)
+        # Keep the layer list open on larger screens; mobile starts with compact controls.
+        folium.LayerControl(position="topright", collapsed=False).add_to(sj_map)
 
         map_name = sj_map.get_name()
         sj_map.get_root().script.add_child(
@@ -719,6 +719,15 @@ def main():
         )
         if geocoder_collapsed_count != 1:
             raise ValueError("Could not configure the mobile address search control.")
+
+        generated_html, layers_collapsed_count = re.subn(
+            r'("position": "topright",\s*"collapsed": )false',
+            r'\1window.matchMedia("(max-width: 700px)").matches',
+            generated_html,
+            count=1,
+        )
+        if layers_collapsed_count != 1:
+            raise ValueError("Could not configure the mobile map layers control.")
 
         body_tag = re.search(r"<body[^>]*>", generated_html)
         body_close = generated_html.rfind("</body>")
