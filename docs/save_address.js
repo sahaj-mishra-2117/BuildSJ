@@ -1,1 +1,2 @@
-address = document.getElementById('address').value;
+const address = document.getElementById('checklist-address-input');
+localStorage.setItem('checklist-address', address.value);

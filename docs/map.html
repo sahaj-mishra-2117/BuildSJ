@@ -293,7 +293,6 @@
                             );
                         });
 
-                    const mapTitle = document.querySelector(".map-title");
                     const topTabs = Array.from(document.querySelectorAll("[data-map-top-tab]"));
                     function selectTopTab(mode) {
                         topTabs.forEach(function(tab) {
@@ -303,7 +302,6 @@
                             const panel = document.getElementById(tab.getAttribute("aria-controls"));
                             if (panel) panel.hidden = !selected;
                         });
-                        if (mapTitle) mapTitle.hidden = mode === "zones";
                     }
                     topTabs.forEach(function(tab, index) {
                         tab.addEventListener("click", function() {
