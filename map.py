@@ -340,6 +340,53 @@ TOP_NEIGHBORHOODS_HTML = """
 </section>
 """
 
+MAP_ERROR_HTML = """
+<div id="map-load-error" class="map-load-error" role="alert" hidden>
+  <p><strong>The map did not load.</strong></p>
+  <p>Some map scripts could not load. Check your connection, then reload the page.</p>
+  <button type="button" class="map-load-retry">Reload map</button>
+</div>
+"""
+
+MAP_ERROR_SCRIPT = """<script>
+(function () {
+  var revealQueued = false;
+  function revealMapError() {
+    var box = document.getElementById("map-load-error");
+    if (box) {
+      box.hidden = false;
+      var retry = box.querySelector(".map-load-retry");
+      if (retry && !retry.dataset.bound) {
+        retry.dataset.bound = "true";
+        retry.addEventListener("click", function () { window.location.reload(); });
+      }
+    }
+    document.querySelectorAll("[data-map-top-empty], [data-map-zone-empty]").forEach(function (el) {
+      if (el.textContent.trim() === "Loading…") el.textContent = "Map unavailable.";
+    });
+  }
+  function showMapError() {
+    if (document.readyState === "loading") {
+      if (revealQueued) return;
+      revealQueued = true;
+      document.addEventListener("DOMContentLoaded", revealMapError);
+    } else {
+      revealMapError();
+    }
+  }
+  window.addEventListener("error", function (event) {
+    if (event.target && event.target.tagName === "SCRIPT") showMapError();
+  }, true);
+  window.addEventListener("load", function () {
+    window.setTimeout(function () {
+      if (typeof L === "undefined" || !document.querySelector(".leaflet-container")) {
+        showMapError();
+      }
+    }, 0);
+  });
+})();
+</script>"""
+
 
 # Function that holds main code (Used for error handling)
 def main():
@@ -991,6 +1038,17 @@ def main():
             + generated_html[body_tag.end() : body_close]
             + "\n</main>\n"
             + generated_html[body_close:]
+        )
+
+        if '<main id="map-main">' not in generated_html or "<script src=" not in generated_html:
+            raise ValueError("Could not add the map error message.")
+        generated_html = generated_html.replace(
+            '<main id="map-main">',
+            '<main id="map-main">' + MAP_ERROR_HTML,
+            1,
+        )
+        generated_html = generated_html.replace(
+            "<script src=", MAP_ERROR_SCRIPT + "\n<script src=", 1
         )
 
         generated_html = re.sub(r"[ \t]+$", "", generated_html, flags=re.MULTILINE)

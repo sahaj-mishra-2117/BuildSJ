@@ -6,6 +6,44 @@
     <title>Emergency Map | Build SJ</title>
     <link rel="icon" type="image/webp" href="logo.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap"/>
+    <script>
+(function () {
+  var revealQueued = false;
+  function revealMapError() {
+    var box = document.getElementById("map-load-error");
+    if (box) {
+      box.hidden = false;
+      var retry = box.querySelector(".map-load-retry");
+      if (retry && !retry.dataset.bound) {
+        retry.dataset.bound = "true";
+        retry.addEventListener("click", function () { window.location.reload(); });
+      }
+    }
+    document.querySelectorAll("[data-map-top-empty], [data-map-zone-empty]").forEach(function (el) {
+      if (el.textContent.trim() === "Loading…") el.textContent = "Map unavailable.";
+    });
+  }
+  function showMapError() {
+    if (document.readyState === "loading") {
+      if (revealQueued) return;
+      revealQueued = true;
+      document.addEventListener("DOMContentLoaded", revealMapError);
+    } else {
+      revealMapError();
+    }
+  }
+  window.addEventListener("error", function (event) {
+    if (event.target && event.target.tagName === "SCRIPT") showMapError();
+  }, true);
+  window.addEventListener("load", function () {
+    window.setTimeout(function () {
+      if (typeof L === "undefined" || !document.querySelector(".leaflet-container")) {
+        showMapError();
+      }
+    }, 0);
+  });
+})();
+</script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js"></script><script src="address-storage.js"></script><script src="map-address.js?v=4"></script><script src="local-house-marker.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -92,6 +130,11 @@
 </head>
 <body>
 <main id="map-main">
+<div id="map-load-error" class="map-load-error" role="alert" hidden>
+  <p><strong>The map did not load.</strong></p>
+  <p>Some map scripts could not load. Check your connection, then reload the page.</p>
+  <button type="button" class="map-load-retry">Reload map</button>
+</div>
 
 
 <div class="map-title">

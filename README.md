@@ -363,6 +363,7 @@ The site does not set its own cookies. It uses browser localStorage for device-o
 - **Home marker**: only signed-in users get the marker. The marker's popup says "Home Location"; the tooltip says "Home Location". Saving is confirmed with a dialog, and the marker is restored only in the same browser for the same account.
 - **Controls on phones**: the zoom buttons, layers toggle, search icon, legend summary, and list options are at least 44px tall. The layers list and address result panels scroll inside the map instead of scrolling the page.
 - **External map resources**: OpenStreetMap tiles (with attribution), Leaflet libraries from jsDelivr/cdnjs/unpkg, and Google Fonts.
+- **Script load failure**: if a map script fails to load, the map shows a clear message and a **Reload map** button instead of staying on the loading text.
 
 ---
 
