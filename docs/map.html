@@ -502,7 +502,11 @@
                         const rawAddress = typeof content === "string" ? content : content.textContent;
                         const address = rawAddress && rawAddress.replace(/^(\d+[A-Za-z]?),\s+/, "$1 ");
                         if (address) {
-                            if (address !== rawAddress) event.popup.setContent(address);
+                            if (address !== rawAddress) {
+                                const addressNode = document.createElement("span");
+                                addressNode.textContent = address;
+                                event.popup.setContent(addressNode);
+                            }
                             window.dispatchEvent(new CustomEvent("map-address-selected", {
                                 detail: {
                                     address,

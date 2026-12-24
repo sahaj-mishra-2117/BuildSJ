@@ -261,6 +261,9 @@ function closePopup() {
   accountBtn?.focus();
 }
 
+accountBtn?.addEventListener("click", openPopup);
+accountCloseBtn?.addEventListener("click", closePopup);
+
 popup?.addEventListener("click", event => {
   if (event.target === popup) closePopup();
 });

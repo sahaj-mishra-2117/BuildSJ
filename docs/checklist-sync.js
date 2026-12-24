@@ -598,7 +598,7 @@ if (completedBefore !== completedAfter) {
             submitStatus.textContent = `Your checklist is ${percentage}% complete and saved.`;
 
             if (percentage === 100) {
-                submitStatus.textContent = "All 19 items are checked. Give your supplies and plan one last look.";
+                submitStatus.textContent = `All ${checkboxes.length} items are checked. Give your supplies and plan one last look.`;
                 showCongratulations();
             }
 

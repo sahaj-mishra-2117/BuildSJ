@@ -81,8 +81,7 @@
                         aria-haspopup="dialog"
                         aria-controls="popup"
                         aria-expanded="false"
-                        hidden
-                        onclick="openPopup()">
+                        hidden>
                     Account <span id="account-button-avatar" class="account-button-avatar" aria-hidden="true">B</span>
                 </button>
             </div>
@@ -135,7 +134,7 @@
             </div>
             <div class="account-popup-actions">
                 <button type="button" id="logout-btn" class="account-logout">Sign out</button>
-                <button type="button" id="account-close" class="account-close" onclick="closePopup()">Done</button>
+                <button type="button" id="account-close" class="account-close">Done</button>
             </div>
             <p id="account-status" class="account-status" role="status" aria-live="polite"></p>
         </div>
@@ -550,17 +549,7 @@
 
     <script>
 
-        if (typeof window.openPopup !== "function") {
-            window.openPopup = function () {
-                document.getElementById("popup").style.display = "flex";
-            };
-        }
 
-        if (typeof window.closePopup !== "function") {
-            window.closePopup = function () {
-                document.getElementById("popup").style.display = "none";
-            };
-        }
 
     </script>
 <script src="mobile-menu.js" defer></script>
