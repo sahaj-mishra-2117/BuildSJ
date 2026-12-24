@@ -92,7 +92,7 @@ The root URL `/` rewrites to `docs/home.html` in `vercel.json`. The map page is 
   - `official_neighborhood_zones.geojson` — 70 neighborhood-area outlines from the official District 10 Google My Map. These are reference outlines; progress shading applies only to the 48 tracked areas.
   - `response_zones_d10.geojson` — 10 proposed emergency response zones, with meeting-spot info in `map.py` (`RESPONSE_ZONE_MEETINGS`).
   - `response_zone_neighborhoods.json` — maps neighborhood names to response zone numbers.
-- **Privacy policy**: `docs/privacy.html` lists what is collected, the services used (Supabase, Google, Microsoft, Cloudflare Turnstile, Vercel, Google Fonts, OpenStreetMap, image/code CDNs), browser storage, children's rules, and contact details. `privacy.md` is an older working draft; the published page is `docs/privacy.html`.
+- **Privacy policy**: `docs/privacy.html` lists what is collected, the services used (Supabase, Google, Microsoft, Cloudflare Turnstile, Vercel, Google Fonts, OpenStreetMap, image/code CDNs), browser storage, children's rules, and contact details.
 - **Contact**: `buildsj2026@gmail.com`.
 
 ---
@@ -275,7 +275,6 @@ After changing hazard zone or neighborhood boundaries, rebuild the address index
 ```text
 .
 ├── README.md
-├── privacy.md                  # Older privacy policy draft; published page is docs/privacy.html
 ├── vercel.json                 # Rewrites and security headers
 ├── map.py                      # Builds docs/map.html
 ├── fetch_address.py            # Downloads raw OSM address data into data/
