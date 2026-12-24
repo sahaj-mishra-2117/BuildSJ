@@ -16,7 +16,7 @@ const popup = document.getElementById("popup");
 const accountCloseBtn = document.getElementById("account-close");
 let accountDetailsRequest = 0;
 let signedInUserId = null;
-const ADDRESS_STORAGE_KEY = "checklist-address";
+const ACCOUNT_ADDRESS_STORAGE_KEY = "checklist-address";
 const LEGACY_HOME_MARKER_KEY = "buildSJ.localHouseMarker";
 const HOME_MARKER_PREFIX = "buildSJ.localHouseMarker:";
 const AVATAR_BUCKET = "avatars";
@@ -28,7 +28,7 @@ const AVATAR_TYPES = {
 };
 function readStoredAddress() {
   try {
-    return localStorage.getItem(ADDRESS_STORAGE_KEY) || "";
+    return localStorage.getItem(ACCOUNT_ADDRESS_STORAGE_KEY) || "";
   } catch (error) {
     return "";
   }
@@ -36,7 +36,7 @@ function readStoredAddress() {
 
 function clearSavedLocationData(userId) {
   try {
-    localStorage.removeItem(ADDRESS_STORAGE_KEY);
+    localStorage.removeItem(ACCOUNT_ADDRESS_STORAGE_KEY);
   } catch (error) {
     console.warn("Could not clear the saved address:", error.message || error);
   }
