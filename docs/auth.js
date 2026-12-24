@@ -2,6 +2,8 @@
 const emailEl = document.getElementById('email');
 const passwordEl = document.getElementById('password');
 const messageEl = document.getElementById('message');
+const consentEl = document.getElementById('age-consent');
+const consentMessage = 'Confirm that you are 13 or older and have permission if you are under 18.';
 const invalidPasswordShakeClass = 'invalid-password-shake';
 const captchaSelector = '#auth-captcha';
 const query = new URLSearchParams(window.location.search);
@@ -24,6 +26,13 @@ function shakeInvalidPassword() {
   passwordEl.classList.add(invalidPasswordShakeClass);
 }
 
+function hasRequiredConsent() {
+  if (!consentEl || consentEl.checked) return true;
+  messageEl.textContent = consentMessage;
+  consentEl.focus();
+  return false;
+}
+
 // If the user is already logged in, skip the login page
 supabaseClient.auth.getSession().then(({ data: { session } }) => {
   if (session) window.location.href = returnUrl;
@@ -39,6 +48,8 @@ document.getElementById('email-form').addEventListener('submit', async (e) => {
     messageEl.textContent = 'Add your email and choose a password with at least 8 characters.';
     return;
   }
+
+  if (isSignup && !hasRequiredConsent()) return;
 
   const captchaToken = window.turnstile?.getResponse(captchaSelector);
   if (!captchaToken) {
@@ -82,6 +93,7 @@ document.getElementById('email-form').addEventListener('submit', async (e) => {
 // Continue with Google
 document.getElementById('google-btn')?.addEventListener('click', async () => {
   messageEl.textContent = '';
+  if (!hasRequiredConsent()) return;
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: 'google',
     options: {
@@ -94,6 +106,7 @@ document.getElementById('google-btn')?.addEventListener('click', async () => {
 // Continue with Microsoft
 document.getElementById('microsoft-btn')?.addEventListener('click', async () => {
   messageEl.textContent = '';
+  if (!hasRequiredConsent()) return;
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: 'azure',
     options: {

@@ -10,7 +10,7 @@
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="theme.css?v=5" />
-  <link rel="stylesheet" href="login.css?v=3" />
+  <link rel="stylesheet" href="login.css?v=4" />
 </head>
 
 <body>
@@ -50,6 +50,19 @@
             autocomplete="new-password"
             required
           />
+        </div>
+        <div class="auth-field auth-consent">
+          <label class="auth-consent-label" for="age-consent">
+            <input
+              type="checkbox"
+              id="age-consent"
+              name="age-consent"
+              class="auth-consent-checkbox"
+              autocomplete="off"
+              aria-required="true"
+            />
+            <span>I am 13 or older. If I am under 18, I have a parent or guardian's permission.</span>
+          </label>
         </div>
         <div id="auth-captcha" class="cf-turnstile" data-sitekey="0x4AAAAAAG7OmD6pBGx5ur9B"></div>
         <button type="submit">Create account</button>
@@ -104,7 +117,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-client.js"></script>
-  <script src="auth.js"></script>
+  <script src="auth.js?v=2"></script>
   <script src="mobile-menu.js" defer></script>
 </body>
 </html>
