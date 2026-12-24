@@ -298,6 +298,10 @@ width: 100%;
     gap: 12px;
 }
 
+.hero-actions [data-cta-pending] {
+    visibility: hidden;
+}
+
 /* Both buttons */
 
 .home-page .hero .btn {

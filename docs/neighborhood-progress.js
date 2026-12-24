@@ -52,14 +52,13 @@
         return checklistItemCountPromise;
     }
 
-    function updateProgressCta(panel, context) {
-        const cta = panel.querySelector("[data-neighborhood-cta]");
-        if (!cta) return;
-
-        cta.textContent = context.checklistComplete
-            ? "Review your Checklist"
-            : "Start your Checklist";
-        cta.removeAttribute("data-cta-pending");
+    function updateChecklistCtas(context) {
+        document.querySelectorAll("[data-checklist-cta]").forEach(cta => {
+            cta.textContent = context.checklistComplete
+                ? "Review your Checklist"
+                : "Start your Checklist";
+            cta.removeAttribute("data-cta-pending");
+        });
     }
 
     function formatPeople(count) {
@@ -606,7 +605,7 @@
 
     async function refresh() {
         const context = await loadCurrentProfileContext();
-        panels.forEach(panel => updateProgressCta(panel, context));
+        updateChecklistCtas(context);
 
         try {
             const { data, error } = await supabaseClient.rpc(

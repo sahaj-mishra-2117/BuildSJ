@@ -23,7 +23,7 @@
           href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap">
 
     <link rel="stylesheet" href="theme.css?v=6">
-    <link rel="stylesheet" href="home.css?v=21">
+    <link rel="stylesheet" href="home.css?v=22">
     <link rel="stylesheet" href="neighborhood-progress.css?v=19">
 
 </head>
@@ -278,7 +278,9 @@
             <div class="hero-actions">
 
                 <a href="checklist.html"
-                   class="btn btn-primary">
+                   class="btn btn-primary"
+                   data-checklist-cta
+                   data-cta-pending>
                     Start your Checklist
                 </a>
 
@@ -299,7 +301,7 @@
                 <p>
                     Complete all 19 items to count toward our neighborhood.
                 </p>
-                <a class="neighborhood-count-cta" data-neighborhood-cta data-cta-pending href="checklist.html#checklist">
+                <a class="neighborhood-count-cta" data-checklist-cta data-cta-pending href="checklist.html#checklist">
                     Start your Checklist
                 </a>
             </div>
@@ -398,7 +400,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script src="supabase-client.js"></script>
-    <script src="neighborhood-progress.js?v=20"></script>
+    <script src="neighborhood-progress.js?v=21"></script>
 
     <script src="address-lookup.js?v=2"></script>
     <script src="address-storage.js?v=2"></script>
