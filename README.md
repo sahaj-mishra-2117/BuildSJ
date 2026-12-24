@@ -67,8 +67,8 @@ The root URL `/` rewrites to `docs/home.html` in `vercel.json`. The map page is 
   - Signed in: answers save to the account and load on any device.
   - Not signed in: answers stay in the browser in localStorage and move to the account on the first sign-in on that browser.
   - Legacy local checklist keys (`buildSJ.checklist.<itemId>`) are migrated and removed after sign-in.
-- **Address**: the street address stays in the browser (`localStorage` key `checklist-address`). If the user is signed in, the site saves only the looked-up `neighborhood` and `fire_zone` to the profile. The address itself is not sent to Supabase.
-- **Home marker**: signed-in users get a "Save this as your home?" dialog after choosing an address on the map (from the search results, a marker popup, or the Quick address picker). The marker coordinates stay in this browser under `buildSJ.localHouseMarker:<userId>`. The hazard zone for the marker is saved to the profile.
+- **Address**: the street address stays in the browser (`localStorage` key `checklist-address`). If the user is signed in, the site saves only the looked-up `neighborhood` and `fire_zone` to the profile. The address itself is not sent to Supabase. Signing out clears the saved address from this browser.
+- **Home marker**: signed-in users get a "Save this as your home?" dialog after choosing an address on the map (from the search results, a marker popup, or the Quick address picker). The marker coordinates stay in this browser under `buildSJ.localHouseMarker:<userId>`. The hazard zone for the marker is saved to the profile. Signing out clears the marker for that account from this browser.
 - **Profile picture**: the account menu can upload a PNG, JPEG, or WebP image up to 5 MB to the public `avatars` bucket in Supabase Storage. The URL and object path are stored in the user's Auth metadata (`avatar_url`, `avatar_path`). Upload, replace, and delete are limited to the user's own folder.
 - **Account menu**: shows the profile picture, saved address (from this browser), home marker status (from this browser), and account email. It also has Sign out and closes on Escape or backdrop click.
 - **Neighborhood totals**: public aggregate data comes from two count-only functions:
@@ -334,10 +334,10 @@ The site does not set its own cookies. It uses browser localStorage for device-o
 
 | Key | What it stores |
 | --- | --- |
-| `checklist-address` | The address the user picked or typed in the checklist address field (this browser only). Also shown in the account menu. |
+| `checklist-address` | The address the user picked or typed in the checklist address field (this browser only). Also shown in the account menu. Cleared on sign-out. |
 | `buildSJ.checklist.<itemId>` | Legacy local checklist answers before sign-in (removed after migration to the account). |
 | `buildSJ.checklist.migrated.<userId>` | Temporary marker used while migrating local answers into an account. |
-| `buildSJ.localHouseMarker:<userId>` | Saved home marker coordinates for the signed-in account (this browser only). |
+| `buildSJ.localHouseMarker:<userId>` | Saved home marker coordinates for the signed-in account (this browser only). Cleared on sign-out. |
 | `buildSJ.quickAddressPicker` | Quick address picker mode: `"on"` (run on map taps), `"off"` (never run), or absent (ask each time). |
 
 `buildSJ.localHouseMarker` (without a user ID) is an old unassigned key that the map removes on load.

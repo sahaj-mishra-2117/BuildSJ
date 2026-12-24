@@ -15,6 +15,10 @@ const accountStatus = document.getElementById("account-status");
 const popup = document.getElementById("popup");
 const accountCloseBtn = document.getElementById("account-close");
 let accountDetailsRequest = 0;
+let signedInUserId = null;
+const ADDRESS_STORAGE_KEY = "checklist-address";
+const LEGACY_HOME_MARKER_KEY = "buildSJ.localHouseMarker";
+const HOME_MARKER_PREFIX = "buildSJ.localHouseMarker:";
 const AVATAR_BUCKET = "avatars";
 const MAX_AVATAR_SIZE = 5 * 1024 * 1024;
 const AVATAR_TYPES = {
@@ -24,9 +28,23 @@ const AVATAR_TYPES = {
 };
 function readStoredAddress() {
   try {
-    return localStorage.getItem("checklist-address") || "";
+    return localStorage.getItem(ADDRESS_STORAGE_KEY) || "";
   } catch (error) {
     return "";
+  }
+}
+
+function clearSavedLocationData(userId) {
+  try {
+    localStorage.removeItem(ADDRESS_STORAGE_KEY);
+  } catch (error) {
+    console.warn("Could not clear the saved address:", error.message || error);
+  }
+  try {
+    localStorage.removeItem(LEGACY_HOME_MARKER_KEY);
+    if (userId) localStorage.removeItem(`${HOME_MARKER_PREFIX}${userId}`);
+  } catch (error) {
+    console.warn("Could not clear the saved home marker:", error.message || error);
   }
 }
 
@@ -227,11 +245,18 @@ supabaseClient.auth.getSession().then(({ data: { session }, error }) => {
     console.error("Could not load the signed-in account:", error.message || error);
     return;
   }
+  signedInUserId = session?.user?.id || null;
   updateButtons(session);
   updateAccountDetails(session);
 });
 
-supabaseClient.auth.onAuthStateChange((_event, session) => {
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT") {
+    clearSavedLocationData(signedInUserId);
+    signedInUserId = null;
+  } else if (session?.user?.id) {
+    signedInUserId = session.user.id;
+  }
   updateButtons(session);
   window.setTimeout(() => updateAccountDetails(session), 0);
 });
@@ -241,8 +266,11 @@ logoutBtn?.addEventListener("click", async () => {
   if (accountStatus) accountStatus.textContent = "";
 
   try {
+    const { data: sessionData } = await supabaseClient.auth.getSession();
+    const userId = sessionData?.session?.user?.id || signedInUserId;
     const { error } = await supabaseClient.auth.signOut();
     if (error) throw error;
+    clearSavedLocationData(userId);
     window.location.href = "home.html";
   } catch (error) {
     console.error("Could not sign out:", error.message || error);
