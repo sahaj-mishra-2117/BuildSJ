@@ -8,6 +8,7 @@
   let editedByUser = false;
   let searchTimer = null;
   let lookupPromise = null;
+  let savingAddress = false;
   const LOADING_MESSAGE = "Loading address lookup…";
 
   /* The lookup runs against addresses.json in this folder, not a remote
@@ -230,11 +231,21 @@
     }
   });
 
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", async event => {
     event.preventDefault();
     window.clearTimeout(searchTimer);
     closeSuggestions();
-    saveAddress(input.value);
+    if (savingAddress) return;
+
+    savingAddress = true;
+    const submitButton = form.querySelector('button[type="submit"]');
+    if (submitButton) submitButton.disabled = true;
+    try {
+      await saveAddress(input.value);
+    } finally {
+      savingAddress = false;
+      if (submitButton) submitButton.disabled = false;
+    }
   });
 
   document.addEventListener("click", event => {
