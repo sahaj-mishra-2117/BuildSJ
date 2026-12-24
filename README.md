@@ -369,7 +369,6 @@ The site does not set its own cookies. It uses browser localStorage for device-o
 - The site is static; there is no server-side rendering and no application server. All writes go directly to Supabase from the browser using the signed-in user's session and RLS.
 - The street address and home marker are stored only in the browser. Clearing browser data removes them. The account menu cannot restore them on another device.
 - There is no delete-account button. Account deletion and data requests go through `buildsj2026@gmail.com`.
-- The privacy policy notes that Supabase backup retention still needs confirmation.
 - Address data is a snapshot from OpenStreetMap and may miss new addresses or include stale ones.
 - Neighborhood totals and averages are shown only when the minimum count threshold is met, so small neighborhoods may not appear.
 - The map embeds `map.html` in an iframe, so local map styling and scripts cache-bust with the versions in `map.py` and the page files.
