@@ -203,11 +203,14 @@ function closeCongratulations() {
 
     popup.hidden = true;
     const submitButton = document.getElementById("submit-checklist");
-    if (previousFocus && !previousFocus.disabled) {
-        previousFocus.focus();
-    } else {
-        submitButton?.focus();
-    }
+    const target = previousFocus &&
+        previousFocus !== document.body &&
+        previousFocus.isConnected &&
+        !previousFocus.disabled
+        ? previousFocus
+        : submitButton;
+    if (target && !target.disabled) target.focus();
+    previousFocus = null;
 }
 
 document.addEventListener("keydown", event => {
