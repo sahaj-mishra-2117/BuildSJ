@@ -29,7 +29,7 @@ supabaseClient.auth.getSession().then(({ data: { session } }) => {
   if (session) window.location.href = returnUrl;
 });
 
-// Email sign-up and login (protected by Turnstile)
+// Email sign-up and login (sends the Turnstile token; Supabase Auth must verify it)
 document.getElementById('email-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   messageEl.textContent = '';

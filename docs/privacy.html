@@ -37,7 +37,7 @@ mark{background:#ffe9a8;color:#3b2a2c}
 <li><strong>Account details:</strong> your email address and, if you sign in with Google or Microsoft, the basic profile information they share with us, such as your name.</li>
 <li><strong>Neighborhood:</strong> the neighborhood linked to your account.</li>
 <li><strong>Checklist progress:</strong> which items you have completed. If you are not signed in, this is saved only in your browser.</li>
-<li><strong>Address (optional):</strong> it is saved only on your device. We do not store it in our database. <mark>[If the address is sent to a map or lookup service, name it here.]</mark></li>
+<li><strong>Address (optional):</strong> it is saved only on your device. We do not store it in our database, and the address lookup runs in your browser from a file on this site. Only your neighborhood and hazard zone are saved to your account.</li>
 <li><strong>Security and technical data:</strong> our captcha and hosting providers may process information such as your IP address and browser type to block abuse and run the site.</li>
 </ul>
 
@@ -50,9 +50,9 @@ mark{background:#ffe9a8;color:#3b2a2c}
 <li>Supabase (accounts and database)</li>
 <li>Google or Microsoft (if you choose them to sign in)</li>
 <li>Vercel (hosting)</li>
-<li><mark>[Captcha provider]</mark></li>
+<li>Cloudflare Turnstile (captcha)</li>
 <li>Google Fonts (loads the site’s fonts and receives your IP address)</li>
-<li><mark>[Any analytics, map or other outside service, or delete this line]</mark></li>
+<li>OpenStreetMap (map tiles and address map data)</li>
 </ul>
 <p>We may also disclose information if the law requires it.</p>
 
