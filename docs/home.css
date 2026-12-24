@@ -2392,6 +2392,9 @@ html {
 }
 
 .home-page .site-footer .footer-legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--white-78);
     font-family: var(--font-sans);
     font-size: 0.82rem;
@@ -2417,6 +2420,9 @@ html {
 }
 
 .home-page .site-footer .footer-alerts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: #ffffff;
     font-family: var(--font-sans);
     font-size: 0.92rem;
