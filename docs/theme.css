@@ -768,6 +768,13 @@ button.nav-link {
     opacity: 0.65;
 }
 
+.account-avatar-notice {
+    margin: 0 0 14px;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
 .account-popup-heading h2 {
     margin: 0;
     color: var(--brand-950);
@@ -1369,6 +1376,10 @@ button.nav-link {
 }
 
 @media (max-width: 700px) {
+    .account-avatar-notice {
+        font-size: 1rem;
+    }
+
     .account-avatar-upload {
         display: inline-flex;
         align-items: center;
