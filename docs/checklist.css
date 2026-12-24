@@ -1766,7 +1766,8 @@ body.checklist-page {
     margin-top: 20px;
 }
 
-.congrats-explore {
+.congrats-explore,
+.congrats-stay {
     background: transparent;
     color: var(--brand-900);
     border: 2px solid var(--brand-900);
@@ -1779,7 +1780,8 @@ body.checklist-page {
     transition: background 0.2s ease, color 0.2s ease;
 }
 
-.congrats-explore:hover {
+.congrats-explore:hover,
+.congrats-stay:hover {
     background: var(--brand-900);
     color: white;
 }

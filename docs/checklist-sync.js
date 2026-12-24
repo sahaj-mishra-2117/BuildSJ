@@ -208,7 +208,6 @@ function closeCongratulations() {
     } else {
         submitButton?.focus();
     }
-     window.location.href = "home.html";
 }
 
 document.addEventListener("keydown", event => {
@@ -239,12 +238,32 @@ document.addEventListener("keydown", event => {
 
     if (event.key === "Escape") closeCongratulations();
     if (event.key === "Tab") {
+        const focusable = Array.from(
+            popup.querySelectorAll(".congrats-actions button:not(:disabled)")
+        );
+        if (!focusable.length) return;
         event.preventDefault();
-        popup.querySelector(".congrats-close").focus();
+        const currentIndex = focusable.indexOf(document.activeElement);
+        const step = event.shiftKey ? -1 : 1;
+        const nextIndex = currentIndex === -1
+            ? 0
+            : (currentIndex + step + focusable.length) % focusable.length;
+        focusable[nextIndex].focus();
     }
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+    const congratsPopup = document.getElementById("congrats-popup");
+    if (congratsPopup) {
+        congratsPopup.querySelector(".congrats-close")?.addEventListener("click", () => {
+            window.location.href = "home.html";
+        });
+        congratsPopup.querySelector(".congrats-explore")?.addEventListener("click", () => {
+            window.location.href = "information.html";
+        });
+        congratsPopup.querySelector(".congrats-stay")?.addEventListener("click", closeCongratulations);
+    }
+
     const checkboxes = Array.from(document.querySelectorAll(".task-item"));
     const legacyItemIdMap = {
         check_item11: "check_item10",
