@@ -382,6 +382,7 @@ body.checklist-page {
 }
 
 .checklist-page .checklist-address-row {
+    position: relative;
     display: flex;
     gap: 8px;
 }
@@ -416,7 +417,6 @@ body.checklist-page {
 
 .checklist-page .checklist-address-suggestions:not([hidden]) {
     position: absolute;
-    top: 72px;
     right: 0;
     left: 0;
     z-index: 20;
@@ -426,6 +426,7 @@ body.checklist-page {
     border: 1px solid var(--line);
     border-radius: var(--radius-control);
     box-shadow: var(--shadow-suggestion);
+    top: calc(100% + 4px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -506,10 +507,6 @@ body.checklist-page {
 
     .checklist-page .checklist-address-row button {
         min-height: 42px;
-    }
-
-    .checklist-page .checklist-address-suggestions:not([hidden]) {
-        top: 124px;
     }
 }
 
