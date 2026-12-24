@@ -85,8 +85,26 @@
   savedAddress = label;
   input.value = label;
 
+  const coordinates = [Number(record.lng), Number(record.lat)];
+  if (Number.isFinite(coordinates[0]) && Number.isFinite(coordinates[1])) {
+    try {
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) throw error;
+      if (data.session && window.profileAddress?.save) {
+        await window.profileAddress.save(data.session, coordinates);
+        status.textContent = "Your address stays on this device. Your neighborhood and hazard zone are saved to your account.";
+      } else {
+        status.textContent = "Your address stays on this device. Sign in to save your neighborhood and hazard zone to your account.";
+      }
+    } catch (error) {
+      console.error("Could not save your neighborhood and hazard zone:", error.message || error);
+      status.textContent = "Your address is saved on this device, but we couldn't save your neighborhood and hazard zone. Please try again.";
+    }
+  } else {
+    status.textContent = "Your address is saved on this device.";
+  }
+
   window.neighborhoodProgress?.refresh();
-  status.textContent = "Your address is saved on this device.";
 }
 
   async function saveAddress(text) {

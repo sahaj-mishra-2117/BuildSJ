@@ -1,7 +1,8 @@
 (() => {
   /* Neighborhood and fire-zone lookups come from the local address index
      (address-lookup.js), which stores both for every address point. That keeps
-     the multi-megabyte boundary files out of the save path entirely. */
+     the multi-megabyte boundary files out of the save path entirely.
+     The street address itself stays in the browser and is never sent here. */
 
   function validCoordinates(coordinates) {
     return Array.isArray(coordinates) &&
@@ -60,21 +61,23 @@
     return fireZone;
   }
 
-  
   async function save(session, coordinates) {
-    const selectors = [["id", session.user.id], ["email", session.user.email]]
-      .filter(([, value]) => value);
-
-    /* Only update the neighborhood when coordinates are available. */
+    const changes = {};
     if (Array.isArray(coordinates)) {
       changes.neighborhood = await findNeighborhood(coordinates);
-      changes.fire_zone = await findFireZone(coordinates);
+      try {
+        changes.fire_zone = await findFireZone(coordinates);
+      } catch (error) {
+        console.warn("Could not look up the fire hazard zone:", error.message || error);
+      }
     }
 
+    const selectors = [["id", session.user.id], ["email", session.user.email]]
+      .filter(([, value]) => value);
     let updateError = null;
 
     for (const [column, value] of selectors) {
-      let query = supabaseClient.from("profiles");
+      let query = supabaseClient.from("profiles").update(changes);
       query = column === "id" ? query.eq(column, value) : query.ilike(column, value);
       const { data, error } = await query.select("id").limit(1);
       if (error) {
@@ -91,11 +94,9 @@
     const newProfile = {
       id: session.user.id,
       email: session.user.email,
-      neighborhood: changes.neighborhood || null,
     };
-    if (Object.prototype.hasOwnProperty.call(changes, "fire_zone")) {
-      newProfile.fire_zone = changes.fire_zone;
-    }
+    if (changes.neighborhood !== undefined) newProfile.neighborhood = changes.neighborhood;
+    if (changes.fire_zone !== undefined) newProfile.fire_zone = changes.fire_zone;
 
     const { error } = await supabaseClient.from("profiles").insert(newProfile);
     if (error) throw error;
@@ -103,5 +104,5 @@
     return { neighborhood: changes.neighborhood || null };
   }
 
-  window.profileAddress = {saveFireZone, neighborhoodFor: findNeighborhood };
+  window.profileAddress = { save, saveFireZone, neighborhoodFor: findNeighborhood };
 })();

@@ -330,11 +330,19 @@
     opacity: 0.82;
 }
 
+.neighborhood-pie-slice:focus {
+    outline: none;
+}
+
 .neighborhood-pie-slice:focus-visible {
     stroke: var(--brand-950);
     stroke-width: 5;
     filter: drop-shadow(0 0 2px var(--surface)) drop-shadow(0 0 3px var(--brand-950));
     outline: none;
+}
+
+.neighborhood-pie-svg:has(.neighborhood-pie-slice:focus-visible) .neighborhood-pie-slice:not(:focus-visible) {
+    stroke: transparent;
 }
 
 .neighborhood-pie-tooltip {
