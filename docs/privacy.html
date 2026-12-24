@@ -19,7 +19,18 @@ a{color:#a8232a;overflow-wrap:anywhere}
 a:focus-visible{outline:3px solid #a8232a;outline-offset:3px}
 header a:focus-visible{outline-color:#fff}
 mark{background:#ffe9a8;color:#3b2a2c}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:0.95rem}
+th,td{padding:10px 8px;text-align:left;vertical-align:top;border-bottom:1px solid #eadfdd;overflow-wrap:anywhere}
+th{color:#3d0a0f;font-weight:700}
 @media (max-width:800px){main{margin:0;border:0;border-radius:0;padding:20px}}
+@media (max-width:600px){
+table,thead,tbody,tr,th,td{display:block}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+tr{padding:10px 0;border-bottom:1px solid #eadfdd}
+th,td{border:0;padding:2px 0}
+td:nth-child(2)::before{content:"Signed in: ";font-weight:700}
+td:nth-child(3)::before{content:"Not signed in: ";font-weight:700}
+}
 @media print{header{display:none}body,main{background:#fff;border:0;margin:0}}
 </style>
 </head>
@@ -33,40 +44,69 @@ mark{background:#ffe9a8;color:#3b2a2c}
 <p>Build SJ is a non-profit, informational website about fire safety for District 10 of San Jose. Questions about privacy can be sent to <a href="mailto:buildsj2026@gmail.com">buildsj2026@gmail.com</a>.</p>
 
 <h2>What we collect</h2>
-<ul>
-<li><strong>Account details:</strong> your email address and, if you sign in with Google or Microsoft, the basic profile information they share with us, such as your name.</li>
-<li><strong>Neighborhood:</strong> the neighborhood linked to your account.</li>
-<li><strong>Checklist progress:</strong> which items you have completed. If you are not signed in, this is saved only in your browser.</li>
-<li><strong>Address (optional):</strong> it is saved only on your device. We do not store it in our database, and the address lookup runs in your browser from a file on this site. Only your neighborhood and hazard zone are saved to your account.</li>
-<li><strong>Security and technical data:</strong> our captcha and hosting providers may process information such as your IP address and browser type to block abuse and run the site.</li>
-</ul>
+<table>
+<thead>
+<tr><th scope="col">What</th><th scope="col">If you are signed in</th><th scope="col">If you are not signed in</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Account details</strong></td>
+<td>Your email address, stored with your account in Supabase. If you sign in with Google or Microsoft, they share your email address and basic account details with us.</td>
+<td>Nothing. You do not have an account.</td>
+</tr>
+<tr>
+<td><strong>Profile picture</strong></td>
+<td>Optional. The picture you upload goes to a public storage bucket in Supabase, so anyone with its link can view it. The picture link is saved with your account.</td>
+<td>Nothing.</td>
+</tr>
+<tr>
+<td><strong>Neighborhood and hazard zone</strong></td>
+<td>Saved to your profile. We find them from the address you pick on this site, using a list stored on this site. Other users see only neighborhood totals, not your name or address.</td>
+<td>Nothing in our database. The site finds your neighborhood and hazard zone in your browser.</td>
+</tr>
+<tr>
+<td><strong>Checklist progress</strong></td>
+<td>Which items you checked, and your progress total, saved to your profile.</td>
+<td>Saved only in your browser. It moves to your account when you sign in on the same browser.</td>
+</tr>
+<tr>
+<td><strong>Address and home marker</strong></td>
+<td>Saved only in your browser. We do not send the street address to our database, and our database blocks new address writes. <mark>[Confirm the cleanup script has been run in Supabase.]</mark> A home marker you save on the map is also kept in your browser. Only its hazard zone is saved to your profile.</td>
+<td>Saved only in your browser.</td>
+</tr>
+</tbody>
+</table>
 
 <h2>How we use it</h2>
-<p>We use this information to sign you in, save your progress, show information for your neighborhood, and keep the site secure. Neighborhood totals are shown on the site without names or addresses.</p>
+<p>We use this information to sign you in, save your progress and profile, and show neighborhood totals and average completion rates. Charts and maps show only neighborhood counts and averages, without names, emails, or addresses. Areas with fewer than <mark>[5]</mark> participating accounts are left out of the charts. <mark>[Confirm the minimum-5 migration is applied in Supabase.]</mark></p>
 
 <h2>Who we share it with</h2>
 <p>We do not sell your information or use it for advertising. These services process it so the site can work:</p>
 <ul>
-<li>Supabase (accounts and database)</li>
-<li>Google or Microsoft (if you choose them to sign in)</li>
+<li>Supabase (accounts, database, and profile pictures)</li>
+<li>Google and Microsoft (only if you choose them to sign in)</li>
+<li>Cloudflare Turnstile (captcha on the email sign-up and login forms)</li>
 <li>Vercel (hosting)</li>
-<li>Cloudflare Turnstile (captcha)</li>
 <li>Google Fonts (loads the site’s fonts and receives your IP address)</li>
-<li>OpenStreetMap (map tiles and address map data)</li>
+<li>OpenStreetMap (map tiles and map data)</li>
+<li>Unsplash, cdn.phototourl.com, jsDelivr, cdnjs, unpkg, jQuery CDN, and BootstrapCDN (load photos and code files, and receive your IP address)</li>
 </ul>
 <p>We may also disclose information if the law requires it.</p>
 
-<h2>Cookies and device storage</h2>
-<p>The site uses cookies or browser storage to keep you signed in and to remember information such as your address and checklist progress. Our sign-in and captcha providers may set their own. Clearing your browser data removes what is saved on your device.</p>
+<h2>Captcha</h2>
+<p>We use Cloudflare Turnstile on the email sign-up and login forms. Turnstile may process your IP address and browser information to check that you are a person. If you sign in with Google or Microsoft, no captcha is shown. <mark>[Confirm the captcha check is on in Supabase Auth.]</mark></p>
+
+<h2>Cookies and browser storage</h2>
+<p>The site itself does not set cookies. It uses browser storage to keep you signed in and to remember your address, home marker, and checklist progress in this browser. Clearing your browser data removes what is saved on your device. Cloudflare Turnstile may set its own cookies or storage.</p>
 
 <h2>Children</h2>
-<p>You must be at least 13 to create an account or submit personal information. Anyone under 18 needs a parent or guardian’s permission to use the site. If we learn that we have collected personal information from a child under 13, we will delete it. A parent or guardian who believes this has happened can email us.</p>
+<p>You must be at least 13 to create an account or submit personal information. Anyone under 18 needs a parent or guardian’s permission to use the site. The sign-up page does not ask for your age. If we learn that we have collected personal information from a child under 13, we will delete it. A parent or guardian who believes this has happened can email us.</p>
 
 <h2>Your choices</h2>
-<p>You can ask to see, correct or delete your account information by emailing <a href="mailto:buildsj2026@gmail.com">buildsj2026@gmail.com</a>. We keep account information until you ask us to delete it.</p>
+<p>You can use the site without an account. You can choose not to add a profile picture or a home marker. To see, correct, or delete your account information, email <a href="mailto:buildsj2026@gmail.com">buildsj2026@gmail.com</a>. The site has no delete-account button. We keep account information until you ask us to delete it. <mark>[Confirm how long backups are kept.]</mark></p>
 
 <h2>Do Not Track</h2>
-<p>The site does not track you across other websites. It does not change its behavior in response to a browser’s Do Not Track signal.</p>
+<p>The site does not track you across other websites and has no analytics. It does not change its behavior in response to a browser’s Do Not Track signal.</p>
 
 <h2>Security</h2>
 <p>We take reasonable steps to protect your information, but no website can promise complete security.</p>
