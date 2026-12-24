@@ -169,6 +169,7 @@ Apply every migration in `supabase/migrations/` in filename order. You can run e
 | `20261221214000_recalculate_checklist_progress_from_answers.sql` | Recalculates progress from `checklist_answers` and updates completion-rate calculations. |
 | `20261223180000_raise_neighborhood_count_threshold.sql` | Requires at least 5 completed checklists per neighborhood in `get_neighborhood_completed_checklist_counts`. |
 | `20261224120000_limit_avatar_listing_to_owner.sql` | Limits listing objects in the public `avatars` bucket to the signed-in owner's folder. Public picture links and replacing a picture still work. |
+| `20261224121000_remove_profile_addresses.sql` | Clears stored profile addresses and blocks signed-in and anonymous users from inserting or updating the `address` column. Keeps `neighborhood` and `fire_zone` writes working. |
 
 After applying migrations, the expected state is:
 
