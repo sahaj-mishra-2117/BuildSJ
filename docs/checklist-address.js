@@ -7,12 +7,33 @@
   let savedAddress = "";
   let editedByUser = false;
   let searchTimer = null;
+  let lookupPromise = null;
+  const LOADING_MESSAGE = "Loading address lookup…";
 
   /* The lookup runs against addresses.json in this folder, not a remote
-     geocoder, so it never waits on the network after the first page load. */
+     geocoder. The file is loaded only when the address field is used. */
   function lookup() {
     if (!window.addressLookup) throw new Error("Address lookup is unavailable.");
     return window.addressLookup;
+  }
+
+  function startLookup() {
+    if (!window.addressLookup) {
+      return Promise.reject(new Error("Address lookup is unavailable."));
+    }
+    if (!lookupPromise) {
+      status.textContent = LOADING_MESSAGE;
+      lookupPromise = window.addressLookup.ready()
+        .then(result => {
+          if (status.textContent === LOADING_MESSAGE) status.textContent = "";
+          return result;
+        })
+        .catch(error => {
+          lookupPromise = null;
+          throw error;
+        });
+    }
+    return lookupPromise;
   }
 
   function closeSuggestions() {
@@ -30,7 +51,6 @@
     const option = document.createElement("button");
     option.type = "button";
     option.className = "checklist-address-option";
-    option.setAttribute("role", "option");
 
     const label = document.createElement("span");
     label.textContent = entry.label;
@@ -113,6 +133,7 @@
 
     status.textContent = "Looking for that address…";
     try {
+      await startLookup();
       const records = await lookup().suggest(query, 1);
       const record = records[0];
       if (!record) {
@@ -150,6 +171,7 @@
 
     searchTimer = window.setTimeout(async () => {
       try {
+        await startLookup();
         const records = await lookup().suggest(query, 5);
         if (input.value.trim() !== query) return;
         renderSuggestions(records);
@@ -163,10 +185,49 @@
 
   input.addEventListener("focus", () => {
     if (!input.value.trim()) renderSuggestions([]);
+    startLookup().catch(error => {
+      console.warn("Could not load the address index:", error.message || error);
+      if (status.textContent === LOADING_MESSAGE) {
+        status.textContent = "We can't load address suggestions right now. Try again in a moment.";
+      }
+    });
   });
 
   input.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeSuggestions();
+    if (event.key === "Escape") {
+      closeSuggestions();
+      return;
+    }
+    if (event.key === "ArrowDown" && !suggestions.hidden) {
+      const firstOption = suggestions.querySelector(".checklist-address-option");
+      if (firstOption) {
+        event.preventDefault();
+        firstOption.focus();
+      }
+    }
+  });
+
+  suggestions.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeSuggestions();
+      input.focus();
+      return;
+    }
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+
+    const options = Array.from(suggestions.querySelectorAll(".checklist-address-option"));
+    const currentIndex = options.indexOf(document.activeElement);
+    if (currentIndex === -1) return;
+
+    event.preventDefault();
+    if (event.key === "ArrowDown") {
+      options[Math.min(options.length - 1, currentIndex + 1)].focus();
+    } else if (currentIndex === 0) {
+      input.focus();
+    } else {
+      options[currentIndex - 1].focus();
+    }
   });
 
   form.addEventListener("submit", event => {
@@ -185,11 +246,4 @@
     status.textContent = "We couldn't load your saved address.";
   });
 
-  if (window.addressLookup) {
-    window.addressLookup.ready().catch(error => {
-      console.warn("Could not preload the address index:", error.message || error);
-    });
-  }
-
-  
 })();
