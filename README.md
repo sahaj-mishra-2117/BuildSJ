@@ -72,8 +72,8 @@ The root URL `/` rewrites to `docs/home.html` in `vercel.json`. The map page is 
 - **Profile picture**: the account menu can upload a PNG, JPEG, or WebP image up to 5 MB to the public `avatars` bucket in Supabase Storage. The URL and object path are stored in the user's Auth metadata (`avatar_url`, `avatar_path`). Upload, replace, and delete are limited to the user's own folder.
 - **Account menu**: shows the profile picture, saved address (from this browser), home marker status (from this browser), and account email. It also has Sign out and closes on Escape or backdrop click.
 - **Neighborhood totals**: public aggregate data comes from two count-only functions:
-  - `get_neighborhood_completed_checklist_counts()` returns neighborhood names and completed checklist counts. A neighborhood appears only when at least 5 accounts have completed all 19 items (`checked_in = true`).
-  - `get_neighborhood_checklist_completion_rates()` returns the average completion percentage for map shading. A neighborhood appears only when at least 5 profiles have a saved neighborhood.
+  - `get_neighborhood_completed_checklist_counts()` returns neighborhood names and completed checklist counts for neighborhoods with at least 5 accounts that have completed all 19 items (`checked_in = true`).
+  - `get_neighborhood_checklist_completion_rates()` returns the average completion percentage for map shading for neighborhoods with at least 5 profiles that have a saved neighborhood.
   - Both functions run with `SECURITY DEFINER` and return only neighborhood names and totals/averages. They do not return profile details.
 - **Charts**: `neighborhood-progress.js` renders a bar list and a pie chart with a Pie/Bar switch. Pie slices have a tooltip, the chart respects `prefers-reduced-motion`, and the chart is replaced by a text message when fewer than 2 completed checklists exist.
 
@@ -176,7 +176,7 @@ After applying migrations, the expected state is:
 - 19 checklist items (`check_item1`–`check_item19`).
 - `checked_in` is true only when all 19 answers are true.
 - `progress_percentage` and `tasks_completed` are calculated from the 19 answers.
-- Completed checklist counts and completion rates are hidden for neighborhoods with fewer than 5 qualifying accounts/profiles.
+- Completed checklist counts use a minimum count of 5 qualifying accounts, and completion rates use a minimum count of 5 profiles with a saved neighborhood.
 - The `avatars` bucket exists with the storage policies.
 
 ### 3. Existing data
@@ -373,5 +373,5 @@ The site does not set its own cookies. It uses browser localStorage for device-o
 - The street address and home marker are stored only in the browser. Clearing browser data removes them. The account menu cannot restore them on another device.
 - There is no delete-account button. Account deletion and data requests go through `buildsj2026@gmail.com`.
 - Address data is a snapshot from OpenStreetMap and may miss new addresses or include stale ones.
-- Neighborhood totals and averages are shown only when the minimum count threshold is met, so small neighborhoods may not appear.
+- Neighborhood totals and averages are calculated by the database count functions described above.
 - The map embeds `map.html` in an iframe, so local map styling and scripts cache-bust with the versions in `map.py` and the page files.
