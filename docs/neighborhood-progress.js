@@ -19,6 +19,49 @@
         return String(value ?? "").trim().replace(/\s+NA$/i, "").trim();
     }
 
+    let checklistItemCountPromise = null;
+
+    function getChecklistItemCount() {
+        if (checklistItemCountPromise) return checklistItemCountPromise;
+
+        const domItems = document.querySelectorAll("#checklist input.task-item").length;
+        if (domItems) {
+            checklistItemCountPromise = Promise.resolve(domItems);
+            return checklistItemCountPromise;
+        }
+
+        checklistItemCountPromise = fetch("checklist.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Checklist page unavailable (${response.status}).`);
+                }
+                return response.text();
+            })
+            .then(html => {
+                const doc = new DOMParser().parseFromString(html, "text/html");
+                const itemCount = doc.querySelectorAll("#checklist input.task-item").length;
+                if (!itemCount) throw new Error("The checklist page has no items.");
+                return itemCount;
+            })
+            .catch(error => {
+                console.warn("Could not count checklist items:", error.message || error);
+                checklistItemCountPromise = null;
+                return 0;
+            });
+
+        return checklistItemCountPromise;
+    }
+
+    function updateProgressCta(panel, context) {
+        const cta = panel.querySelector("[data-neighborhood-cta]");
+        if (!cta) return;
+
+        cta.textContent = context.checklistComplete
+            ? "Review your Checklist"
+            : "Start your Checklist";
+        cta.removeAttribute("data-cta-pending");
+    }
+
     function formatPeople(count) {
         return `${count} ${count === 1 ? "person" : "people"}`;
     }
@@ -28,26 +71,49 @@
             const { data: authData, error: authError } = await supabaseClient.auth.getSession();
             if (authError) throw authError;
             if (!authData.session) {
-                return { available: true, signedIn: false, neighborhood: "", fireZone: "" };
+                return {
+                    available: true,
+                    signedIn: false,
+                    neighborhood: "",
+                    fireZone: "",
+                    checklistComplete: false
+                };
             }
 
             const { data, error } = await supabaseClient
                 .from("profiles")
-                .select("neighborhood, fire_zone")
+                .select("neighborhood, fire_zone, checklist_answers, checked_in")
                 .eq("id", authData.session.user.id)
                 .maybeSingle();
             if (error) throw error;
 
             const fireZone = String(data?.fire_zone ?? "").trim();
+            const answers = data?.checklist_answers;
+            const answerMap = answers && typeof answers === "object" && !Array.isArray(answers)
+                ? answers
+                : {};
+            const completedAnswers = Object.keys(answerMap).filter(key =>
+                /^check_item\d+$/.test(key) && answerMap[key] === true
+            ).length;
+            const itemCount = await getChecklistItemCount();
+            const checklistComplete = data?.checked_in === true ||
+                (itemCount > 0 && completedAnswers >= itemCount);
             return {
                 available: true,
                 signedIn: true,
                 neighborhood: cleanNeighborhood(data?.neighborhood),
-                fireZone: knownFireZones.has(fireZone) ? fireZone : ""
+                fireZone: knownFireZones.has(fireZone) ? fireZone : "",
+                checklistComplete
             };
         } catch (error) {
             console.error("Could not load your saved neighborhood and fire-hazard category:", error.message || error);
-            return { available: false, signedIn: false, neighborhood: "", fireZone: "" };
+            return {
+                available: false,
+                signedIn: false,
+                neighborhood: "",
+                fireZone: "",
+                checklistComplete: false
+            };
         }
     }
 
@@ -540,6 +606,7 @@
 
     async function refresh() {
         const context = await loadCurrentProfileContext();
+        panels.forEach(panel => updateProgressCta(panel, context));
 
         try {
             const { data, error } = await supabaseClient.rpc(

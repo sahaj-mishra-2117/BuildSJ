@@ -79,6 +79,10 @@
     text-decoration: none;
 }
 
+.neighborhood-count-cta[data-cta-pending] {
+    visibility: hidden;
+}
+
 .neighborhood-count-cta:hover {
     background: var(--brand-900);
     border-color: var(--brand-900);
