@@ -561,6 +561,35 @@ html {
   background: var(--brand-50);
 }
 
+.buildsj-address-picker-title {
+  margin: 4px 8px 2px;
+  color: var(--brand-800);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.buildsj-address-picker-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 14px 0 0;
+  color: var(--ink-soft);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.buildsj-address-picker-remember input {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
 .buildsj-address-suggestion-note {
   margin: 4px 8px 8px;
   color: var(--muted);
@@ -813,7 +842,7 @@ html {
 }
 
 .buildsj-home-confirmation-actions button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);

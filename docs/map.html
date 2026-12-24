@@ -6,7 +6,7 @@
     <title>Emergency Map | Build SJ</title>
     <link rel="icon" type="image/webp" href="logo.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap"/>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js"></script><script src="address-storage.js"></script><script src="map-address.js?v=3"></script><script src="local-house-marker.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js"></script><script src="address-storage.js"></script><script src="map-address.js?v=4"></script><script src="local-house-marker.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -55,7 +55,7 @@
 
     <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css"/>
-    <link rel="stylesheet" href="website.css?v=22"/>
+    <link rel="stylesheet" href="website.css?v=24"/>
 
                     <style>
                         .foliumtooltip {
@@ -519,18 +519,15 @@
                     });
                     map_d356ebf8b2640ba00d2fc817227c78ee.on("click", function(event) {
                         const target = event.originalEvent && event.originalEvent.target;
-                        if (target instanceof Element && target.closest(".leaflet-marker-icon")) return;
+                        if (target instanceof Element && (
+                            target.closest(".leaflet-marker-icon") ||
+                            target.closest(".leaflet-control")
+                        )) return;
 
-                        /* Offer nearby street choices when address points overlap. */
-                        window.addressLookup.nearestCandidates(event.latlng.lat, event.latlng.lng, 250)
-                            .then(function(candidates) {
-                                window.dispatchEvent(new CustomEvent("map-address-candidates", {
-                                    detail: { candidates }
-                                }));
-                            })
-                            .catch(function(error) {
-                                console.error("Could not look up the clicked map address:", error.message || error);
-                            });
+                        /* Quick address picker: ask, then offer the nearest house choices. */
+                        window.dispatchEvent(new CustomEvent("map-address-pick-request", {
+                            detail: { lat: event.latlng.lat, lng: event.latlng.lng }
+                        }));
                     });
                     window.initLocalHouseMarker(map_d356ebf8b2640ba00d2fc817227c78ee);
                 });
