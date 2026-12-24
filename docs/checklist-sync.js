@@ -292,14 +292,36 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!checkboxes.length || !submitButton || !progressBar || !progressText || !submitStatus) return;
 
     const legacyStorageKey = checkbox => `buildSJ.checklist.${checkbox.id}`;
+    function readStorage(key) {
+        try {
+            return localStorage.getItem(key);
+        } catch (error) {
+            return null;
+        }
+    }
+    function writeStorage(key, value) {
+        try {
+            localStorage.setItem(key, value);
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
+    function removeStorage(key) {
+        try {
+            localStorage.removeItem(key);
+        } catch (error) {
+            // Browser storage is blocked; nothing to clear.
+        }
+    }
     function getLegacyLocalAnswer(checkbox) {
-        const currentValue = localStorage.getItem(legacyStorageKey(checkbox));
+        const currentValue = readStorage(legacyStorageKey(checkbox));
         if (currentValue === "true" || currentValue === "false") return currentValue;
 
         const oldItemId = Object.entries(legacyItemIdMap)
             .find(([, newItemId]) => newItemId === checkbox.id)?.[0];
         return oldItemId
-            ? localStorage.getItem(`buildSJ.checklist.${oldItemId}`)
+            ? readStorage(`buildSJ.checklist.${oldItemId}`)
             : null;
     }
     signInPrompt?.querySelector(".checklist-signin-dismiss")
@@ -450,7 +472,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const hasLegacyTotalOnlyProgress = Number(data?.tasks_completed || 0) > savedCheckedCount;
 
         const migrationKey = `buildSJ.checklist.migrated.${session.user.id}`;
-        const migrationInProgress = localStorage.getItem(migrationKey) === "true";
+        const migrationInProgress = readStorage(migrationKey) === "true";
         const legacyAnswers = checkboxes
             .map(checkbox => ({
                 checkbox,
@@ -471,7 +493,7 @@ document.addEventListener("DOMContentLoaded", () => {
             legacyAnswers.length
         ) {
             importedLegacyAnswers = true;
-            localStorage.setItem(migrationKey, "true");
+            writeStorage(migrationKey, "true");
 
             for (const answer of legacyAnswers) {
                 if (
@@ -488,14 +510,14 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             legacyAnswers.forEach(answer => {
-                localStorage.removeItem(legacyStorageKey(answer.checkbox));
+                removeStorage(legacyStorageKey(answer.checkbox));
                 const oldItemId = Object.entries(legacyItemIdMap)
                     .find(([, newItemId]) => newItemId === answer.checkbox.id)?.[0];
                 if (oldItemId) {
-                    localStorage.removeItem(`buildSJ.checklist.${oldItemId}`);
+                    removeStorage(`buildSJ.checklist.${oldItemId}`);
                 }
             });
-            localStorage.removeItem(migrationKey);
+            removeStorage(migrationKey);
             submitStatus.textContent = "Your checklist is saved to your account.";
         }
 
@@ -558,18 +580,23 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (error) throw error;
 
                     if (!data.session) {
-                        localStorage.setItem(legacyStorageKey(checkbox), String(requestedValue));
+                        const savedLocally = writeStorage(
+                            legacyStorageKey(checkbox),
+                            String(requestedValue)
+                        );
                         const oldItemId = Object.entries(legacyItemIdMap)
                             .find(([, newItemId]) => newItemId === checkbox.id)?.[0];
                         if (oldItemId) {
-                            localStorage.removeItem(`buildSJ.checklist.${oldItemId}`);
+                            removeStorage(`buildSJ.checklist.${oldItemId}`);
                         }
                         savedChecked = requestedValue;
                         updateProgress();
                         const completedAfter = getProgressState().checkedCount === checkboxes.length;
-                        submitStatus.textContent = completedAfter
-                            ? "Your checklist is complete in this browser. Sign in to save it to your account."
-                            : "Your checklist is saved in this browser. Sign in to save it to your account.";
+                        submitStatus.textContent = !savedLocally
+                            ? "Your checklist changed, but this browser is blocking storage, so it won't be kept after you reload."
+                            : completedAfter
+                                ? "Your checklist is complete in this browser. Sign in to save it to your account."
+                                : "Your checklist is saved in this browser. Sign in to save it to your account.";
                         if (completedAfter) showChecklistSignInPrompt(checkbox);
                         return;
                     }

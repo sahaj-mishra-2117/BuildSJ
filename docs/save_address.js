@@ -12,7 +12,11 @@ function saveAddressToLocalStorage(address) {
 }
 
 function loadAddressFromLocalStorage() {
-  return localStorage.getItem(ADDRESS_STORAGE_KEY) || "";
+  try {
+    return localStorage.getItem(ADDRESS_STORAGE_KEY) || "";
+  } catch (error) {
+    return "";
+  }
 }
 
 window.saveAddressLocally = saveAddressToLocalStorage;

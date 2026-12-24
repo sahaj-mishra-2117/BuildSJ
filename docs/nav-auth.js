@@ -22,7 +22,15 @@ const AVATAR_TYPES = {
   "image/png": "png",
   "image/webp": "webp",
 };
-const address = localStorage.getItem("checklist-address") || "";
+function readStoredAddress() {
+  try {
+    return localStorage.getItem("checklist-address") || "";
+  } catch (error) {
+    return "";
+  }
+}
+
+const address = readStoredAddress();
 accountAddress.textContent = address || "You haven't saved an address yet.";
 
 function updateAvatar(element, initial, avatarUrl) {
@@ -188,7 +196,7 @@ async function updateAccountDetails(session) {
     return;
   }
 
-  const address = localStorage.getItem("checklist-address") || "";
+  const address = readStoredAddress();
 
   if (request !== accountDetailsRequest) return;
 
