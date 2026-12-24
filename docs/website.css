@@ -426,6 +426,34 @@ html {
   .leaflet-overlay-pane path.leaflet-interactive {
     transition: fill 0.35s ease, fill-opacity 0.35s ease;
   }
+
+  .leaflet-popup-content-wrapper {
+    animation: map-popup-in 140ms cubic-bezier(0.4, 1, 0.6, 1);
+  }
+
+  .map-top-panel:not([hidden]) {
+    animation: map-panel-in 140ms cubic-bezier(0.4, 1, 0.6, 1);
+  }
+
+  @keyframes map-popup-in {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes map-panel-in {
+    from {
+      opacity: 0.6;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 
 /* =========================================================

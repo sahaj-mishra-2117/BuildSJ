@@ -626,6 +626,15 @@ if (completedBefore !== completedAfter) {
 
         nextCheckbox.focus({ preventScroll: true });
         nextCheckbox.scrollIntoView({ block: "center", behavior: "smooth" });
+        const targetItem = nextCheckbox.closest(".checklist-item");
+        if (targetItem) {
+            targetItem.classList.remove("is-jump-target");
+            void targetItem.offsetWidth;
+            targetItem.classList.add("is-jump-target");
+            targetItem.addEventListener("animationend", () => {
+                targetItem.classList.remove("is-jump-target");
+            }, { once: true });
+        }
     });
 
     initializeChecklistTabs();
