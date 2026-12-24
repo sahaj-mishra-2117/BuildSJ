@@ -411,6 +411,20 @@ document.addEventListener("DOMContentLoaded", () => {
         if (error) throw error;
     }
 
+    async function fetchSavedAnswers(session) {
+        const { data, error } = await supabaseClient
+            .from("profiles")
+            .select("checklist_answers")
+            .eq("id", session.user.id)
+            .maybeSingle();
+        if (error) throw error;
+
+        const stored = data?.checklist_answers;
+        return stored && typeof stored === "object" && !Array.isArray(stored)
+            ? stored
+            : {};
+    }
+
     async function loadAnswers(session) {
         const { data, error } = await supabaseClient
             .from("profiles")
@@ -537,6 +551,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const requestedValue = checkbox.checked;
                 const previousCount = getProgressState().checkedCount + (savedChecked ? 1 : -1);
                 checkbox.disabled = true;
+                submitButton.disabled = true;
 
                 try {
                     const { data, error } = await supabaseClient.auth.getSession();
@@ -583,6 +598,7 @@ if (completedBefore !== completedAfter) {
                     submitStatus.textContent = "We couldn't sync that change. Please try again.";
                 } finally {
                     checkbox.disabled = false;
+                    submitButton.disabled = false;
                 }
             });
         });
@@ -608,13 +624,14 @@ if (completedBefore !== completedAfter) {
                 return;
             }
 
-            const answers = checkboxes.map(checkbox => ({
-                checkbox,
-                checked: checkbox.checked
-            }));
-            await Promise.all(answers.map(answer =>
-                saveAnswer(answer.checkbox, answer.checked)
-            ));
+            // Each change is saved right away. Reload the saved answers instead
+            // of writing this tab's copy, which could overwrite changes from
+            // another tab or device.
+            const savedAnswers = await fetchSavedAnswers(data.session);
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = savedAnswers[checkbox.id] === true;
+            });
+            updateProgress();
 
             const { percentage } = getProgressState();
             submitStatus.textContent = `Your checklist is ${percentage}% complete and saved.`;
