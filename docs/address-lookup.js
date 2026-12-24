@@ -520,10 +520,43 @@
     });
   }
 
+  function closeDirectResults() {
+    const panel = document.querySelector("[data-buildsj-direct-results]");
+    if (!panel || panel.hidden) return false;
+    panel.hidden = true;
+    panel.replaceChildren();
+    return true;
+  }
+
   document.addEventListener("input", event => {
     if (!event.target.matches(".leaflet-control-geocoder input")) return;
     clearTimeout(directSearchTimer);
     directSearchTimer = setTimeout(() => showDirectResults(event.target), 50);
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    if (closeDirectResults()) {
+      const input = document.querySelector(".leaflet-control-geocoder input");
+      if (input) input.focus();
+    }
+  });
+
+  document.addEventListener("pointerdown", event => {
+    const control = document.querySelector(".leaflet-control-geocoder");
+    if (control && control.contains(event.target)) return;
+    closeDirectResults();
+  });
+
+  document.addEventListener("click", event => {
+    const icon = event.target.closest(".leaflet-control-geocoder-icon");
+    if (!icon) return;
+    const control = icon.closest(".leaflet-control-geocoder");
+    const panel = control && control.querySelector("[data-buildsj-direct-results]");
+    if (panel) {
+      panel.hidden = true;
+      panel.replaceChildren();
+    }
   });
 
   /* Let the map's search box use the same index instead of a remote geocoder. */
