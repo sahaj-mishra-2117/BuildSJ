@@ -1,90 +1,376 @@
-# Build SJ
+# Build SJ (D10 Fire Safety)
 
-BuildSJ is an emergency preparedness website made in partnership w/ the San Jose D10 Office for the local community. Our aim is to make sure residents are informed and ready for emergencies **before** they happen. 
+Build SJ is an emergency preparedness website made in partnership with the San Jose District 10 office for the local community. Our aim is to make sure residents are informed and ready for emergencies **before** they happen.
 
-Below is a technical overview of the app (made w/ AI tools) 
+This README explains what the site does, how it is built, how to run it locally, how to configure Supabase, and how to refresh the map and address data.
 
-------------------------------------------------------------------------------------------------------------------------------------
-## Features
+---
 
-- Interactive map of wildfire hazard zones and selected District 10 neighborhoods.
-- An optional home marker on the map, saved locally in the current browser after confirmation.
-- Evacuation guidance and links to emergency resources.
-- Categorized preparation checklist with account-synced answers, neighborhood participation totals, and saved address support.
-- Email/password and Google/Microsoft sign-in using Supabase.
-- Responsive pages for desktop and mobile.
+## Table of contents
 
-### Authentication setup
+- [What the site does](#what-the-site-does)
+- [Pages](#pages)
+- [Accounts and saved data](#accounts-and-saved-data)
+- [Data and privacy](#data-and-privacy)
+- [Tech stack](#tech-stack)
+- [Run the site locally](#run-the-site-locally)
+- [Supabase setup](#supabase-setup)
+- [Deploy to Vercel](#deploy-to-vercel)
+- [Refresh map data](#refresh-map-data)
+- [Refresh address lookup data](#refresh-address-lookup-data)
+- [Project layout](#project-layout)
+- [Browser storage keys](#browser-storage-keys)
+- [Map behavior notes](#map-behavior-notes)
+- [Known limits](#known-limits)
 
-Authentication and profile data use the Supabase project configured in `docs/supabase-client.js`. For a different Supabase project, update that file with its project URL and publishable key. Configure the Supabase Auth site URL and allowed redirect URLs for both local development and the deployed site. Enable Google and Azure (Microsoft) as auth providers in Supabase if those sign-in options are needed. For Microsoft sign-in, configure the Azure app's redirect URI using the callback URL shown by Supabase and provide the app credentials in the Supabase Azure provider settings.
+---
 
-Never put a Supabase service-role key in the browser client.
+## What the site does
 
-### Profile pictures
+- **Interactive map** of wildfire hazard severity zones, neighborhood boundaries, and 10 proposed emergency response zones for San Jose District 10.
+- **Address search and Quick address picker**: address suggestions and map taps use a local address index in the browser, so there is no external geocoder at runtime.
+- **Optional home marker**: signed-in users can save one home location per account. The marker stays in the browser, and its fire hazard zone is saved to the user profile.
+- **Evacuation information**: before-you-leave steps, source links, and a list of emergency resources.
+- **Preparation checklist**: 19 items in two tabs (Pack a kit and Make a plan), progress tracking, a "Jump to next item" button, address-based neighborhood lookup, and per-item sync for signed-in accounts.
+- **Neighborhood progress charts**: completed checklist counts by neighborhood as bar or pie charts, plus progress shading on the map.
+- **Accounts**: email/password, Google, and Microsoft sign-in using Supabase, with Cloudflare Turnstile on email forms and optional profile pictures in Supabase Storage.
+- **Responsive pages** with a mobile menu, keyboard focus styles, large tap targets, and reduced-motion support.
+- **Legal pages** for the privacy policy and terms and conditions (effective 12/23/2026).
 
-The account menu stores uploaded pictures in Supabase Storage and saves their URL in the signed-in user's Auth metadata. Apply `supabase/migrations/20261127053000_create_profile_avatar_storage.sql` to the Supabase project (for an existing deployment, run it in the SQL Editor). It creates the **public** `avatars` bucket with a 5 MB limit and PNG, JPEG, and WebP support. Avatar images are publicly readable; upload, replace, and delete access is limited to the signed-in user's folder.
+---
 
-### Checklist sync and neighborhood totals
+## Pages
 
-Apply the migrations in `supabase/migrations/` to the configured Supabase project, in filename order, before deploying the checklist changes. You can run them in the Supabase SQL Editor. They add per-account checklist answers, ensure every profile stores all 25 answer keys (missing answers default to `false`), recalculate profile totals, and add a count-only function for neighborhood participation.
+The site is a static site. Every page lives in `docs/`.
 
-Checklist answers sync for signed-in accounts. Neighborhood totals count accounts with at least one completed item; areas with fewer than five participating accounts are omitted. The count function returns only neighborhood names and totals, not profile details.
+| Page | File | What it shows |
+| --- | --- | --- |
+| Home | `docs/home.html` | Intro, "Start your Checklist" and "Check the Hazard Map" buttons, D10 Progress chart by neighborhood, Next Steps cards, "Made by Local Students" section, account menu, footer with legal and alert links. |
+| Emergency Map | `docs/index.html` | Map page shell. It has the shared header and footer and embeds `map.html` in an iframe. |
+| Emergency Map (generated) | `docs/map.html` | Full-page Leaflet map generated by `map.py`. See [Map behavior notes](#map-behavior-notes). |
+| Preparation Checklist | `docs/checklist.html` | Progress panel, address search, 19 checklist items in "Pack a kit" (12) and "Make a plan" (7) tabs, neighborhood board, completion and sign-in dialogs. |
+| Evacuation Information | `docs/information.html` | "Before You Leave" accordion sections (Inside Your Home, Outside Your Home, Pets and Livestock, When It's Time To Leave), San Jose Fire Department source links, and a "Choose a Resource" dropdown. |
+| Log in | `docs/login.html` | Email/password login, Cloudflare Turnstile captcha, Continue with Google, Continue with Microsoft. Supports `?returnTo=checklist.html`. |
+| Sign up | `docs/signup.html` | Email/password sign-up (8+ characters), Cloudflare Turnstile captcha, Google and Microsoft sign-up. Supports `?returnTo=checklist.html`. |
+| Privacy Policy | `docs/privacy.html` | Current published privacy policy. |
+| Terms & Conditions | `docs/terms.html` | Current published terms. |
 
-The map has separate Before and After layers for comparison: the previous 48 tracked zones and all 70 neighborhood-area outlines in the official District 10 Google My Maps layer. Checklist progress shading and address assignment remain limited to the existing 48 tracked areas; the added outlines are reference-only. Progress data returns only the aggregated percentage and omits areas with fewer than five profiles.
+The root URL `/` rewrites to `docs/home.html` in `vercel.json`. The map page is `index.html`; the generated map itself is `map.html`.
 
-On the first sign-in after the migration, an existing browser-local checklist is copied into the account. Older progress totals cannot reveal which individual items were checked, so the backfill preserves the old completed-task count when individual answers are unavailable; that first sync must happen on the browser holding the previous checklist.
+---
 
-## Generate or refresh the map
+## Accounts and saved data
 
-The generated map is `docs/map.html`. To rebuild it from the checked-in GeoJSON data, install the Python packages and run the map script from the repository root:
+- **Auth providers**: Supabase Auth with email/password, Google OAuth, and Azure (Microsoft) OAuth. Email sign-up and login require a Cloudflare Turnstile token.
+- **Profile table**: `public.profiles` stores the user's `email`, `neighborhood`, `fire_zone`, `checklist_answers` (JSONB), `tasks_completed`, `progress_percentage`, and `checked_in`.
+- **Checklist answers**: each item is saved through the `set_checklist_answer(p_item_id, p_checked)` RPC. Item IDs are `check_item1` through `check_item19`.
+  - Signed in: answers save to the account and load on any device.
+  - Not signed in: answers stay in the browser in localStorage and move to the account on the first sign-in on that browser.
+  - Legacy local checklist keys (`buildSJ.checklist.<itemId>`) are migrated and removed after sign-in.
+- **Address**: the street address stays in the browser (`localStorage` key `checklist-address`). If the user is signed in, the site saves only the looked-up `neighborhood` and `fire_zone` to the profile. The address itself is not sent to Supabase.
+- **Home marker**: signed-in users get a "Save this as your home?" dialog after choosing an address on the map (from the search results, a marker popup, or the Quick address picker). The marker coordinates stay in this browser under `buildSJ.localHouseMarker:<userId>`. The hazard zone for the marker is saved to the profile.
+- **Profile picture**: the account menu can upload a PNG, JPEG, or WebP image up to 5 MB to the public `avatars` bucket in Supabase Storage. The URL and object path are stored in the user's Auth metadata (`avatar_url`, `avatar_path`). Upload, replace, and delete are limited to the user's own folder.
+- **Account menu**: shows the profile picture, saved address (from this browser), home marker status (from this browser), and account email. It also has Sign out and closes on Escape or backdrop click.
+- **Neighborhood totals**: public aggregate data comes from two count-only functions:
+  - `get_neighborhood_completed_checklist_counts()` returns neighborhood names and completed checklist counts. A neighborhood appears only when at least 5 accounts have completed all 19 items (`checked_in = true`).
+  - `get_neighborhood_checklist_completion_rates()` returns the average completion percentage for map shading. A neighborhood appears only when at least 5 profiles have a saved neighborhood.
+  - Both functions run with `SECURITY DEFINER` and return only neighborhood names and totals/averages. They do not return profile details.
+- **Charts**: `neighborhood-progress.js` renders a bar list and a pie chart with a Pie/Bar switch. Pie slices have a tooltip, the chart respects `prefers-reduced-motion`, and the chart is replaced by a text message when fewer than 2 completed checklists exist.
 
-```powershell
-py -m pip install folium requests
-py .\map.py
+---
+
+## Data and privacy
+
+- **Address index**: `docs/addresses.json` has 122,795 address points. Source: OpenStreetMap via the Overpass API. Attribution: © OpenStreetMap contributors. License: ODbL-1.0.
+  - Each point stores `house_number`, `street`, `unit`, `city`, `state`, `postcode`, `neighborhood`, `fire_zone`, `latitude`, and `longitude`.
+  - The file loads once in the browser and answers suggestions, map clicks, neighborhood lookups, and fire-zone lookups without any external geocoding request.
+  - Do not edit `docs/addresses.json` by hand. Rebuild it with the scripts below.
+- **GeoJSON files in `docs/`**:
+  - `fire_zones_d10.geojson` — wildfire hazard severity zones (31 features) from San Jose GIS / CAL FIRE hazard layers.
+  - `neighborhoods.geojson` — general neighborhood boundaries (298 features).
+  - `specific_neighborhoods.geojson` — 48 tracked neighborhood areas used for address assignment and progress shading.
+  - `official_neighborhood_zones.geojson` — 70 neighborhood-area outlines from the official District 10 Google My Map. These are reference outlines; progress shading applies only to the 48 tracked areas.
+  - `response_zones_d10.geojson` — 10 proposed emergency response zones, with meeting-spot info in `map.py` (`RESPONSE_ZONE_MEETINGS`).
+  - `response_zone_neighborhoods.json` — maps neighborhood names to response zone numbers.
+- **Privacy policy**: `docs/privacy.html` lists what is collected, the services used (Supabase, Google, Microsoft, Cloudflare Turnstile, Vercel, Google Fonts, OpenStreetMap, image/code CDNs), browser storage, children's rules, and contact details. `privacy.md` is an older working draft; the published page is `docs/privacy.html`.
+- **Contact**: `buildsj2026@gmail.com`.
+
+---
+
+## Tech stack
+
+- **Frontend**: plain HTML, CSS, and JavaScript. There is no build step and no package manager.
+- **Auth, database, storage**: Supabase JS client loaded from jsDelivr in the pages; configuration is in `docs/supabase-client.js`.
+- **Map**: Leaflet 1.9.3, `leaflet-control-geocoder`, Leaflet.awesome-markers, Bootstrap 5.2.2, jQuery 3.7.1, OpenStreetMap tiles. The map page is generated with Python and Folium (`map.py`).
+- **Checklist**: `canvas-confetti` for the completion celebration; no other UI framework.
+- **Data and build scripts**: Python 3 with `requests` and `folium` (see each section below).
+- **Hosting**: Vercel with `vercel.json` rewrites and security headers.
+
+---
+
+## Run the site locally
+
+Serve `docs/` over HTTP. Opening the HTML files directly from disk can break `fetch("addresses.json")` and Supabase OAuth redirects.
+
+```bash
+python -m http.server 8000 --directory docs
 ```
 
-To download an updated wildfire hazard-zone snapshot before rebuilding the map:
+Then open:
 
-```powershell
-py .\fetch_fire_zones.py
-py .\map.py
+- Home: `http://localhost:8000/home.html`
+- Map: `http://localhost:8000/index.html` (the page that embeds the generated map)
+- Direct generated map: `http://localhost:8000/map.html`
+- Checklist: `http://localhost:8000/checklist.html`
+- Evacuation info: `http://localhost:8000/information.html`
+
+On Windows, use `py -m http.server 8000 --directory docs` if `python` is not available.
+
+The local server does not load `vercel.json`, so the root `/` does not rewrite to `home.html` locally. Use `home.html` directly.
+
+For Supabase sign-in and sign-up locally, add the local URL (for example `http://localhost:8000/home.html` or `http://localhost:8000/**`) to the Supabase Auth redirect allow list.
+
+---
+
+## Supabase setup
+
+Authentication, the profile table, checklist sync, neighborhood totals, and profile pictures use the Supabase project configured in `docs/supabase-client.js`. That file holds the project URL and the **publishable (anon) key**.
+
+**Never put a Supabase service-role key in the browser or in `docs/`.** The service-role key bypasses Row Level Security and must stay on a server only.
+
+### 1. Auth settings
+
+1. Open the Supabase project and go to Authentication.
+2. Set the Site URL to the deployed site URL.
+3. Add allowed redirect URLs for the deployed domain and for local development.
+4. Enable the Google provider if Google sign-in is needed.
+5. Enable the Azure (Microsoft) provider if Microsoft sign-in is needed. Configure the Azure app's redirect URI using the callback URL shown by Supabase and add the app credentials in Supabase.
+6. Keep Cloudflare Turnstile enabled for email sign-up and login. The site keys in `login.html` and `signup.html` must match the Supabase captcha settings.
+
+`auth.js` sends users to `home.html` after sign-in, or to `checklist.html` when the page was opened with `?returnTo=checklist.html`. Login and signup links keep the `returnTo` value.
+
+### 2. Apply database migrations
+
+Apply every migration in `supabase/migrations/` in filename order. You can run each file in the Supabase SQL Editor or use the Supabase CLI.
+
+| Migration | Purpose |
+| --- | --- |
+| `20261125170417_checklist_sync_and_neighborhood_counts.sql` | Adds `checklist_answers` to profiles, `set_checklist_answer`, and `get_neighborhood_checklist_counts`. |
+| `20261126124000_expand_checklist_item_support.sql` | Expands checklist answer support. |
+| `20261126125000_recalculate_existing_checklist_progress.sql` | Recalculates existing profile progress from answers. |
+| `20261127053000_create_profile_avatar_storage.sql` | Creates the public `avatars` bucket (5 MB limit; PNG, JPEG, WebP) and its storage policies. |
+| `20261127063000_complete_checklist_answers.sql` | Ensures profiles keep a default answer for every checklist item. |
+| `20261128154100_enforce_neighborhood_count_threshold.sql` | Adds the count threshold to neighborhood count queries. |
+| `20261203080000_profiles_row_level_security.sql` | Enables RLS on `profiles`; users can only select, insert, and update their own row. |
+| `20261203090000_neighborhood_completion_leaderboard.sql` | Adds `get_neighborhood_completed_checklist_counts` and updates `set_checklist_answer`. |
+| `20261204180100_neighborhood_checklist_completion_rates.sql` | Adds `get_neighborhood_checklist_completion_rates` for map shading. |
+| `20261218160000_renumber_checklist_items.sql` | Renumbers checklist item IDs after an item list change. |
+| `20261221143700_reduce_checklist_items.sql` | Reduces the checklist to 19 items and updates progress math and `set_checklist_answer`. |
+| `20261221214000_recalculate_checklist_progress_from_answers.sql` | Recalculates progress from `checklist_answers` and updates completion-rate calculations. |
+| `20261223180000_raise_neighborhood_count_threshold.sql` | Requires at least 5 completed checklists per neighborhood in `get_neighborhood_completed_checklist_counts`. |
+
+After applying migrations, the expected state is:
+
+- 19 checklist items (`check_item1`–`check_item19`).
+- `checked_in` is true only when all 19 answers are true.
+- `progress_percentage` and `tasks_completed` are calculated from the 19 answers.
+- Completed checklist counts and completion rates are hidden for neighborhoods with fewer than 5 qualifying accounts/profiles.
+- The `avatars` bucket exists with the storage policies.
+
+### 3. Existing data
+
+- Older progress totals may not show which single items were checked, because earlier versions stored only a total. The first sign-in after the migration copies browser-local checklist answers into the account when they are available. That first sync must happen on the browser that holds the older checklist.
+- If the profile has a saved total but no per-item answers, the checklist shows a message asking the user to open the checklist in the browser they used before.
+
+---
+
+## Deploy to Vercel
+
+The project is configured for Vercel with `vercel.json`:
+
+- `/` rewrites to `/docs/home.html`.
+- Every other path rewrites to `/docs/<path>`.
+- Response headers add:
+  - `Content-Security-Policy-Report-Only` (allows the current scripts, styles, fonts, images, Supabase, Turnstile, map tiles, and other CDNs)
+  - `X-Frame-Options: SAMEORIGIN`
+  - `X-Content-Type-Options: nosniff`
+  - `Referrer-Policy: strict-origin-when-cross-origin`
+  - `Permissions-Policy: camera=(), microphone=(), geolocation=(self)`
+
+Before enabling sign-in on the deployed domain, add that domain and its `home.html` and `checklist.html` URLs to the Supabase Auth redirect allow list.
+
+If you add a new external script, stylesheet, font, image host, or API host, update the CSP in `vercel.json`. The policy is report-only today, so violations appear in the browser console instead of blocking requests.
+
+---
+
+## Refresh map data
+
+`docs/map.html` is generated by `map.py`. Treat it as a generated file: make behavioral changes in `map.py`, then rebuild.
+
+### Install Python packages
+
+```bash
+python -m pip install folium requests
 ```
 
-The broad neighborhood boundaries are read from `docs/neighborhoods.geojson`. Address assignment uses the existing 48 areas in `docs/specific_neighborhoods.geojson`. The map's Before layer uses those 48 polygons; the After layer displays the official map's 70 polygons from `docs/official_neighborhood_zones.geojson`.
+On Windows, use `py` instead of `python` if needed.
 
-To refresh the official neighborhood-area snapshot before rebuilding the map:
+### Rebuild the map from checked-in data
 
-```powershell
-py .\fetch_d10_neighborhood_zones.py
-py .\map.py
+```bash
+python map.py
 ```
 
-The fetch script includes the official map's `Neighborhoods` and `Neighborhoods - Overlapping ones` layers, but not its separate District 10 outline. It does not change the address lookup or saved neighborhood assignments.
+`map.py` reads the checked-in GeoJSON files in `docs/` and writes `docs/map.html`. It also:
 
-## Address lookup data
+- Configures the map bounds, center, and minimum zoom for District 10.
+- Adds the fire hazard layer, general neighborhoods, official D10 neighborhood outlines, and the 10 response zones.
+- Adds the "Most completed checklists" panel (Neighborhoods and Zones tabs) and the wildfire hazard legend.
+- Wires the local geocoder provider and the Quick address picker request event.
+- Collapses the search and layers controls on screens 700px wide or narrower.
+- Injects the favicon and keeps script/style cache-busting versions in sync.
 
-The address search box and the preferred-address field read `docs/addresses.json`, a compact index of roughly 123,000 District 10 address points. Each point carries its neighborhood, CalFire hazard zone, and ZIP code, so suggestions and map clicks are answered in the browser without a geocoding service.
+If you change a script or stylesheet version query in `map.html`, update the matching version in `map.py` so a rebuild does not revert it.
 
-The raw OpenStreetMap pull lives in `data/`, which is gitignored. To refresh the index:
+### Download new data before rebuilding
 
-```powershell
-py .\fetch_address.py
-py .\build_address_index.py
+Wildfire hazard zones from San Jose GIS:
+
+```bash
+python fetch_fire_zones.py
+python map.py
 ```
 
-`build_address_index.py` drops addresses tagged as Campbell or Los Gatos (the source bounding box reaches past District 10), writes `docs/addresses.json`, and reports the point count, area totals, and file size. Do not edit `docs/addresses.json` by hand. Rebuild the map after refreshing hazard zones; its search box uses the same index.
+Official District 10 neighborhood outlines from the District 10 Google My Map:
 
-## Deploy
+```bash
+python fetch_d10_neighborhood_zones.py
+python map.py
+```
 
-The project is configured for Vercel with `vercel.json`. The site root is rewritten to `docs/home.html`, and other paths are served from `docs/`. Configure the Supabase redirect URLs for the deployed domain before enabling sign-in there.
+`fetch_d10_neighborhood_zones.py` downloads the map's `Neighborhoods` and `Neighborhoods - Overlapping ones` layers, but not its separate District 10 outline. It writes `docs/official_neighborhood_zones.geojson` and does not change address lookup or saved neighborhood assignments.
+
+`fetch_neighborhoods.py` is a helper module used by `map.py` to load and filter `docs/neighborhoods.geojson`; it is not a standalone download step.
+
+---
+
+## Refresh address lookup data
+
+The address search box, the checklist address field, and the Quick address picker read `docs/addresses.json`.
+
+```bash
+python fetch_address.py
+python build_address_index.py
+```
+
+- `fetch_address.py` downloads address points from the Overpass API into `data/addresses_d10.geojson`. The `data/` folder is gitignored.
+- `build_address_index.py` drops addresses tagged as Campbell or Los Gatos (the bounding box reaches past District 10), attaches neighborhood and fire-zone data from the checked-in GeoJSON files, writes `docs/addresses.json`, and reports point counts and file size.
+
+After changing hazard zone or neighborhood boundaries, rebuild the address index, then rebuild the map.
+
+---
 
 ## Project layout
 
-- `docs/` — website pages, styles, browser scripts, generated address index, GeoJSON data, and generated map.
-- `docs/address-lookup.js` — in-browser address suggestions, nearest-address lookup, and the map's geocoder provider.
-- `build_address_index.py` — builds `docs/addresses.json` from the raw address pull.
-- `map.py` — builds the interactive map.
-- `fetch_address.py` — downloads the raw District 10 address pull into `data/`.
-- `fetch_fire_zones.py` — downloads a wildfire hazard-zone data snapshot.
-- `fetch_neighborhoods.py` — loads and filters the checked-in neighborhood GeoJSON.
-- `vercel.json` — deployment routing.
+```text
+.
+├── README.md
+├── privacy.md                  # Older privacy policy draft; published page is docs/privacy.html
+├── vercel.json                 # Rewrites and security headers
+├── map.py                      # Builds docs/map.html
+├── fetch_address.py            # Downloads raw OSM address data into data/
+├── build_address_index.py      # Builds docs/addresses.json
+├── fetch_fire_zones.py         # Downloads CAL FIRE / San Jose GIS hazard zones
+├── fetch_d10_neighborhood_zones.py  # Downloads official D10 neighborhood outlines
+├── fetch_neighborhoods.py      # Helper for filtering docs/neighborhoods.geojson
+├── docs/                       # Static site
+│   ├── home.html
+│   ├── index.html              # Map page shell with iframe
+│   ├── map.html                # Generated map (from map.py)
+│   ├── checklist.html
+│   ├── information.html
+│   ├── login.html
+│   ├── signup.html
+│   ├── privacy.html
+│   ├── terms.html
+│   ├── theme.css               # Shared design tokens and base styles
+│   ├── home.css
+│   ├── website.css             # Map page, map controls, and shared header/footer styles
+│   ├── checklist.css
+│   ├── information.css
+│   ├── login.css
+│   ├── neighborhood-progress.css
+│   ├── supabase-client.js      # Supabase URL and publishable key
+│   ├── nav-auth.js             # Account menu, avatars, sign out
+│   ├── mobile-menu.js          # Mobile navigation panel
+│   ├── auth.js                 # Login and sign-up forms and OAuth buttons
+│   ├── save_address.js         # Address localStorage helpers
+│   ├── address-storage.js      # Saves neighborhood and fire zone to the profile
+│   ├── address-lookup.js       # Address suggestions, nearest lookup, map geocoder provider
+│   ├── map-address.js          # Quick address picker prompt, candidate list, layers toggle
+│   ├── local-house-marker.js   # Home marker, home confirmation dialog, fire-zone save
+│   ├── checklist-address.js    # Checklist address search and save
+│   ├── checklist-sync.js       # Checklist progress, local storage, account sync, dialogs
+│   ├── neighborhood-progress.js # Bar/pie charts and neighborhood total RPC calls
+│   ├── addresses.json          # Generated address index
+│   ├── fire_zones_d10.geojson
+│   ├── neighborhoods.geojson
+│   ├── specific_neighborhoods.geojson
+│   ├── official_neighborhood_zones.geojson
+│   ├── response_zones_d10.geojson
+│   ├── response_zone_neighborhoods.json
+│   ├── logo.webp               # Favicon and site logo
+│   └── george-casey-logo.webp
+└── supabase/
+    └── migrations/             # SQL migrations, apply in filename order
+```
+
+---
+
+## Browser storage keys
+
+The site does not set its own cookies. It uses browser localStorage for device-only data:
+
+| Key | What it stores |
+| --- | --- |
+| `checklist-address` | The address the user picked or typed in the checklist address field (this browser only). Also shown in the account menu. |
+| `buildSJ.checklist.<itemId>` | Legacy local checklist answers before sign-in (removed after migration to the account). |
+| `buildSJ.checklist.migrated.<userId>` | Temporary marker used while migrating local answers into an account. |
+| `buildSJ.localHouseMarker:<userId>` | Saved home marker coordinates for the signed-in account (this browser only). |
+| `buildSJ.quickAddressPicker` | Quick address picker mode: `"on"` (run on map taps), `"off"` (never run), or absent (ask each time). |
+
+`buildSJ.localHouseMarker` (without a user ID) is an old unassigned key that the map removes on load.
+
+---
+
+## Map behavior notes
+
+- **Layers** (in the map Layers control):
+  - CAL FIRE Hazard Zones — Very High, High, Moderate, Non-Hazard.
+  - General Neighborhoods — broad reference boundaries.
+  - Official D10 Neighborhoods — official District 10 outlines; the 48 tracked areas show average checklist progress shading and a tooltip with the average checklist progress.
+  - Response Zones (10) — proposed emergency response zones with meeting-spot information and labels.
+- **Most completed checklists** panel: tabs for Neighborhoods and Zones. Neighborhoods are ranked by completed checklists and top neighborhoods are shown; the Zones tab totals completed checklists per response zone. When there is no data, the panel says "No completed checklists yet."
+- **Address search**: the search box suggests addresses from `docs/addresses.json` and zooms to the selected address. Results close on Escape, on an outside tap, and when typing changes.
+- **Quick address picker**:
+  - Tapping the map asks "Find the nearest house?" with **Not now** and **Find address** buttons.
+  - **Don't ask again** remembers the choice: picking Find address sets the mode to `"on"`; choosing Not now sets it to `"off"`.
+  - The Layers control has a **Quick address picker** checkbox to turn the feature on or off later. It shows checked while the mode is ask or on.
+  - Choosing a house in the results fills the search box, moves the map to the house, and starts the normal address-selection flow (including the "Save this as your home?" dialog when signed in).
+  - Tapping a result never counts as a new map tap. Tapping the map while the results list is open just closes the list.
+  - If no address is within range, the panel says "No house address found near this spot."
+- **Home marker**: only signed-in users get the marker. The marker's popup says "Home Location"; the tooltip says "Home Location". Saving is confirmed with a dialog, and the marker is restored only in the same browser for the same account.
+- **Controls on phones**: the zoom buttons, layers toggle, search icon, legend summary, and list options are at least 44px tall. The layers list and address result panels scroll inside the map instead of scrolling the page.
+- **External map resources**: OpenStreetMap tiles (with attribution), Leaflet libraries from jsDelivr/cdnjs/unpkg, and Google Fonts.
+
+---
+
+## Known limits
+
+- The site is static; there is no server-side rendering and no application server. All writes go directly to Supabase from the browser using the signed-in user's session and RLS.
+- The street address and home marker are stored only in the browser. Clearing browser data removes them. The account menu cannot restore them on another device.
+- There is no delete-account button. Account deletion and data requests go through `buildsj2026@gmail.com`.
+- The privacy policy notes that Supabase backup retention still needs confirmation.
+- Address data is a snapshot from OpenStreetMap and may miss new addresses or include stale ones.
+- Neighborhood totals and averages are shown only when the minimum count threshold is met, so small neighborhoods may not appear.
+- The map embeds `map.html` in an iframe, so local map styling and scripts cache-bust with the versions in `map.py` and the page files.

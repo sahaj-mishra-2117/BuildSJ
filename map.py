@@ -393,7 +393,7 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=22")]
+        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=24")]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map
@@ -506,7 +506,7 @@ def main():
                 '<script src="supabase-client.js"></script>'
                 '<script src="address-lookup.js?v=3"></script>'
                 '<script src="address-storage.js"></script>'
-                '<script src="map-address.js?v=3"></script>'
+                '<script src="map-address.js?v=4"></script>'
                 '<script src="local-house-marker.js"></script>'
             )
         )
@@ -904,18 +904,15 @@ def main():
                     }});
                     {map_name}.on("click", function(event) {{
                         const target = event.originalEvent && event.originalEvent.target;
-                        if (target instanceof Element && target.closest(".leaflet-marker-icon")) return;
+                        if (target instanceof Element && (
+                            target.closest(".leaflet-marker-icon") ||
+                            target.closest(".leaflet-control")
+                        )) return;
 
-                        /* Offer nearby street choices when address points overlap. */
-                        window.addressLookup.nearestCandidates(event.latlng.lat, event.latlng.lng, 250)
-                            .then(function(candidates) {{
-                                window.dispatchEvent(new CustomEvent("map-address-candidates", {{
-                                    detail: {{ candidates }}
-                                }}));
-                            }})
-                            .catch(function(error) {{
-                                console.error("Could not look up the clicked map address:", error.message || error);
-                            }});
+                        /* Quick address picker: ask, then offer the nearest house choices. */
+                        window.dispatchEvent(new CustomEvent("map-address-pick-request", {{
+                            detail: {{ lat: event.latlng.lat, lng: event.latlng.lng }}
+                        }}));
                     }});
                     window.initLocalHouseMarker({map_name});
                 }});
@@ -946,6 +943,13 @@ def main():
         )
         if viewport_count != 1:
             raise ValueError("Could not update the generated map viewport settings.")
+
+        if 'rel="icon"' not in generated_html:
+            generated_html = generated_html.replace(
+                "</title>",
+                '</title>\n    <link rel="icon" type="image/webp" href="logo.webp">',
+                1,
+            )
 
         # address-lookup.js registers the map's "localindex" geocoder provider as
         # soon as it loads, so it has to run after Leaflet and Control.Geocoder.js.
