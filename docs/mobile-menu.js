@@ -1,5 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
-
+(function () {
     const nav = document.querySelector(".site-header .site-nav");
 
     if (!nav) return;
@@ -76,4 +75,4 @@ document.addEventListener("DOMContentLoaded", function () {
         mobileMedia.addListener(closeMenu);
     }
 
-});
+})();

@@ -309,7 +309,7 @@ TITLE_HTML = """
 """
 
 LEGEND_HTML = """
-<details class="map-legend" open>
+<details class="map-legend">
   <summary><span class="map-legend-title">Wildfire hazard levels</span></summary>
   <ul>
     <li><span class="swatch" style="background:#c1121f"></span>Very High</li>
@@ -319,6 +319,7 @@ LEGEND_HTML = """
   </ul>
   <p class="map-legend-note"><a href="https://www.google.com/maps/d/u/0/viewer?mid=1i42wo50aqNLOdvxXQSgE__udbep49R4" target="_blank" rel="noopener noreferrer">Official D10 map</a></p>
 </details>
+<script src="map-legend.js?v=1"></script>
 """
 
 TOP_NEIGHBORHOODS_HTML = """
