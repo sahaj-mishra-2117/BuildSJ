@@ -405,7 +405,7 @@
                 ".home-page .home-action-list > li, .home-page .neighborhood-count-panel, " +
                 ".home-page .home-project-feature, .checklist-page .checklist-item, " +
                 ".checklist-page .progress-panel, .checklist-page .checklist-address-panel, " +
-                ".neighborhood-chart-row, .map-top-row"
+                ".neighborhood-chart-row"
             );
         }
         if (!target) {

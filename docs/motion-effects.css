@@ -398,8 +398,7 @@
     .checklist-page .checklist-item.motion-tap,
     .checklist-page .progress-panel.motion-tap,
     .checklist-page .checklist-address-panel.motion-tap,
-    .neighborhood-chart-row.motion-tap,
-    .map-top-row.motion-tap {
+    .neighborhood-chart-row.motion-tap {
         animation: motion-tap-bounce 400ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
         transform-origin: center;
     }
