@@ -40,7 +40,6 @@
   function closeSuggestions() {
     suggestions.hidden = true;
     suggestions.replaceChildren();
-    input.setAttribute("aria-expanded", "false");
   }
 
   function handleSaveError(error) {
@@ -95,7 +94,6 @@
     });
 
     suggestions.hidden = suggestions.children.length === 0;
-    input.setAttribute("aria-expanded", String(!suggestions.hidden));
   }
 
   async function saveRecord(record) {

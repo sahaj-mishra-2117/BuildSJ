@@ -29,9 +29,9 @@
     <script src="supabase-client.js" defer></script>
     <script src="address-lookup.js?v=5" defer></script>
     <script src="address-storage.js?v=2" defer></script>
-    <script src="neighborhood-progress.js?v=22" defer></script>
+    <script src="neighborhood-progress.js?v=23" defer></script>
     <script src="save_address.js" defer></script>
-<script src="checklist-address.js" defer></script>
+<script src="checklist-address.js?v=2" defer></script>
     <!-- Red and gold confetti library -->
 
 <script src="checklist-sync.js?v=22" defer></script>
@@ -216,14 +216,13 @@
                             type="search"
                             id="checklist-address-input"
                             name="address"
-                            autocomplete="off"
-                            aria-controls="checklist-address-suggestions"
-                            aria-expanded="false">
+                            autocomplete="off">
                         <button type="submit">Save address</button>
                     </div>
                     <div
                         class="checklist-address-suggestions"
                         id="checklist-address-suggestions"
+                        role="group"
                         aria-label="Address suggestions"
                         hidden>
                     </div>
