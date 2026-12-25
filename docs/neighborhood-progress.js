@@ -73,6 +73,46 @@
         return `${count} ${count === 1 ? "person" : "people"}`;
     }
 
+    const legacyChecklistItemIds = {
+        check_item11: "check_item10",
+        check_item12: "check_item11",
+        check_item13: "check_item12",
+        check_item14: "check_item13",
+        check_item15: "check_item14",
+        check_item16: "check_item15",
+        check_item18: "check_item16",
+        check_item19: "check_item17",
+        check_item20: "check_item18",
+        check_item22: "check_item19"
+    };
+
+    function localChecklistComplete(itemCount) {
+        if (!Number.isSafeInteger(itemCount) || itemCount <= 0) return false;
+        let completed = 0;
+        for (let number = 1; number <= itemCount; number += 1) {
+            const id = `check_item${number}`;
+            let value = null;
+            try {
+                value = localStorage.getItem(`buildSJ.checklist.${id}`);
+            } catch (error) {
+                return false;
+            }
+            if (value !== "true" && value !== "false") {
+                const oldId = Object.keys(legacyChecklistItemIds)
+                    .find(key => legacyChecklistItemIds[key] === id);
+                if (oldId) {
+                    try {
+                        value = localStorage.getItem(`buildSJ.checklist.${oldId}`);
+                    } catch (error) {
+                        return false;
+                    }
+                }
+            }
+            if (value === "true") completed += 1;
+        }
+        return completed >= itemCount;
+    }
+
     async function loadCurrentProfileContext() {
         try {
             const client = getSupabaseClient();
@@ -80,12 +120,13 @@
             const { data: authData, error: authError } = await client.auth.getSession();
             if (authError) throw authError;
             if (!authData.session) {
+                const itemCount = await getChecklistItemCount();
                 return {
                     available: true,
                     signedIn: false,
                     neighborhood: "",
                     fireZone: "",
-                    checklistComplete: false
+                    checklistComplete: localChecklistComplete(itemCount)
                 };
             }
 
