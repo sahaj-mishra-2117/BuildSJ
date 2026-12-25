@@ -178,14 +178,14 @@
     var evacuationAnimations = new Map();
 
     function clearEvacuationAnimation(details) {
-        var animation = evacuationAnimations.get(details);
+        var state = evacuationAnimations.get(details);
         var body = details.querySelector(".action-body");
 
         if (!body) {
             return;
         }
-        if (animation) {
-            animation.cancel();
+        if (state) {
+            state.animation.cancel();
             evacuationAnimations.delete(details);
         }
         body.style.removeProperty("height");
@@ -193,30 +193,48 @@
     }
 
     evacuationDetails.forEach(function (details) {
-        details.addEventListener("toggle", function () {
-            clearEvacuationAnimation(details);
-
+        details.querySelector("summary").addEventListener("click", function (event) {
             var body = details.querySelector(".action-body");
-            if (!body || !details.open || !motionAllowed() || typeof body.animate !== "function") {
+            if (!body || !motionAllowed() || typeof body.animate !== "function") {
                 return;
             }
 
-            var expandedHeight = body.scrollHeight;
+            event.preventDefault();
+
+            var previousState = evacuationAnimations.get(details);
+            var shouldOpen = previousState ? previousState.closing : !details.open;
+            var currentHeight = previousState
+                ? body.getBoundingClientRect().height
+                : (details.open ? body.getBoundingClientRect().height : 0);
+
+            clearEvacuationAnimation(details);
+            if (shouldOpen) {
+                details.open = true;
+            }
+
+            var targetHeight = shouldOpen ? body.scrollHeight : 0;
             body.style.overflow = "hidden";
             var animation = body.animate(
-                [{ height: "0px" }, { height: expandedHeight + "px" }],
+                [{ height: currentHeight + "px" }, { height: targetHeight + "px" }],
                 {
                     duration: 520,
                     easing: "cubic-bezier(0.2, 0.8, 0.2, 1.08)",
                     fill: "both"
                 }
             );
-            evacuationAnimations.set(details, animation);
+            var state = { animation: animation, closing: !shouldOpen };
+            evacuationAnimations.set(details, state);
             animation.addEventListener("finish", function () {
-                if (evacuationAnimations.get(details) !== animation) {
+                if (evacuationAnimations.get(details) !== state) {
                     return;
                 }
-                clearEvacuationAnimation(details);
+                evacuationAnimations.delete(details);
+                animation.cancel();
+                body.style.removeProperty("height");
+                body.style.removeProperty("overflow");
+                if (state.closing) {
+                    details.open = false;
+                }
             });
         });
     });
