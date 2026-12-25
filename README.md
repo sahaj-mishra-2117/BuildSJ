@@ -82,7 +82,7 @@ The root URL `/` rewrites to `docs/home.html` in `vercel.json`. The map page is 
 ## Data and privacy
 
 - **Address index**: `docs/addresses.json` has 122,795 address points. Source: OpenStreetMap via the Overpass API. Attribution: © OpenStreetMap contributors. License: ODbL-1.0.
-  - Each point stores `house_number`, `street`, `unit`, `city`, `state`, `postcode`, `neighborhood`, `fire_zone`, `latitude`, and `longitude`.
+  - The file is version 2: each point is a compact row array with shared string tables for streets, postcodes, neighborhoods, and fire zones. The row fields are `house_number`, `street`, `unit`, `postcode`, `neighborhood`, `fire_zone`, `latitude`, and `longitude`; `city` and `state` are stored once at the top level.
   - The file loads once in the browser and answers suggestions, map clicks, neighborhood lookups, and fire-zone lookups without any external geocoding request.
   - Do not edit `docs/addresses.json` by hand. Rebuild it with the scripts below.
 - **GeoJSON files in `docs/`**:

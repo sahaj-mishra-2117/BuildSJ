@@ -1076,7 +1076,7 @@ def main():
         # Folium emits the plugin scripts after header scripts we add, so move the
         # tag to the end of the head here. It must stay synchronous because the map
         # initializes during parse and calls the provider registered by this file.
-        provider_script = '<script src="address-lookup.js?v=3"></script>'
+        provider_script = '<script src="address-lookup.js?v=5"></script>'
         if provider_script not in generated_html:
             raise ValueError("Could not find the address lookup script tag.")
         generated_html = generated_html.replace(provider_script, "", 1)
