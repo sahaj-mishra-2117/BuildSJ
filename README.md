@@ -201,7 +201,7 @@ The project is configured for Vercel with `vercel.json`:
 
 Before enabling sign-in on the deployed domain, add that domain and its `home.html` and `checklist.html` URLs to the Supabase Auth redirect allow list.
 
-If you add a new external script, stylesheet, font, image host, or API host, update the CSP in `vercel.json`. The policy is report-only today, so violations appear in the browser console instead of blocking requests.
+If you add a new external script, stylesheet, font, image host, or API host, update the CSP in `vercel.json`. The policy is enforced in deployed responses, so test the site in a browser after changing an external resource.
 
 ---
 

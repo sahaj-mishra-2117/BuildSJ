@@ -280,6 +280,20 @@ document.addEventListener("DOMContentLoaded", () => {
         check_item20: "check_item18",
         check_item22: "check_item19"
     };
+    function normalizeChecklistAnswers(answers) {
+        if (!answers || typeof answers !== "object" || Array.isArray(answers)) return {};
+
+        const normalized = { ...answers };
+        Object.entries(legacyItemIdMap).forEach(([legacyId, currentId]) => {
+            if (
+                !Object.prototype.hasOwnProperty.call(normalized, currentId) &&
+                Object.prototype.hasOwnProperty.call(normalized, legacyId)
+            ) {
+                normalized[currentId] = normalized[legacyId];
+            }
+        });
+        return normalized;
+    }
     const checklistTabs = Array.from(document.querySelectorAll(".checklist-tab"));
     const progressBar = document.getElementById("progress-bar");
     const progressText = document.getElementById("progress-text");
@@ -440,11 +454,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .eq("id", session.user.id)
             .maybeSingle();
         if (error) throw error;
-
-        const stored = data?.checklist_answers;
-        return stored && typeof stored === "object" && !Array.isArray(stored)
-            ? stored
-            : {};
+        return normalizeChecklistAnswers(data?.checklist_answers);
     }
 
     async function loadAnswers(session) {
@@ -457,11 +467,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (error) throw error;
 
         const storedAnswers = data?.checklist_answers;
-        const answers = storedAnswers &&
-            typeof storedAnswers === "object" &&
-            !Array.isArray(storedAnswers)
-            ? storedAnswers
-            : {};
+        const answers = normalizeChecklistAnswers(storedAnswers);
 
         const hasSavedAnswers = Object.keys(answers).some(id =>
             checkboxes.some(checkbox => checkbox.id === id)
