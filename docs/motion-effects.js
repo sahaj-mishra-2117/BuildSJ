@@ -174,11 +174,59 @@
         });
     }
 
+    var evacuationDetails = document.querySelectorAll(".information-page .action-item");
+    var evacuationAnimations = new Map();
+
+    function clearEvacuationAnimation(details) {
+        var animation = evacuationAnimations.get(details);
+        var body = details.querySelector(".action-body");
+
+        if (!body) {
+            return;
+        }
+        if (animation) {
+            animation.cancel();
+            evacuationAnimations.delete(details);
+        }
+        body.style.removeProperty("height");
+        body.style.removeProperty("overflow");
+    }
+
+    evacuationDetails.forEach(function (details) {
+        details.addEventListener("toggle", function () {
+            clearEvacuationAnimation(details);
+
+            var body = details.querySelector(".action-body");
+            if (!body || !details.open || !motionAllowed() || typeof body.animate !== "function") {
+                return;
+            }
+
+            var expandedHeight = body.scrollHeight;
+            body.style.overflow = "hidden";
+            var animation = body.animate(
+                [{ height: "0px" }, { height: expandedHeight + "px" }],
+                {
+                    duration: 520,
+                    easing: "cubic-bezier(0.2, 0.8, 0.2, 1.08)",
+                    fill: "both"
+                }
+            );
+            evacuationAnimations.set(details, animation);
+            animation.addEventListener("finish", function () {
+                if (evacuationAnimations.get(details) !== animation) {
+                    return;
+                }
+                clearEvacuationAnimation(details);
+            });
+        });
+    });
+
     if (reduceMotionQuery) {
         var clearMotionClasses = function () {
             if (!reduceMotionQuery.matches) {
                 return;
             }
+            evacuationDetails.forEach(clearEvacuationAnimation);
             motionTargets.forEach(function (target) {
                 target.classList.remove("motion-pending", "motion-rise-pending", "motion-rise-visible");
             });

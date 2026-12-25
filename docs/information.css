@@ -581,36 +581,7 @@ body.information-page {
 }
 
 .information-page .action-body {
-    --action-body-open-padding: 30px;
-    padding: 0 30px 0 98px;
-}
-
-.information-page .action-item[open] .action-body {
-    padding-bottom: var(--action-body-open-padding);
-}
-
-.information-page .action-body-inner {
-    min-height: 0;
-    overflow: hidden;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .information-page .action-item[open] .action-body {
-        display: grid;
-        animation: information-action-body-down 520ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
-    }
-
-    @keyframes information-action-body-down {
-        from {
-            grid-template-rows: 0fr;
-            padding-bottom: 0;
-        }
-
-        to {
-            grid-template-rows: 1fr;
-            padding-bottom: var(--action-body-open-padding);
-        }
-    }
+    padding: 0 30px 30px 98px;
 }
 
 .information-page .action-steps {
@@ -694,8 +665,7 @@ body.information-page {
     }
 
     .information-page .action-body {
-        padding: 0 20px;
-        --action-body-open-padding: 24px;
+        padding: 0 20px 24px;
     }
 
     .information-page .action-steps {
@@ -1489,8 +1459,7 @@ body.information-page {
     }
 
     .information-page .action-body {
-        padding: 0 20px;
-        --action-body-open-padding: 24px;
+        padding: 0 20px 24px;
     }
 
     .information-page .action-steps {
