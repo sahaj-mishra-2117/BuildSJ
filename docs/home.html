@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
 
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>Home | Build SJ</title>
 
@@ -22,10 +22,10 @@
     <link rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap">
 
-    <link rel="stylesheet" href="theme.css?v=7">
-    <link rel="stylesheet" href="home.css?v=26">
-    <link rel="stylesheet" href="neighborhood-progress.css?v=20">
-    <link rel="stylesheet" href="motion-effects.css?v=4">
+    <link rel="stylesheet" href="theme.css?v=9">
+    <link rel="stylesheet" href="home.css?v=27">
+    <link rel="stylesheet" href="neighborhood-progress.css?v=21">
+    <link rel="stylesheet" href="motion-effects.css?v=7">
 
 </head>
 
@@ -258,7 +258,7 @@
 
         <!-- ===== HERO SECTION ===== -->
 
-        <section class="hero">
+        <section class="hero" data-motion-background>
 
             <div class="hi">
 
@@ -270,7 +270,12 @@
 
                     <img
                         src="george-casey-logo.webp"
-                        alt="Councilmember George Casey - Almaden, Blossom Valley, Santa Teresa">
+                        alt="Councilmember George Casey - Almaden, Blossom Valley, Santa Teresa"
+                        width="1600"
+                        height="402"
+                        loading="eager"
+                        decoding="async"
+                        fetchpriority="high">
 
                 </div>
 
@@ -290,6 +295,14 @@
                    class="btn btn-secondary">
                     Check the Hazard Map
                 </a>
+
+                <button type="button"
+                        class="hero-motion-toggle"
+                        data-hero-motion-toggle
+                        aria-pressed="false"
+                        hidden>
+                    Pause background
+                </button>
 
             </div>
 </section>
@@ -318,6 +331,8 @@
                         aria-label="Scrollable neighborhoods ranked by completed checklists"
                         tabindex="0"></ol>
                 </div>
+                <p class="neighborhood-progress-status" data-neighborhood-status
+                   role="status" aria-live="polite">Loading neighborhood progress…</p>
             </div>
         </section>
 
@@ -352,8 +367,12 @@
 
         <section class="home-project-feature" aria-labelledby="home-project-heading">
             <img
-                src="https://cdn.phototourl.com/anon/2026-11-14-4c704735-63d5-45b9-b36d-662d1230a8ec.jpg"
+                src="buildsj-team-photo.jpg"
                 alt="Build SJ student team"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
                 data-motion-photo>
             <div class="home-project-copy">
                 <h2 id="home-project-heading">Made by Local Students</h2>
@@ -403,14 +422,14 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
 
     <script src="supabase-client.js"></script>
-    <script src="neighborhood-progress.js?v=21"></script>
+    <script src="neighborhood-progress.js?v=22"></script>
 
     <script src="address-lookup.js?v=2"></script>
     <script src="address-storage.js?v=2"></script>
 
     <script src="nav-auth.js"></script>
     <script src="mobile-menu.js" defer></script>
-    <script src="motion-effects.js?v=8" defer></script>
+    <script src="motion-effects.js?v=11" defer></script>
 
 </body>
 </html>

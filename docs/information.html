@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>Evacuation Information | Build SJ</title>
 
@@ -20,9 +20,9 @@
     <link rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap">
 
-    <link rel="stylesheet" href="theme.css?v=7">
-    <link rel="stylesheet" href="information.css?v=9">
-    <link rel="stylesheet" href="motion-effects.css?v=4">
+    <link rel="stylesheet" href="theme.css?v=9">
+    <link rel="stylesheet" href="information.css?v=10">
+    <link rel="stylesheet" href="motion-effects.css?v=7">
 </head>
 
 <body class="information-page">
@@ -385,7 +385,7 @@
                             </li>
 
                             <li>
-                                <strong>If you are trapped, call 911.</strong>
+                                <strong>If you are trapped, call <a class="emergency-call-link" href="tel:911">911</a>.</strong>
                                 Give your location, turn on the lights, and shelter in a closed room away from exterior walls.
                             </li>
 
@@ -534,7 +534,8 @@
             },
             "https://www.sanjoseca.gov/your-government/departments-offices/fire-department": {
                 description: "Our city's fire department, with wildfire preparedness guides for homes and families.",
-                useWhen: "You're getting your home and household ready. In an emergency, call 911."
+                useWhen: "You're getting your home and household ready. In an emergency, call",
+                phoneNumber: "911"
             }
         };
 
@@ -566,6 +567,13 @@
 
                 useWhen.appendChild(useWhenLabel);
                 useWhen.appendChild(document.createTextNode(info.useWhen));
+                if (info.phoneNumber) {
+                    const phoneLink = document.createElement("a");
+                    phoneLink.className = "emergency-call-link";
+                    phoneLink.href = "tel:" + info.phoneNumber;
+                    phoneLink.textContent = info.phoneNumber;
+                    useWhen.append(phoneLink, document.createTextNode("."));
+                }
 
                 resourceDescription.appendChild(description);
                 resourceDescription.appendChild(useWhen);
@@ -599,7 +607,7 @@
 
 
 <script src="mobile-menu.js" defer></script>
-<script src="motion-effects.js?v=8" defer></script>
+<script src="motion-effects.js?v=11" defer></script>
 <script>
     document.querySelectorAll("a[href]").forEach(link => {
         if (

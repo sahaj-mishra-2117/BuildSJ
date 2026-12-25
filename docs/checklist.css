@@ -535,7 +535,6 @@ body.checklist-page {
 .checklist-page progress::-webkit-progress-value {
     background: var(--fill);
     border-radius: var(--radius-pill);
-    transition: width 0.35s ease;
 }
 
 .checklist-page progress::-moz-progress-bar {
@@ -751,20 +750,64 @@ body.checklist-page {
 }
 
 .checklist-page .checklist-item input[type="checkbox"] {
+    position: relative;
+    z-index: 1;
     width: 18px;
     height: 18px;
     margin: 2px 0 0;
-    accent-color: var(--brand-700);
+    opacity: 0;
+    appearance: none;
+    -webkit-appearance: none;
     cursor: pointer;
 }
 
 .checklist-page .checklist-item label {
+    position: relative;
     color: var(--ink-soft);
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.5;
     cursor: pointer;
     transition: color 0.2s ease;
+}
+
+.checklist-page .checklist-item label::before {
+    position: absolute;
+    top: 2px;
+    left: -34px;
+    width: 18px;
+    height: 18px;
+    content: "";
+    background: var(--surface);
+    border: 2px solid var(--brand-700);
+    border-radius: 4px;
+}
+
+.checklist-page .checklist-item label::after {
+    position: absolute;
+    top: 5px;
+    left: -28px;
+    width: 5px;
+    height: 9px;
+    content: "";
+    border-right: 2px solid var(--surface);
+    border-bottom: 2px solid var(--surface);
+    opacity: 0;
+    transform: rotate(45deg) scale(0.2);
+}
+
+.checklist-page .checklist-item input:checked + label::before {
+    background: var(--brand-700);
+}
+
+.checklist-page .checklist-item input:checked + label::after {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+}
+
+.checklist-page .checklist-item input:focus-visible + label::before {
+    outline: 3px solid var(--brand-700);
+    outline-offset: 3px;
 }
 
 
@@ -777,7 +820,7 @@ body.checklist-page {
 }
 
 .checklist-page .checklist-item:has(input:checked) label {
-    color: var(--ink-disabled);
+    color: var(--muted);
     text-decoration: line-through;
     text-decoration-color: var(--line-neutral);
 }
@@ -2001,6 +2044,20 @@ body.checklist-page {
         width: 24px;
         height: 24px;
         margin-top: 0;
+    }
+
+    .checklist-page .checklist-item label::before {
+        top: 0;
+        left: -38px;
+        width: 24px;
+        height: 24px;
+    }
+
+    .checklist-page .checklist-item label::after {
+        top: 5px;
+        left: -30px;
+        width: 7px;
+        height: 12px;
     }
 
     .checklist-page .checklist-item label {

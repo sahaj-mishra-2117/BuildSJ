@@ -295,6 +295,27 @@ document.addEventListener("DOMContentLoaded", () => {
         return normalized;
     }
     const checklistTabs = Array.from(document.querySelectorAll(".checklist-tab"));
+    const checklistReturnStateKey = "buildSJ.checklist.return";
+    let checklistReturnState = null;
+    try {
+        const savedState = sessionStorage.getItem(checklistReturnStateKey);
+        sessionStorage.removeItem(checklistReturnStateKey);
+        if (savedState) {
+            const parsedState = JSON.parse(savedState);
+            if (
+                parsedState &&
+                typeof parsedState.scrollY === "number" &&
+                Number.isFinite(parsedState.scrollY) &&
+                parsedState.scrollY >= 0 &&
+                (typeof parsedState.anchorTop !== "number" ||
+                    Number.isFinite(parsedState.anchorTop))
+            ) {
+                checklistReturnState = parsedState;
+            }
+        }
+    } catch (error) {
+        console.warn("Could not restore your checklist position:", error.message || error);
+    }
     const progressBar = document.getElementById("progress-bar");
     const progressText = document.getElementById("progress-text");
     const readinessSummary = document.getElementById("readiness-next-summary");
@@ -302,6 +323,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const submitButton = document.getElementById("submit-checklist");
     const submitStatus = document.getElementById("submit-status");
     const signInPrompt = document.getElementById("checklist-signin-prompt");
+    let previousProgressPercentage = null;
+    let progressAnimationFrame = 0;
 
     if (!checkboxes.length || !submitButton || !progressBar || !progressText || !submitStatus) return;
 
@@ -344,6 +367,35 @@ document.addEventListener("DOMContentLoaded", () => {
         if (event.target === signInPrompt) closeChecklistSignInPrompt();
     });
 
+    function saveChecklistReturnState() {
+        const selectedTab = checklistTabs.find(tab =>
+            tab.getAttribute("aria-selected") === "true"
+        );
+        const selectedPanel = selectedTab &&
+            document.getElementById(selectedTab.getAttribute("aria-controls"));
+        const visibleItem = selectedPanel &&
+            Array.from(selectedPanel.querySelectorAll(".checklist-item")).find(item => {
+                const rect = item.getBoundingClientRect();
+                return rect.bottom > 0 && rect.top < window.innerHeight;
+            });
+        const anchorCheckbox = visibleItem && visibleItem.querySelector(".task-item");
+        const anchorTop = visibleItem
+            ? visibleItem.getBoundingClientRect().top
+            : null;
+        try {
+            sessionStorage.setItem(checklistReturnStateKey, JSON.stringify({
+                tabId: selectedTab ? selectedTab.id : "",
+                scrollY: window.scrollY,
+                anchorId: anchorCheckbox ? anchorCheckbox.id : "",
+                anchorTop
+            }));
+        } catch (error) {
+            console.warn("Could not save your checklist position:", error.message || error);
+        }
+    }
+
+    window.addEventListener("pagehide", saveChecklistReturnState);
+
     function activateChecklistTab(selectedTab, moveFocus = false) {
         checklistTabs.forEach(tab => {
             const isSelected = tab === selectedTab;
@@ -355,6 +407,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         if (moveFocus) selectedTab.focus();
+        saveChecklistReturnState();
     }
 
     function initializeChecklistTabs() {
@@ -375,9 +428,27 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        const selectedTab = checklistTabs.find(tab => tab.getAttribute("aria-selected") === "true")
-            || checklistTabs[0];
+        const returnTab = checklistReturnState &&
+            checklistTabs.find(tab => tab.id === checklistReturnState.tabId);
+        const selectedTab = returnTab ||
+            checklistTabs.find(tab => tab.getAttribute("aria-selected") === "true") ||
+            checklistTabs[0];
         activateChecklistTab(selectedTab);
+        if (checklistReturnState && !window.location.hash) {
+            window.requestAnimationFrame(() => {
+                const anchor = checklistReturnState.anchorId &&
+                    document.getElementById(checklistReturnState.anchorId);
+                const anchorItem = anchor && anchor.closest(".checklist-item");
+                const anchorOffset = anchorItem &&
+                    typeof checklistReturnState.anchorTop === "number"
+                    ? anchorItem.getBoundingClientRect().top - checklistReturnState.anchorTop
+                    : 0;
+                window.scrollTo({
+                    top: anchorItem ? window.scrollY + anchorOffset : checklistReturnState.scrollY,
+                    behavior: "instant"
+                });
+            });
+        }
     }
 
     function updateTabProgress() {
@@ -424,7 +495,52 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateProgress() {
         const { checkedCount, percentage } = getProgressState();
-        progressBar.value = percentage;
+        const prefersReducedMotion = window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const animateProgress = previousProgressPercentage !== null && !prefersReducedMotion;
+        if (
+            !prefersReducedMotion &&
+            previousProgressPercentage !== null &&
+            [25, 50, 70, 100].some(milestone =>
+                previousProgressPercentage < milestone && percentage >= milestone
+            )
+        ) {
+            progressBar.classList.remove("motion-progress-milestone");
+            window.requestAnimationFrame(() => {
+                progressBar.classList.add("motion-progress-milestone");
+            });
+        }
+
+        if (progressAnimationFrame) {
+            window.cancelAnimationFrame(progressAnimationFrame);
+            progressAnimationFrame = 0;
+        }
+        if (!animateProgress || progressBar.value === percentage) {
+            progressBar.value = percentage;
+        } else {
+            const startValue = progressBar.value;
+            const startTime = performance.now();
+            const duration = 360;
+
+            function animateProgressValue(time) {
+                const reducedDuringAnimation = window.matchMedia &&
+                    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                const progress = Math.min((time - startTime) / duration, 1);
+                const easedProgress = 1 - Math.pow(1 - progress, 3);
+                progressBar.value = startValue + (percentage - startValue) * easedProgress;
+
+                if (reducedDuringAnimation || progress >= 1) {
+                    progressBar.value = percentage;
+                    progressAnimationFrame = 0;
+                    return;
+                }
+
+                progressAnimationFrame = window.requestAnimationFrame(animateProgressValue);
+            }
+
+            progressAnimationFrame = window.requestAnimationFrame(animateProgressValue);
+        }
+        previousProgressPercentage = percentage;
         progressBar.setAttribute(
             "aria-valuetext",
             `${checkedCount} of ${checkboxes.length} items complete (${percentage}%)`
@@ -438,6 +554,12 @@ document.addEventListener("DOMContentLoaded", () => {
         updateTabProgress();
         updateReadinessNextSteps();
     }
+
+    progressBar.addEventListener("animationend", event => {
+        if (event.animationName === "motion-progress-pulse") {
+            progressBar.classList.remove("motion-progress-milestone");
+        }
+    });
 
     async function saveAnswer(checkbox, checked) {
         const { error } = await supabaseClient.rpc("set_checklist_answer", {

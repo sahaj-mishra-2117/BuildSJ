@@ -1306,3 +1306,15 @@ h1 {
         text-align: center;
     }
 }
+
+@media (max-width: 600px) {
+    body {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .site-nav {
+        padding-top: calc(12px + env(safe-area-inset-top));
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+    }
+}

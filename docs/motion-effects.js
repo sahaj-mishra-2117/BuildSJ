@@ -9,6 +9,124 @@
         return !reduceMotionQuery || !reduceMotionQuery.matches;
     }
 
+    var backToTopButton = document.createElement("button");
+    backToTopButton.type = "button";
+    backToTopButton.className = "back-to-top";
+    backToTopButton.setAttribute("aria-label", "Back to top");
+    backToTopButton.textContent = "↑ Top";
+    backToTopButton.hidden = true;
+    document.body.appendChild(backToTopButton);
+
+    function syncBackToTopButton() {
+        var visible = window.scrollY > 560 || document.activeElement === backToTopButton;
+        backToTopButton.hidden = !visible;
+        backToTopButton.classList.toggle("is-visible", visible);
+    }
+
+    backToTopButton.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: motionAllowed() ? "smooth" : "auto"
+        });
+    });
+    backToTopButton.addEventListener("focusout", syncBackToTopButton);
+    window.addEventListener("scroll", syncBackToTopButton, { passive: true });
+    window.addEventListener("resize", syncBackToTopButton, { passive: true });
+
+    var networkStatus = document.createElement("p");
+    var onlineNoticeTimer = 0;
+    networkStatus.className = "network-status";
+    networkStatus.setAttribute("role", "status");
+    networkStatus.setAttribute("aria-live", "polite");
+    networkStatus.hidden = true;
+    document.body.appendChild(networkStatus);
+
+    function showOfflineNotice() {
+        window.clearTimeout(onlineNoticeTimer);
+        networkStatus.textContent =
+            "You're offline. Account updates won't sync until you reconnect.";
+        networkStatus.hidden = false;
+    }
+
+    function showOnlineNotice() {
+        networkStatus.textContent =
+            "Your device is back online. Retry if an update still fails.";
+        networkStatus.hidden = false;
+        window.clearTimeout(onlineNoticeTimer);
+        onlineNoticeTimer = window.setTimeout(function () {
+            networkStatus.hidden = true;
+        }, 5000);
+    }
+
+    if (navigator.onLine === false) {
+        showOfflineNotice();
+    }
+    window.addEventListener("offline", showOfflineNotice);
+    window.addEventListener("online", showOnlineNotice);
+
+    var heroBackground = document.querySelector("[data-motion-background]");
+    var heroMotionToggle = document.querySelector("[data-hero-motion-toggle]");
+
+    if (heroBackground && heroMotionToggle) {
+        var heroMotionManuallyPaused = false;
+        var heroBackgroundVisible = true;
+
+        function syncHeroBackgroundMotion() {
+            var allowed = motionAllowed();
+            heroMotionToggle.hidden = !allowed;
+            heroBackground.classList.toggle("motion-background-active", allowed);
+            heroBackground.classList.toggle(
+                "motion-background-user-paused",
+                heroMotionManuallyPaused
+            );
+            heroBackground.classList.toggle(
+                "motion-paused",
+                !allowed || document.hidden || !heroBackgroundVisible
+            );
+            heroMotionToggle.setAttribute("aria-pressed", String(heroMotionManuallyPaused));
+            heroMotionToggle.setAttribute(
+                "aria-label",
+                heroMotionManuallyPaused ? "Resume background movement" : "Pause background movement"
+            );
+            heroMotionToggle.textContent = heroMotionManuallyPaused
+                ? "Resume background"
+                : "Pause background";
+        }
+
+        heroMotionToggle.addEventListener("click", function () {
+            heroMotionManuallyPaused = !heroMotionManuallyPaused;
+            syncHeroBackgroundMotion();
+        });
+
+        function updateHeroBackgroundVisibility() {
+            var rect = heroBackground.getBoundingClientRect();
+            heroBackgroundVisible = rect.bottom > 0 && rect.top < window.innerHeight;
+            syncHeroBackgroundMotion();
+        }
+
+        if ("IntersectionObserver" in window) {
+            var heroBackgroundObserver = new IntersectionObserver(function (entries) {
+                heroBackgroundVisible = entries[0].isIntersecting;
+                syncHeroBackgroundMotion();
+            }, { rootMargin: "40px" });
+            heroBackgroundObserver.observe(heroBackground);
+        } else {
+            window.addEventListener("scroll", updateHeroBackgroundVisibility, { passive: true });
+            window.addEventListener("resize", updateHeroBackgroundVisibility, { passive: true });
+        }
+
+        document.addEventListener("visibilitychange", syncHeroBackgroundMotion);
+        if (reduceMotionQuery) {
+            if (reduceMotionQuery.addEventListener) {
+                reduceMotionQuery.addEventListener("change", syncHeroBackgroundMotion);
+            } else if (reduceMotionQuery.addListener) {
+                reduceMotionQuery.addListener(syncHeroBackgroundMotion);
+            }
+        }
+
+        syncHeroBackgroundMotion();
+    }
+
     var tabList = document.querySelector(".checklist-tab-list");
 
     function animatePanel(panel) {
@@ -79,8 +197,54 @@
     }
 
     var mapTabs = document.querySelectorAll("[data-map-top-tab]");
+    var mapTabList = document.querySelector(".map-top-tabs");
+
+    function updateMapTabIndicator() {
+        if (!mapTabList) {
+            return;
+        }
+
+        var selectedTab = mapTabList.querySelector('[data-map-top-tab][aria-selected="true"]');
+        if (!selectedTab) {
+            return;
+        }
+
+        var listRect = mapTabList.getBoundingClientRect();
+        var tabRect = selectedTab.getBoundingClientRect();
+        var innerWidth = Math.max(0, listRect.width - 6);
+
+        mapTabList.style.setProperty(
+            "--map-tab-indicator-x",
+            Math.max(0, tabRect.left - listRect.left - 3) + "px"
+        );
+        mapTabList.style.setProperty(
+            "--map-tab-indicator-scale",
+            innerWidth ? String(tabRect.width / innerWidth) : "0"
+        );
+        mapTabList.setAttribute("data-indicator-ready", "");
+    }
+
+    if (mapTabs.length && mapTabList) {
+        updateMapTabIndicator();
+        mapTabs.forEach(function (tab) {
+            tab.addEventListener("click", updateMapTabIndicator);
+            tab.addEventListener("keydown", updateMapTabIndicator);
+        });
+
+        if ("ResizeObserver" in window) {
+            var mapTabSizeObserver = new ResizeObserver(updateMapTabIndicator);
+            mapTabSizeObserver.observe(mapTabList);
+            mapTabs.forEach(function (tab) {
+                mapTabSizeObserver.observe(tab);
+            });
+        } else {
+            window.addEventListener("resize", updateMapTabIndicator, { passive: true });
+        }
+    }
+
     if (mapTabs.length && "MutationObserver" in window) {
         var mapTabObserver = new MutationObserver(function (records) {
+            updateMapTabIndicator();
             if (records.some(function (record) {
                 return record.target.getAttribute("aria-selected") === "true";
             })) {
@@ -263,6 +427,12 @@
             document.querySelectorAll(".motion-tap").forEach(function (target) {
                 target.classList.remove("motion-tap");
             });
+            document.querySelectorAll(".motion-check-draw").forEach(function (target) {
+                target.classList.remove("motion-check-draw");
+            });
+            document.querySelectorAll(".motion-progress-milestone").forEach(function (target) {
+                target.classList.remove("motion-progress-milestone");
+            });
             document.querySelectorAll("[data-star-border].is-star-playing").forEach(function (target) {
                 target.classList.remove("is-star-playing");
             });
@@ -301,6 +471,28 @@
         });
     }
 
+    document.addEventListener("change", function (event) {
+        var checkbox = event.target;
+        if (
+            !checkbox.matches ||
+            !checkbox.matches(".checklist-page .checklist-item input[type='checkbox']") ||
+            !checkbox.checked ||
+            !motionAllowed()
+        ) {
+            return;
+        }
+
+        var label = checkbox.labels && checkbox.labels[0];
+        if (!label) {
+            return;
+        }
+
+        label.classList.remove("motion-check-draw");
+        window.requestAnimationFrame(function () {
+            label.classList.add("motion-check-draw");
+        });
+    });
+
     document.addEventListener("pointerdown", function (event) {
         if (!motionAllowed() || !event.target.closest) {
             return;
@@ -309,6 +501,14 @@
         var target = event.target.closest(
             "button:not(:disabled), a[href], summary, input[type='checkbox']"
         );
+        if (!target) {
+            target = event.target.closest(
+                ".home-page .home-action-list > li, .home-page .neighborhood-count-panel, " +
+                ".home-page .home-project-feature, .checklist-page .checklist-item, " +
+                ".checklist-page .progress-panel, .checklist-page .checklist-address-panel, " +
+                ".neighborhood-chart-row, .map-top-row"
+            );
+        }
         if (!target) {
             return;
         }
@@ -332,8 +532,17 @@
         if (event.target.classList.contains("motion-panel-enter")) {
             event.target.classList.remove("motion-panel-enter");
         }
-        if (event.target.classList.contains("motion-tap")) {
+        if (
+            event.animationName === "motion-tap-bounce" &&
+            event.target.classList.contains("motion-tap")
+        ) {
             event.target.classList.remove("motion-tap");
+        }
+        if (
+            event.animationName === "motion-checkmark-draw" &&
+            event.target.classList.contains("motion-check-draw")
+        ) {
+            event.target.classList.remove("motion-check-draw");
         }
     });
 })();

@@ -54,6 +54,14 @@
   }
 
   function initPickerToggle() {
+    const searchInput = document.querySelector(".leaflet-control-geocoder input");
+    if (searchInput) {
+      searchInput.type = "search";
+      searchInput.inputMode = "search";
+      searchInput.autocomplete = "street-address";
+      searchInput.setAttribute("aria-label", "Search for an address or place");
+    }
+
     const overlays = document.querySelector(".leaflet-control-layers-overlays");
     if (!overlays || overlays.querySelector("[data-buildsj-picker-toggle]")) return;
 

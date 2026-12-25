@@ -343,6 +343,29 @@ width: 100%;
     border-color: var(--brand-800);
 }
 
+.home-page .hero-motion-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    color: var(--surface);
+    background: var(--white-08);
+    border: 1px solid var(--white-75);
+    border-radius: var(--radius-control);
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.home-page .hero-motion-toggle[hidden] {
+    display: none;
+}
+
+.home-page .hero-motion-toggle:hover {
+    background: var(--white-18);
+}
+
 .home-page .hero .btn-secondary {
     color: var(--surface);
     background: var(--white-08);
@@ -1810,6 +1833,9 @@ width: 100%;
 }
 
 .home-page .home-action-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
     color: var(--brand-800);
     font-size: 0.88rem;
     font-weight: 600;
@@ -2603,7 +2629,7 @@ html {
     .home-page .home-action-list a {
         display: inline-flex;
         align-items: center;
-        min-height: 44px;
+        min-height: 48px;
         font-size: 1rem;
     }
 
@@ -2614,7 +2640,7 @@ html {
     .home-page .home-project-copy > a {
         display: inline-flex;
         align-items: center;
-        min-height: 44px;
+        min-height: 48px;
         font-size: 1rem;
     }
 

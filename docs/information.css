@@ -846,6 +846,14 @@ body.information-page {
     color: var(--ink);
 }
 
+.information-page .emergency-call-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    vertical-align: middle;
+}
+
 .information-page .resource-description strong {
     font-weight: 700;
 }

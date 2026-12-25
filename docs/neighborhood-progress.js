@@ -495,6 +495,7 @@
 
         if (completedTotal < 2) {
             if (status) {
+                status.hidden = false;
                 status.textContent = completedTotal === 0
                     ? "Be the first neighbor to finish a checklist, and the chart will grow from there."
                     : "One neighbor has finished a checklist so far. The chart will appear as more neighbors join in.";
@@ -599,11 +600,20 @@
         }
         if (status) {
             status.textContent = "";
+            status.hidden = true;
         }
         renderPersonalStatus(panel, entries, context);
     }
 
     async function refresh() {
+        panels.forEach(panel => {
+            const status = panel.querySelector("[data-neighborhood-status]");
+            if (status) {
+                status.hidden = false;
+                status.textContent = "Loading neighborhood progress…";
+            }
+        });
+
         const context = await loadCurrentProfileContext();
         updateChecklistCtas(context);
 
@@ -628,7 +638,10 @@
                 setCompletedTotal(total, null);
                 setCompletedCaption(panel.querySelector("[data-neighborhood-caption]"), null);
                 setChartSummary(panel.querySelector("[data-neighborhood-summary]"), []);
-                if (status) status.textContent = "Refresh the page to try again.";
+                if (status) {
+                    status.hidden = false;
+                    status.textContent = "We couldn't load neighborhood progress. Check your connection and refresh to try again.";
+                }
                 if (list) list.replaceChildren();
                 if (chart) chart.hidden = true;
                 if (chartSwitch) chartSwitch.hidden = true;
