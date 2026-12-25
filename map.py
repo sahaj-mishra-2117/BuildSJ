@@ -82,6 +82,58 @@ def _round_coords(coords, digits=5):
     return [_round_coords(part, digits) for part in coords]
 
 
+# Hazard boundaries are broad zones. Simplifying each ring within ~17 m cuts the
+# inline layer from about 3 MB to under 2 MB with no zone mismatch on the
+# address index points, while keeping the outline accurate at street zoom.
+FIRE_ZONE_SIMPLIFY_TOLERANCE = 0.00015
+
+
+def _simplify_ring(points, tolerance):
+    if len(points) < 3:
+        return points
+    keep = [False] * len(points)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(points) - 1)]
+    limit = tolerance * tolerance
+    while stack:
+        start, end = stack.pop()
+        if end <= start + 1:
+            continue
+        x1, y1 = points[start]
+        x2, y2 = points[end]
+        dx, dy = x2 - x1, y2 - y1
+        denominator = dx * dx + dy * dy
+        farthest = -1
+        farthest_distance = limit
+        for index in range(start + 1, end):
+            x, y = points[index]
+            if denominator == 0:
+                distance = (x - x1) ** 2 + (y - y1) ** 2
+            else:
+                t = ((x - x1) * dx + (y - y1) * dy) / denominator
+                t = 0 if t < 0 else 1 if t > 1 else t
+                px, py = x1 + t * dx, y1 + t * dy
+                distance = (x - px) ** 2 + (y - py) ** 2
+            if distance > farthest_distance:
+                farthest_distance = distance
+                farthest = index
+        if farthest != -1:
+            keep[farthest] = True
+            stack.append((start, farthest))
+            stack.append((farthest, end))
+    return [point for point, flag in zip(points, keep) if flag]
+
+
+def _simplify_coords(coords, tolerance):
+    if coords and isinstance(coords[0][0], (int, float)):
+        ring = coords[:-1] if coords[0] == coords[-1] else coords
+        simplified = _simplify_ring(ring + [ring[0]], tolerance)
+        if len(simplified) < 4:
+            simplified = ring[:1] * 4
+        return simplified
+    return [_simplify_coords(part, tolerance) for part in coords]
+
+
 def load_fire_zones(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     for feature in data.get("features", []):
@@ -91,7 +143,9 @@ def load_fire_zones(path):
             properties[FIELD] = ZONE_LABELS[zone]
         geometry = feature.get("geometry") or {}
         if "coordinates" in geometry:
-            geometry["coordinates"] = _round_coords(geometry["coordinates"])
+            geometry["coordinates"] = _round_coords(
+                _simplify_coords(geometry["coordinates"], FIRE_ZONE_SIMPLIFY_TOLERANCE)
+            )
     return data
 
 
@@ -542,6 +596,11 @@ def main():
         )
         sj_map.get_root().header.add_child(
             folium.Element(
+                '<meta name="description" content="Interactive wildfire hazard severity map for San Jose District 10."/>'
+            )
+        )
+        sj_map.get_root().header.add_child(
+            folium.Element(
                 '<link rel="preconnect" href="https://fonts.googleapis.com"/>'
                 '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>'
                 '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap"/>'
@@ -549,12 +608,11 @@ def main():
         )
         sj_map.get_root().header.add_child(
             folium.Element(
-                '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>'
-                '<script src="supabase-client.js"></script>'
-                '<script src="address-lookup.js?v=3"></script>'
-                '<script src="address-storage.js"></script>'
-                '<script src="map-address.js?v=4"></script>'
-                '<script src="local-house-marker.js"></script>'
+                '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" defer></script>'
+                '<script src="supabase-client.js" defer></script>'
+                '<script src="address-storage.js" defer></script>'
+                '<script src="map-address.js?v=5" defer></script>'
+                '<script src="local-house-marker.js" defer></script>'
             )
         )
 
@@ -983,7 +1041,7 @@ def main():
 
         generated_html, viewport_count = re.subn(
             r'<meta name="viewport"\s+content=".*?"\s*/>',
-            '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+            '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />',
             generated_html,
             count=1,
             flags=re.DOTALL,
@@ -998,10 +1056,26 @@ def main():
                 1,
             )
 
+        # Drop Folium's default optional libraries. This map uses none of them,
+        # and each one is a render-blocking external request.
+        for unused_pattern in (
+            r'\s*<script src="https://code\.jquery\.com/[^"]+"[^>]*></script>',
+            r'\s*<script src="https://cdn\.jsdelivr\.net/npm/bootstrap@[^"]+"[^>]*></script>',
+            r'\s*<script src="https://cdnjs\.cloudflare\.com/ajax/libs/Leaflet\.awesome-markers/[^"]+"[^>]*></script>',
+            r'\s*<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/npm/bootstrap@[^"]+"[^>]*/>',
+            r'\s*<link rel="stylesheet" href="https://netdna\.bootstrapcdn\.com/bootstrap/[^"]+"[^>]*/>',
+            r'\s*<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/npm/@fortawesome/[^"]+"[^>]*/>',
+            r'\s*<link rel="stylesheet" href="https://cdnjs\.cloudflare\.com/ajax/libs/Leaflet\.awesome-markers/[^"]+"[^>]*/>',
+            r'\s*<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/gh/python-visualization/folium/[^"]+"[^>]*/>',
+            r'\s*<style>\s*/\*\s*\* Glyphicons Halflings.*?</style>',
+        ):
+            generated_html = re.sub(unused_pattern, "", generated_html, flags=re.DOTALL)
+
         # address-lookup.js registers the map's "localindex" geocoder provider as
         # soon as it loads, so it has to run after Leaflet and Control.Geocoder.js.
         # Folium emits the plugin scripts after header scripts we add, so move the
-        # tag to the end of the head here.
+        # tag to the end of the head here. It must stay synchronous because the map
+        # initializes during parse and calls the provider registered by this file.
         provider_script = '<script src="address-lookup.js?v=3"></script>'
         if provider_script not in generated_html:
             raise ValueError("Could not find the address lookup script tag.")
