@@ -9,6 +9,7 @@
   let searchTimer = null;
   let lookupPromise = null;
   let savingAddress = false;
+  let zoneNeighborhoodsPromise = null;
   const LOADING_MESSAGE = "Loading address lookup…";
 
   /* The lookup runs against addresses.json in this folder, not a remote
@@ -35,6 +36,42 @@
         });
     }
     return lookupPromise;
+  }
+
+  function loadZoneNeighborhoods() {
+    if (!zoneNeighborhoodsPromise) {
+      zoneNeighborhoodsPromise = fetch(new URL("response_zone_neighborhoods.json", document.baseURI))
+        .then(response => {
+          if (!response.ok) throw new Error(`Response zone list unavailable (${response.status}).`);
+          return response.json();
+        })
+        .catch(error => {
+          zoneNeighborhoodsPromise = null;
+          throw error;
+        });
+    }
+    return zoneNeighborhoodsPromise;
+  }
+
+  function normalizeNeighborhoodName(name) {
+    return String(name || "").replace(/\s+n\.?a\.?c?\.?$/i, "").trim().toLowerCase();
+  }
+
+  /* The map counts a neighborhood without a response zone as Unassigned.
+     Use the same list here so the checklist says the same thing. */
+  async function responseZoneFor(record) {
+    if (!record || record.outsideDistrict10) return { known: false, zone: null };
+    let zoneNeighborhoods;
+    try {
+      zoneNeighborhoods = await loadZoneNeighborhoods();
+    } catch (error) {
+      console.warn("Could not load the response zone list:", error.message || error);
+      return { known: false, zone: null };
+    }
+    const key = normalizeNeighborhoodName(record.neighborhood);
+    if (!key) return { known: true, zone: null };
+    const zone = zoneNeighborhoods[key];
+    return { known: true, zone: Number.isInteger(zone) && zone >= 1 ? zone : null };
   }
 
   function closeSuggestions() {
@@ -112,6 +149,11 @@
     return;
   }
 
+  const zoneResult = await responseZoneFor(record);
+  const zonePrefix = zoneResult.known && zoneResult.zone === null
+    ? "This address is not inside any response zone, so it counts as Unassigned. "
+    : "";
+
   const coordinates = [Number(record.lng), Number(record.lat)];
   if (Number.isFinite(coordinates[0]) && Number.isFinite(coordinates[1])) {
     try {
@@ -137,6 +179,10 @@
     status.textContent = addressSaved
       ? "Your address is saved on this device."
       : "Your address couldn't be saved on this device.";
+  }
+
+  if (zonePrefix) {
+    status.textContent = zonePrefix + status.textContent;
   }
 
   window.neighborhoodProgress?.refresh();
