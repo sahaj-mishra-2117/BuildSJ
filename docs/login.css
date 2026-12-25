@@ -27,7 +27,7 @@ html {
 
 body {
   font-family: var(--sans);
-  background: var(--page, #f8f6f3);
+  background: var(--brand-950);
   color: var(--ink);
   min-height: 100vh;
   display: flex;
