@@ -10,6 +10,7 @@
   "use strict";
 
   const DATA_URL = "addresses.json";
+  const DISTRICT_URL = "district10_boundary.geojson";
   const SUGGESTION_LIMIT = 6;
   const NEIGHBORHOOD_RADIUS_METERS = 400;
   const FIRE_ZONE_RADIUS_METERS = 2000;
@@ -61,18 +62,81 @@
   function loadIndex() {
     if (indexPromise) return indexPromise;
 
-    indexPromise = fetch(new URL(DATA_URL, document.baseURI))
+    const addressesPromise = fetch(new URL(DATA_URL, document.baseURI))
       .then(response => {
         if (!response.ok) throw new Error(`Address index unavailable (${response.status}).`);
         return response.json();
-      })
-      .then(json => buildIndex(json))
+      });
+    const districtPromise = fetch(new URL(DISTRICT_URL, document.baseURI))
+      .then(response => {
+        if (!response.ok) throw new Error(`District 10 boundary unavailable (${response.status}).`);
+        return response.json();
+      });
+
+    indexPromise = Promise.all([addressesPromise, districtPromise])
+      .then(([json, boundary]) => buildIndex(json, boundary))
       .catch(error => {
         indexPromise = null;
         throw error;
       });
 
     return indexPromise;
+  }
+
+  function pointInRing(ring, lng, lat) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = ring[i][0];
+      const yi = ring[i][1];
+      const xj = ring[j][0];
+      const yj = ring[j][1];
+      if ((yi > lat) !== (yj > lat) && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  }
+
+  function buildDistrictBoundary(geojson) {
+    const features = geojson && Array.isArray(geojson.features) ? geojson.features : [];
+    const feature = features.find(item => {
+      const properties = (item && item.properties) || {};
+      return String(properties.DISTRICT ?? properties.district ?? "") === "10";
+    }) || features[0];
+    const geometry = feature && feature.geometry;
+    const polygons = geometry && geometry.type === "Polygon"
+      ? [geometry.coordinates]
+      : geometry && geometry.type === "MultiPolygon"
+        ? geometry.coordinates
+        : [];
+    const shapes = [];
+
+    for (const polygon of polygons) {
+      const outer = Array.isArray(polygon) ? polygon[0] : null;
+      if (!Array.isArray(outer) || outer.length < 3) continue;
+      const lngs = outer.map(point => point[0]);
+      const lats = outer.map(point => point[1]);
+      shapes.push({
+        outer,
+        holes: polygon.slice(1).filter(hole => Array.isArray(hole) && hole.length >= 3),
+        bbox: [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)],
+      });
+    }
+
+    if (!shapes.length) throw new Error("District 10 boundary is malformed.");
+    return shapes;
+  }
+
+  function insideDistrict(boundary, lat, lng) {
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return false;
+    for (const shape of boundary) {
+      const [minLng, minLat, maxLng, maxLat] = shape.bbox;
+      if (lng < minLng || lng > maxLng || lat < minLat || lat > maxLat) continue;
+      if (!pointInRing(shape.outer, lng, lat)) continue;
+      if (shape.holes.some(hole => pointInRing(hole, lng, lat))) continue;
+      return true;
+    }
+    return false;
   }
 
   /* Version 2 stores each address as a short row array next to interned
@@ -99,11 +163,12 @@
     }));
   }
 
-  function buildIndex(json) {
+  function buildIndex(json, boundaryGeojson) {
     if (!json || !Array.isArray(json.addresses)) {
       throw new Error("Address index is malformed.");
     }
 
+    const boundary = buildDistrictBoundary(boundaryGeojson);
     const addresses = decodeAddresses(json);
 
     /* Two source names can normalize to the same street ("Aaron Court" /
@@ -134,13 +199,18 @@
       );
     });
 
-    return { json, addresses, entries, entriesByAddress, byName };
+    return { json, addresses, entries, entriesByAddress, byName, boundary };
   }
 
-  function labelFor(index, street, housenumber, postcode) {
+  function labelFor(index, street, housenumber, postcode, outsideDistrict10 = false) {
     const line1 = housenumber ? `${housenumber} ${street}` : street;
     const city = index.json.city || "San Jose";
     const state = index.json.state || "CA";
+    if (outsideDistrict10) {
+      const place = [state, postcode].filter(Boolean).join(" ");
+      const line2 = [place, "(outside District 10)"].filter(Boolean).join(" ");
+      return [line1, line2].filter(Boolean).join(", ");
+    }
     const line2 = [city, state].join(", ");
     return [line1, [line2, postcode].filter(Boolean).join(" ")]
       .filter(Boolean)
@@ -151,6 +221,7 @@
     const address = index.addresses[position];
     const housenumber = String(address.house_number || "");
     const street = address.street || "";
+    const outsideDistrict10 = !insideDistrict(index.boundary, address.latitude, address.longitude);
 
     return {
       street,
@@ -158,10 +229,11 @@
       unit: address.unit,
       lat: address.latitude,
       lng: address.longitude,
-      neighborhood: address.neighborhood,
+      neighborhood: outsideDistrict10 ? null : address.neighborhood,
       fireZone: address.fire_zone,
       postcode: address.postcode,
-      label: labelFor(index, street, housenumber, address.postcode),
+      outsideDistrict10,
+      label: labelFor(index, street, housenumber, address.postcode, outsideDistrict10),
       ...extra,
     };
   }
@@ -171,7 +243,7 @@
     const middle = entry.numbers[Math.floor(entry.numbers.length / 2)];
     const record = recordFor(index, middle.index);
     record.housenumber = "";
-    record.label = labelFor(index, record.street, "", record.postcode);
+    record.label = labelFor(index, record.street, "", record.postcode, record.outsideDistrict10);
     record.streetOnly = true;
     return record;
   }
@@ -350,7 +422,7 @@
         if (nearby) {
           const record = recordFor(index, nearby.index, { exactHouse: false });
           /* Label the house number actually found so nobody saves a guess. */
-          record.label = labelFor(index, record.street, record.housenumber, record.postcode);
+          record.label = labelFor(index, record.street, record.housenumber, record.postcode, record.outsideDistrict10);
           if (!seen.has(record.label)) { seen.add(record.label); results.push(record); }
           continue;
         }
@@ -434,9 +506,18 @@
     return { lat, lng };
   }
 
+  async function isInDistrict10(coordinates) {
+    const point = coordinatesOf(coordinates);
+    if (!point) return false;
+    const index = await loadIndex();
+    return insideDistrict(index.boundary, point.lat, point.lng);
+  }
+
   async function neighborhoodFor(coordinates) {
     const point = coordinatesOf(coordinates);
     if (!point) return null;
+    const index = await loadIndex();
+    if (!insideDistrict(index.boundary, point.lat, point.lng)) return null;
     const hit = await nearest(point.lat, point.lng, NEIGHBORHOOD_RADIUS_METERS);
     return hit ? hit.neighborhood : null;
   }
@@ -466,6 +547,7 @@
     nearest,
     nearestCandidates,
     label,
+    isInDistrict10,
     neighborhoodFor,
     fireZoneFor,
   };

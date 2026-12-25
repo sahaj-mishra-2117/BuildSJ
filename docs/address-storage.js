@@ -62,6 +62,11 @@
   }
 
   async function save(session, coordinates) {
+    if (validCoordinates(coordinates) && window.addressLookup?.isInDistrict10) {
+      const inDistrict10 = await window.addressLookup.isInDistrict10(coordinates);
+      if (!inDistrict10) return { neighborhood: null, outsideDistrict10: true };
+    }
+
     const changes = {};
     if (Array.isArray(coordinates)) {
       changes.neighborhood = await findNeighborhood(coordinates);

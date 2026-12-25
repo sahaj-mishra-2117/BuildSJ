@@ -58,6 +58,7 @@
 
     const note = document.createElement("small");
     if (entry.saved) note.textContent = "Your saved address";
+    else if (entry.record && entry.record.outsideDistrict10) note.textContent = "Outside District 10";
     else if (entry.record && !entry.record.housenumber) note.textContent = "Add a house number to use this address";
     if (note.textContent) option.appendChild(note);
 
@@ -103,6 +104,13 @@
   window.loadSavedAddressLocally();
   savedAddress = label;
   input.value = label;
+
+  if (record.outsideDistrict10) {
+    status.textContent = addressSaved
+      ? "This address is outside District 10. It is saved on this device, and no neighborhood or hazard zone was saved to your account."
+      : "This address is outside District 10, and it couldn't be saved on this device.";
+    return;
+  }
 
   const coordinates = [Number(record.lng), Number(record.lat)];
   if (Number.isFinite(coordinates[0]) && Number.isFinite(coordinates[1])) {
