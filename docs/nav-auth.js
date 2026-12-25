@@ -26,6 +26,13 @@ const AVATAR_TYPES = {
   "image/png": "png",
   "image/webp": "webp",
 };
+function getSupabaseClient() {
+  try {
+    return typeof supabaseClient === "undefined" ? null : supabaseClient;
+  } catch (error) {
+    return null;
+  }
+}
 function readStoredAddress() {
   try {
     return localStorage.getItem(ACCOUNT_ADDRESS_STORAGE_KEY) || "";
@@ -92,7 +99,9 @@ async function uploadAccountAvatar(file) {
     throw new Error("Choose an image smaller than 5 MB.");
   }
 
-  const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+  const client = getSupabaseClient();
+  if (!client) throw new Error("Sign in again to change your photo.");
+  const { data: sessionData, error: sessionError } = await client.auth.getSession();
   if (sessionError) throw sessionError;
   const session = sessionData.session;
   if (!session) throw new Error("Sign in again to change your photo.");
@@ -102,7 +111,7 @@ async function uploadAccountAvatar(file) {
     ? window.crypto.randomUUID()
     : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const objectPath = `${session.user.id}/${fileToken}-avatar.${AVATAR_TYPES[file.type]}`;
-  const { error: uploadError } = await supabaseClient.storage
+  const { error: uploadError } = await client.storage
     .from(AVATAR_BUCKET)
     .upload(objectPath, file, {
       cacheControl: "3600",
@@ -111,17 +120,17 @@ async function uploadAccountAvatar(file) {
     });
   if (uploadError) throw uploadError;
 
-  const { data: currentData, error: currentError } = await supabaseClient.auth.getSession();
+  const { data: currentData, error: currentError } = await client.auth.getSession();
   if (currentError) throw currentError;
   if (!currentData.session || currentData.session.user.id !== session.user.id) {
     throw new Error("Your account changed while the photo was uploading. Try again.");
   }
 
-  const { data: publicData } = supabaseClient.storage
+  const { data: publicData } = client.storage
     .from(AVATAR_BUCKET)
     .getPublicUrl(objectPath);
   const avatarUrl = `${publicData.publicUrl}?v=${Date.now()}`;
-  const { data, error } = await supabaseClient.auth.updateUser({
+  const { data, error } = await client.auth.updateUser({
     data: { avatar_url: avatarUrl, avatar_path: objectPath },
   });
   if (error) throw error;
@@ -133,7 +142,7 @@ async function uploadAccountAvatar(file) {
     previousPath.startsWith(`${session.user.id}/`) &&
     previousPath !== objectPath
   ) {
-    const { error: removeError } = await supabaseClient.storage
+    const { error: removeError } = await client.storage
       .from(AVATAR_BUCKET)
       .remove([previousPath]);
     if (removeError) {
@@ -226,7 +235,12 @@ async function updateAccountDetails(session) {
 
 function refreshAccountDetails() {
   const request = ++accountDetailsRequest;
-  supabaseClient.auth.getSession()
+  const client = getSupabaseClient();
+  if (!client) {
+    updateAccountDetails(null);
+    return;
+  }
+  client.auth.getSession()
     .then(({ data, error }) => {
       if (error) throw error;
       if (request !== accountDetailsRequest) return;
@@ -240,35 +254,46 @@ function refreshAccountDetails() {
     });
 }
 
-supabaseClient.auth.getSession().then(({ data: { session }, error }) => {
-  if (error) {
-    console.error("Could not load the signed-in account:", error.message || error);
-    return;
-  }
-  signedInUserId = session?.user?.id || null;
-  updateButtons(session);
-  updateAccountDetails(session);
-});
+const authClient = getSupabaseClient();
+if (authClient) {
+  authClient.auth.getSession()
+    .then(({ data: { session }, error }) => {
+      if (error) throw error;
+      signedInUserId = session?.user?.id || null;
+      updateButtons(session);
+      updateAccountDetails(session);
+    })
+    .catch(error => {
+      console.error("Could not load the signed-in account:", error.message || error);
+      updateButtons(null);
+      updateAccountDetails(null);
+    });
 
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT") {
-    clearSavedLocationData(signedInUserId);
-    signedInUserId = null;
-  } else if (session?.user?.id) {
-    signedInUserId = session.user.id;
-  }
-  updateButtons(session);
-  window.setTimeout(() => updateAccountDetails(session), 0);
-});
+  authClient.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") {
+      clearSavedLocationData(signedInUserId);
+      signedInUserId = null;
+    } else if (session?.user?.id) {
+      signedInUserId = session.user.id;
+    }
+    updateButtons(session);
+    window.setTimeout(() => updateAccountDetails(session), 0);
+  });
+} else {
+  updateButtons(null);
+  updateAccountDetails(null);
+}
 
 logoutBtn?.addEventListener("click", async () => {
   logoutBtn.disabled = true;
   if (accountStatus) accountStatus.textContent = "";
 
   try {
-    const { data: sessionData } = await supabaseClient.auth.getSession();
+    const client = getSupabaseClient();
+    if (!client) throw new Error("Supabase is not available.");
+    const { data: sessionData } = await client.auth.getSession();
     const userId = sessionData?.session?.user?.id || signedInUserId;
-    const { error } = await supabaseClient.auth.signOut();
+    const { error } = await client.auth.signOut();
     if (error) throw error;
     clearSavedLocationData(userId);
     window.location.href = "home.html";

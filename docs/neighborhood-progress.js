@@ -4,6 +4,14 @@
 
     const knownFireZones = new Set(["Very High", "High", "Moderate", "Non-Hazard"]);
 
+    function getSupabaseClient() {
+        try {
+            return typeof supabaseClient === "undefined" ? null : supabaseClient;
+        } catch (error) {
+            return null;
+        }
+    }
+
     // ---- Pie chart settings ----
     const SVG_NS = "http://www.w3.org/2000/svg";
     const PIE_COLORS = [
@@ -67,7 +75,9 @@
 
     async function loadCurrentProfileContext() {
         try {
-            const { data: authData, error: authError } = await supabaseClient.auth.getSession();
+            const client = getSupabaseClient();
+            if (!client) throw new Error("Supabase is not available.");
+            const { data: authData, error: authError } = await client.auth.getSession();
             if (authError) throw authError;
             if (!authData.session) {
                 return {
@@ -79,7 +89,7 @@
                 };
             }
 
-            const { data, error } = await supabaseClient
+            const { data, error } = await client
                 .from("profiles")
                 .select("neighborhood, fire_zone, checklist_answers, checked_in")
                 .eq("id", authData.session.user.id)
@@ -619,7 +629,9 @@
         updateChecklistCtas(context);
 
         try {
-            const { data, error } = await supabaseClient.rpc(
+            const client = getSupabaseClient();
+            if (!client) throw new Error("Supabase is not available.");
+            const { data, error } = await client.rpc(
                 "get_neighborhood_completed_checklist_counts"
             );
             if (error) throw error;
@@ -657,6 +669,9 @@
 
     window.neighborhoodProgress = { refresh };
     window.addEventListener("profile-neighborhood-updated", refresh);
-    supabaseClient.auth.onAuthStateChange(() => window.setTimeout(refresh, 0));
+    const client = getSupabaseClient();
+    if (client) {
+        client.auth.onAuthStateChange(() => window.setTimeout(refresh, 0));
+    }
     refresh();
 })();
