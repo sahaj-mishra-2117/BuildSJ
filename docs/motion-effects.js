@@ -240,7 +240,7 @@
         });
     }
 
-    var evacuationDetails = document.querySelectorAll(".information-page .action-item");    var evacuationDetails = document.querySelectorAll(".information-page .action-item");
+    var evacuationDetails = document.querySelectorAll(".information-page .action-item");
     var evacuationAnimations = new Map();
 
     function clearEvacuationAnimation(details) {
