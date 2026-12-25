@@ -657,6 +657,48 @@ body.information-page {
     text-underline-offset: 4px;
 }
 
+.information-page .resource-media {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+}
+
+.information-page .resource-media[hidden] {
+    display: none;
+}
+
+.information-page .resource-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.information-page .resource-media.is-contained img {
+    object-fit: contain;
+    background: #ffffff;
+    padding: 12px;
+}
+
+.information-page .resource-media figcaption {
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    text-align: right;
+}
+
+.information-page .resource-media figcaption:empty {
+    display: none;
+}
+
 /* =========================================================
    12. FOOTER
    ========================================================= */
