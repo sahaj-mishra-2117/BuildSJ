@@ -82,58 +82,6 @@ def _round_coords(coords, digits=5):
     return [_round_coords(part, digits) for part in coords]
 
 
-# Hazard boundaries are broad zones. Simplifying each ring within ~17 m cuts the
-# inline layer from about 3 MB to under 2 MB with no zone mismatch on the
-# address index points, while keeping the outline accurate at street zoom.
-FIRE_ZONE_SIMPLIFY_TOLERANCE = 0.00015
-
-
-def _simplify_ring(points, tolerance):
-    if len(points) < 3:
-        return points
-    keep = [False] * len(points)
-    keep[0] = keep[-1] = True
-    stack = [(0, len(points) - 1)]
-    limit = tolerance * tolerance
-    while stack:
-        start, end = stack.pop()
-        if end <= start + 1:
-            continue
-        x1, y1 = points[start]
-        x2, y2 = points[end]
-        dx, dy = x2 - x1, y2 - y1
-        denominator = dx * dx + dy * dy
-        farthest = -1
-        farthest_distance = limit
-        for index in range(start + 1, end):
-            x, y = points[index]
-            if denominator == 0:
-                distance = (x - x1) ** 2 + (y - y1) ** 2
-            else:
-                t = ((x - x1) * dx + (y - y1) * dy) / denominator
-                t = 0 if t < 0 else 1 if t > 1 else t
-                px, py = x1 + t * dx, y1 + t * dy
-                distance = (x - px) ** 2 + (y - py) ** 2
-            if distance > farthest_distance:
-                farthest_distance = distance
-                farthest = index
-        if farthest != -1:
-            keep[farthest] = True
-            stack.append((start, farthest))
-            stack.append((farthest, end))
-    return [point for point, flag in zip(points, keep) if flag]
-
-
-def _simplify_coords(coords, tolerance):
-    if coords and isinstance(coords[0][0], (int, float)):
-        ring = coords[:-1] if coords[0] == coords[-1] else coords
-        simplified = _simplify_ring(ring + [ring[0]], tolerance)
-        if len(simplified) < 4:
-            simplified = ring[:1] * 4
-        return simplified
-    return [_simplify_coords(part, tolerance) for part in coords]
-
-
 def load_fire_zones(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     for feature in data.get("features", []):
@@ -143,9 +91,7 @@ def load_fire_zones(path):
             properties[FIELD] = ZONE_LABELS[zone]
         geometry = feature.get("geometry") or {}
         if "coordinates" in geometry:
-            geometry["coordinates"] = _round_coords(
-                _simplify_coords(geometry["coordinates"], FIRE_ZONE_SIMPLIFY_TOLERANCE)
-            )
+            geometry["coordinates"] = _round_coords(geometry["coordinates"])
     return data
 
 
