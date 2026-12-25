@@ -45,9 +45,12 @@
             var listRect = tabList.getBoundingClientRect();
             var tabRect = selectedTab.getBoundingClientRect();
 
-            tabList.style.setProperty("--tab-indicator-left", (tabRect.left - listRect.left) + "px");
-            tabList.style.setProperty("--tab-indicator-top", (tabRect.bottom - listRect.top - 2) + "px");
-            tabList.style.setProperty("--tab-indicator-width", tabRect.width + "px");
+            tabList.style.setProperty("--tab-indicator-x", (tabRect.left - listRect.left) + "px");
+            tabList.style.setProperty("--tab-indicator-y", (tabRect.bottom - listRect.top - 2) + "px");
+            tabList.style.setProperty(
+                "--tab-indicator-scale",
+                listRect.width ? String(tabRect.width / listRect.width) : "0"
+            );
             tabList.setAttribute("data-indicator-ready", "");
         }
 
@@ -100,7 +103,7 @@
 
     document.querySelectorAll(".home-page [data-motion-list]").forEach(function (list) {
         Array.prototype.forEach.call(list.children, function (item, index) {
-            item.style.setProperty("--motion-delay", (index * 110) + "ms");
+            item.style.setProperty("--motion-delay", Math.min(index * 65, 260) + "ms");
         });
     });
 
@@ -206,16 +209,25 @@
             var currentHeight = previousState
                 ? body.getBoundingClientRect().height
                 : (details.open ? body.getBoundingClientRect().height : 0);
+            var currentPaddingBottom = previousState
+                ? window.getComputedStyle(body).paddingBottom
+                : (details.open ? window.getComputedStyle(body).paddingBottom : "0px");
 
             clearEvacuationAnimation(details);
             if (shouldOpen) {
                 details.open = true;
             }
 
+            var targetPaddingBottom = shouldOpen
+                ? window.getComputedStyle(body).paddingBottom
+                : "0px";
             var targetHeight = shouldOpen ? body.scrollHeight : 0;
             body.style.overflow = "hidden";
             var animation = body.animate(
-                [{ height: currentHeight + "px" }, { height: targetHeight + "px" }],
+                [
+                    { height: currentHeight + "px", paddingBottom: currentPaddingBottom },
+                    { height: targetHeight + "px", paddingBottom: targetPaddingBottom }
+                ],
                 {
                     duration: 520,
                     easing: "cubic-bezier(0.2, 0.8, 0.2, 1.08)",

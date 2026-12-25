@@ -1129,7 +1129,7 @@ width: 100%;
     font-weight: 600;
 
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 /* Hover animation */
@@ -2050,17 +2050,17 @@ html {
 }
 
 .home-page [data-motion-photo] {
-    transition: opacity 380ms ease, filter 380ms ease;
+    transition: opacity 380ms ease, transform 380ms ease;
 }
 
 .home-page [data-motion-photo].motion-pending {
     opacity: 0.94;
-    filter: blur(1px);
+    transform: translateY(8px) scale(0.99);
 }
 
 .home-page [data-motion-photo].motion-visible {
     opacity: 1;
-    filter: blur(0);
+    transform: translateY(0) scale(1);
 }
 
 .home-page [data-star-border] {
