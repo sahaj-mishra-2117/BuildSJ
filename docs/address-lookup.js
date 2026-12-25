@@ -75,17 +75,43 @@
     return indexPromise;
   }
 
+  /* Version 2 stores each address as a short row array next to interned
+     string tables. Older versions stored one object per address. */
+  function decodeAddresses(json) {
+    if (json.version !== 2 || !Array.isArray(json.streets)) {
+      return json.addresses;
+    }
+
+    const streets = json.streets || [];
+    const postcodes = json.postcodes || [];
+    const neighborhoods = json.neighborhoods || [];
+    const fireZones = json.fire_zones || [];
+
+    return json.addresses.map(row => ({
+      house_number: row[0],
+      street: streets[row[1]] || "",
+      unit: row[2] ?? null,
+      postcode: row[3] >= 0 ? postcodes[row[3]] : null,
+      neighborhood: row[4] >= 0 ? neighborhoods[row[4]] : null,
+      fire_zone: row[5] >= 0 ? fireZones[row[5]] : null,
+      latitude: row[6],
+      longitude: row[7],
+    }));
+  }
+
   function buildIndex(json) {
     if (!json || !Array.isArray(json.addresses)) {
       throw new Error("Address index is malformed.");
     }
+
+    const addresses = decodeAddresses(json);
 
     /* Two source names can normalize to the same street ("Aaron Court" /
        "Aaron Ct"); they share one index entry. */
     const byName = new Map();
     const entriesByAddress = [];
 
-    json.addresses.forEach((address, position) => {
+    addresses.forEach((address, position) => {
       const name = address.street;
       const key = normalize(name);
       let entry = byName.get(key);
@@ -108,7 +134,7 @@
       );
     });
 
-    return { json, entries, entriesByAddress, byName };
+    return { json, addresses, entries, entriesByAddress, byName };
   }
 
   function labelFor(index, street, housenumber, postcode) {
@@ -122,7 +148,7 @@
   }
 
   function recordFor(index, position, extra = {}) {
-    const address = index.json.addresses[position];
+    const address = index.addresses[position];
     const housenumber = String(address.house_number || "");
     const street = address.street || "";
 
@@ -219,7 +245,7 @@
   }
 
   function firstHousesWithNumberPrefix(index, prefix, limit) {
-    const addresses = index.json.addresses;
+    const addresses = index.addresses;
     if (!addresses.length) return [];
 
     const target = Number(prefix);
@@ -275,8 +301,9 @@
        record, rather than treating the number as an approximate street hint. */
     if (number) {
       const numberText = number.toLowerCase();
-      for (let position = 0; position < index.json.addresses.length; position++) {
-        const address = index.json.addresses[position];
+      const addresses = index.addresses;
+      for (let position = 0; position < addresses.length; position++) {
+        const address = addresses[position];
         const houseNumber = String(address.house_number || "").toLowerCase();
         if (!houseNumber.startsWith(numberText)) continue;
         if (!normalize(address.street).startsWith(streetQuery)) continue;
@@ -356,7 +383,7 @@
       radius < 0
     ) return [];
 
-    const addresses = index.json.addresses;
+    const addresses = index.addresses;
     const cos = Math.cos((latitude * Math.PI) / 180);
     const nearestByStreet = new Map();
 
@@ -428,7 +455,7 @@
   function ready() {
     return loadIndex().then(index => ({
       streets: index.entries.length,
-      points: index.json.addresses.length,
+      points: index.addresses.length,
       generatedAt: index.json.generated_at || null,
     }));
   }

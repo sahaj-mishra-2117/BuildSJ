@@ -5,14 +5,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Log in | Build SJ</title>
+  <meta name="description" content="Log in to Build SJ to save your wildfire preparation checklist, neighborhood, and hazard zone.">
   <link rel="icon" type="image/webp" href="logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/bitter/v42/rax8HiqOu8IVPmn7f4xpLjpSmw.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3w8aZejf5Hc.woff2" as="font" type="font/woff2" crossorigin>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="theme.css?v=9" />
-  <link rel="stylesheet" href="login.css?v=6" />
-  <link rel="stylesheet" href="motion-effects.css?v=7" />
+  <link rel="stylesheet" href="theme.css?v=11" />
+  <link rel="stylesheet" href="login.css?v=9" />
+  <link rel="stylesheet" href="motion-effects.css?v=9" />
 </head>
 
 <body>
@@ -32,6 +35,7 @@
     <a class="back-home" href="home.html">&larr; Home</a>
 
 </header>
+<script src="mobile-menu.js?v=2"></script>
 
   <main class="auth-main">
     <!-- Login hero -->
@@ -127,11 +131,10 @@
   </footer>
 
   <!-- Authentication scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
-  <script src="supabase-client.js"></script>
-  <script src="auth.js?v=2"></script>
-  <script src="mobile-menu.js" defer></script>
-  <script src="motion-effects.js?v=11" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" defer></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="auth.js?v=2" defer></script>
+  <script src="motion-effects.js?v=14" defer></script>
 </body>
 </html>
 

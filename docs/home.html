@@ -18,14 +18,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.gstatic.com/s/bitter/v42/rax8HiqOu8IVPmn7f4xpLjpSmw.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3w8aZejf5Hc.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap">
 
-    <link rel="stylesheet" href="theme.css?v=9">
-    <link rel="stylesheet" href="home.css?v=27">
+    <link rel="preload" as="image" media="(max-width: 900px)"
+          href="https://images.unsplash.com/photo-1600581808016-6fa27d8742a1?auto=format&amp;fit=crop&amp;w=800&amp;q=65"
+          fetchpriority="high">
+    <link rel="preload" as="image" media="(min-width: 901px)"
+          href="https://images.unsplash.com/photo-1600581808016-6fa27d8742a1?auto=format&amp;fit=crop&amp;w=1400&amp;q=65"
+          fetchpriority="high">
+
+    <link rel="stylesheet" href="theme.css?v=11">
+    <link rel="stylesheet" href="home.css?v=29">
     <link rel="stylesheet" href="neighborhood-progress.css?v=21">
-    <link rel="stylesheet" href="motion-effects.css?v=7">
+    <link rel="stylesheet" href="motion-effects.css?v=9">
 
 </head>
 
@@ -248,6 +257,7 @@
         </nav>
 
     </header>
+<script src="mobile-menu.js?v=2"></script>
 
 
 
@@ -271,8 +281,8 @@
                     <img
                         src="george-casey-logo.webp"
                         alt="Councilmember George Casey - Almaden, Blossom Valley, Santa Teresa"
-                        width="1600"
-                        height="402"
+                        width="800"
+                        height="201"
                         loading="eager"
                         decoding="async"
                         fetchpriority="high">
@@ -367,10 +377,10 @@
 
         <section class="home-project-feature" aria-labelledby="home-project-heading">
             <img
-                src="buildsj-team-photo.jpg"
+                src="buildsj-team-photo.webp"
                 alt="Build SJ student team"
-                width="1200"
-                height="900"
+                width="800"
+                height="600"
                 loading="lazy"
                 decoding="async"
                 data-motion-photo>
@@ -419,17 +429,14 @@
 
     <!-- ===== AUTHENTICATION SCRIPTS ===== -->
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" defer></script>
 
-    <script src="supabase-client.js"></script>
-    <script src="neighborhood-progress.js?v=22"></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="neighborhood-progress.js?v=23" defer></script>
 
-    <script src="address-lookup.js?v=2"></script>
-    <script src="address-storage.js?v=2"></script>
-
-    <script src="nav-auth.js"></script>
-    <script src="mobile-menu.js" defer></script>
-    <script src="motion-effects.js?v=11" defer></script>
+        
+    <script src="nav-auth.js" defer></script>
+    <script src="motion-effects.js?v=14" defer></script>
 
 </body>
 </html>

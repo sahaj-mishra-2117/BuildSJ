@@ -334,6 +334,7 @@
                 "neighborhood-pie-slice" + (slice.isCurrent ? " is-current-neighborhood" : "")
             );
             shape.setAttribute("tabindex", "0");
+            shape.setAttribute("role", "img");
             shape.setAttribute("aria-label", `${slice.label}: ${slice.value} of ${total} ${total === 1 ? "neighbor" : "neighbors"}`);
             shape.setAttribute("aria-describedby", tooltip.id);
             shape.addEventListener("mouseenter", () => {

@@ -183,27 +183,27 @@
    ========================================================= */
 
 .home-page .hero {
-    margin-top: -80px;
-padding-top: 165px;
-    
     position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     justify-content: center;
-background-size: cover;
-background-position: center;
-background-repeat: no-repeat;
-    min-height: 620px;
-    height: min(760px, calc(100vh - 68px));
-min-height: 100vh;
-height: 100vh;
-width: 100%;
     width: 100%;
+    min-height: 100vh;
+    height: 100vh;
     margin: 0;
     padding: 85px 9%;
-
     overflow: hidden;
+    color: var(--surface);
+}
 
+/* The photo sits on its own composited layer so the slow drift animation
+   moves a transform instead of repainting the hero background each frame. */
+.home-page .hero::before {
+    content: "";
+    position: absolute;
+    inset: -4%;
+    z-index: -1;
     background:
         linear-gradient(
             90deg,
@@ -216,11 +216,11 @@ width: 100%;
             var(--scrim-42),
             transparent 45%
         ),
-        url("https://images.unsplash.com/photo-1600581808016-6fa27d8742a1?auto=format&fit=crop&w=2000&q=85");
-
+        url("https://images.unsplash.com/photo-1600581808016-6fa27d8742a1?auto=format&fit=crop&w=1400&q=65");
     background-size: cover;
     background-position: center;
-    color: var(--surface);
+    background-repeat: no-repeat;
+    pointer-events: none;
 }
 
 /* Hero title and San Jose image */
@@ -272,20 +272,6 @@ width: 100%;
 
 
 
-
-/* Hero description */
-
-.home-page .hero-text {
-    position: relative;
-    z-index: 2;
-
-    max-width: 500px;
-    margin: 28px 0 30px;
-
-    color: var(--white-88);
-    font-size: 1.08rem;
-    line-height: 1.7;
-}
 
 /* Hero buttons */
 
@@ -738,11 +724,6 @@ width: 100%;
         width: 75%;
         max-width: 280px;
         max-height: none;
-    }
-
-    .home-page .hero-text {
-        margin-top: 25px;
-        font-size: 1rem;
     }
 
     .home-page .hero-actions {
@@ -1950,109 +1931,16 @@ width: 100%;
     }
 }
 
-/* =========================================
-   ANIMATED SCROLL INDICATOR
-   ========================================= */
-
 html {
     scroll-behavior: smooth;
-}
-
-.hero {
-    position: relative;
-}
-
-.scroll-indicator {
-    position: absolute;
-    bottom: 35px;
-    left: 50%;
-    transform: translateX(-50%);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    gap: 8px;
-    color: white;
-    text-decoration: none;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 500;
-    white-space: nowrap;
-
-    z-index: 100;
-    cursor: pointer;
-    pointer-events: auto;
-}
-
-.scroll-arrow {
-    display: block;
-    margin: 0 auto;
-    animation: arrowBounce 1.8s ease-in-out infinite;
-}
-
-@keyframes arrowBounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(8px);
-    }
-}
-
-.hero {
-    position: relative;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-#next-section {
-    scroll-margin-top: 90px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .scroll-arrow {
-        animation: none;
-    }
-
     html {
         scroll-behavior: auto;
     }
 }
 
-.scroll-indicator:hover {
-    opacity: 1;
-}
-
-.scroll-arrow {
-    animation: arrowBounce 1.8s ease-in-out infinite;
-}
-
-@keyframes arrowBounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(8px);
-    }
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-    .scroll-arrow {
-        animation: none;
-    }
-
-    html {
-        scroll-behavior: auto;
-    }
-}
 #next-section {
     scroll-margin-top: 100px;
 }
@@ -2202,6 +2090,9 @@ html {
         min-height: calc(100svh - 68px);
         padding: 48px 24px 35px;
         justify-content: center;
+    }
+
+    .home-page .hero::before {
         background-position: center;
         background-image:
             linear-gradient(
@@ -2209,7 +2100,7 @@ html {
                 rgba(35, 10, 12, 0.78),
                 rgba(35, 10, 12, 0.58)
             ),
-            url("https://images.unsplash.com/photo-1600581808016-6fa27d8742a1?auto=format&fit=crop&w=1200&q=85");
+            url("https://images.unsplash.com/photo-1600581808016-6fa27d8742a1?auto=format&fit=crop&w=800&q=65");
     }
 
     /* Stack the heading and San Jose image */
@@ -2243,17 +2134,6 @@ html {
         margin: 0 auto;
     }
 
-    /* Hero description */
-
-    .home-page .hero-text {
-        width: 100%;
-        max-width: 500px;
-        margin: 24px auto;
-        font-size: 1rem;
-        line-height: 1.7;
-        text-align: center;
-    }
-
     /* Hero buttons */
 
     .home-page .hero-actions {
@@ -2271,18 +2151,6 @@ html {
         min-height: 48px;
         padding: 14px 20px;
         font-size: 0.95rem;
-    }
-
-    /* Scroll down indicator */
-
-    .home-page .scroll-indicator {
-        position: relative;
-        bottom: auto;
-        left: auto;
-        transform: none;
-        margin: 32px auto 0;
-        font-size: 14px;
-        gap: 6px;
     }
 
     .home-page #next-section {
@@ -2476,10 +2344,6 @@ html {
 
     .home-page .hero img {
         max-width: 200px;
-    }
-
-    .home-page .hero-text {
-        font-size: 0.95rem;
     }
 
     .home-page .home-content-layout {

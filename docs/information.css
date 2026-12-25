@@ -849,6 +849,8 @@ body.information-page {
 .information-page .emergency-call-link {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
     min-height: 44px;
     padding: 0 4px;
     vertical-align: middle;

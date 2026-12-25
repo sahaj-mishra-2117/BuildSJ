@@ -309,7 +309,7 @@ TITLE_HTML = """
 """
 
 LEGEND_HTML = """
-<details class="map-legend" open>
+<details class="map-legend">
   <summary><span class="map-legend-title">Wildfire hazard levels</span></summary>
   <ul>
     <li><span class="swatch" style="background:#c1121f"></span>Very High</li>
@@ -319,6 +319,7 @@ LEGEND_HTML = """
   </ul>
   <p class="map-legend-note"><a href="https://www.google.com/maps/d/u/0/viewer?mid=1i42wo50aqNLOdvxXQSgE__udbep49R4" target="_blank" rel="noopener noreferrer">Official D10 map</a></p>
 </details>
+<script src="map-legend.js?v=1"></script>
 """
 
 TOP_NEIGHBORHOODS_HTML = """
@@ -440,7 +441,7 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=24")]
+        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=27")]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map
@@ -542,19 +543,25 @@ def main():
         )
         sj_map.get_root().header.add_child(
             folium.Element(
+                '<meta name="description" content="Interactive wildfire hazard severity map for San Jose District 10."/>'
+            )
+        )
+        sj_map.get_root().header.add_child(
+            folium.Element(
                 '<link rel="preconnect" href="https://fonts.googleapis.com"/>'
                 '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>'
+                '<link rel="preload" href="https://fonts.gstatic.com/s/bitter/v42/rax8HiqOu8IVPmn7f4xpLjpSmw.woff2" as="font" type="font/woff2" crossorigin/>'
+                '<link rel="preload" href="https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3w8aZejf5Hc.woff2" as="font" type="font/woff2" crossorigin/>'
                 '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap"/>'
             )
         )
         sj_map.get_root().header.add_child(
             folium.Element(
-                '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>'
-                '<script src="supabase-client.js"></script>'
-                '<script src="address-lookup.js?v=3"></script>'
-                '<script src="address-storage.js"></script>'
-                '<script src="map-address.js?v=4"></script>'
-                '<script src="local-house-marker.js"></script>'
+                '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" defer></script>'
+                '<script src="supabase-client.js" defer></script>'
+                '<script src="address-storage.js" defer></script>'
+                '<script src="map-address.js?v=5" defer></script>'
+                '<script src="local-house-marker.js" defer></script>'
             )
         )
 
@@ -983,7 +990,7 @@ def main():
 
         generated_html, viewport_count = re.subn(
             r'<meta name="viewport"\s+content=".*?"\s*/>',
-            '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+            '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />',
             generated_html,
             count=1,
             flags=re.DOTALL,
@@ -998,11 +1005,27 @@ def main():
                 1,
             )
 
+        # Drop Folium's default optional libraries. This map uses none of them,
+        # and each one is a render-blocking external request.
+        for unused_pattern in (
+            r'\s*<script src="https://code\.jquery\.com/[^"]+"[^>]*></script>',
+            r'\s*<script src="https://cdn\.jsdelivr\.net/npm/bootstrap@[^"]+"[^>]*></script>',
+            r'\s*<script src="https://cdnjs\.cloudflare\.com/ajax/libs/Leaflet\.awesome-markers/[^"]+"[^>]*></script>',
+            r'\s*<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/npm/bootstrap@[^"]+"[^>]*/>',
+            r'\s*<link rel="stylesheet" href="https://netdna\.bootstrapcdn\.com/bootstrap/[^"]+"[^>]*/>',
+            r'\s*<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/npm/@fortawesome/[^"]+"[^>]*/>',
+            r'\s*<link rel="stylesheet" href="https://cdnjs\.cloudflare\.com/ajax/libs/Leaflet\.awesome-markers/[^"]+"[^>]*/>',
+            r'\s*<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/gh/python-visualization/folium/[^"]+"[^>]*/>',
+            r'\s*<style>\s*/\*\s*\* Glyphicons Halflings.*?</style>',
+        ):
+            generated_html = re.sub(unused_pattern, "", generated_html, flags=re.DOTALL)
+
         # address-lookup.js registers the map's "localindex" geocoder provider as
         # soon as it loads, so it has to run after Leaflet and Control.Geocoder.js.
         # Folium emits the plugin scripts after header scripts we add, so move the
-        # tag to the end of the head here.
-        provider_script = '<script src="address-lookup.js?v=3"></script>'
+        # tag to the end of the head here. It must stay synchronous because the map
+        # initializes during parse and calls the provider registered by this file.
+        provider_script = '<script src="address-lookup.js?v=5"></script>'
         if provider_script not in generated_html:
             raise ValueError("Could not find the address lookup script tag.")
         generated_html = generated_html.replace(provider_script, "", 1)

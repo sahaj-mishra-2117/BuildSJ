@@ -14,29 +14,30 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.gstatic.com/s/bitter/v42/rax8HiqOu8IVPmn7f4xpLjpSmw.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3w8aZejf5Hc.woff2" as="font" type="font/woff2" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="theme.css?v=9">
+    <link rel="stylesheet" href="theme.css?v=11">
     <link rel="stylesheet" href="checklist.css?v=14">
     <link rel="stylesheet" href="neighborhood-progress.css?v=21">
-    <link rel="stylesheet" href="motion-effects.css?v=7">
+    <link rel="stylesheet" href="motion-effects.css?v=9">
 
     <!-- Checklist functionality -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
-    <script src="supabase-client.js"></script>
-    <script src="address-lookup.js?v=4"></script>
-    <script src="address-storage.js?v=2"></script>
-    <script src="neighborhood-progress.js?v=22" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" defer></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="address-lookup.js?v=5" defer></script>
+    <script src="address-storage.js?v=2" defer></script>
+    <script src="neighborhood-progress.js?v=23" defer></script>
     <script src="save_address.js" defer></script>
-<script src="checklist-address.js" defer></script>
+<script src="checklist-address.js?v=2" defer></script>
     <!-- Red and gold confetti library -->
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" integrity="sha384-sPwMflxqfAN+Q5mvlkLmHiX3PORGbZSXHiSGPTXT9VHCD/AB+b+r+vJWsqprv+7k" crossorigin="anonymous" defer></script>
 
-<script src="checklist-sync.js?v=21" defer></script>
-<script src="motion-effects.js?v=11" defer></script>
+<script src="checklist-sync.js?v=22" defer></script>
+<script src="motion-effects.js?v=14" defer></script>
 
     
 </head>
@@ -146,6 +147,7 @@
 
     </nav>
 </header>
+<script src="mobile-menu.js?v=2"></script>
 
 
 
@@ -217,14 +219,15 @@
                             type="search"
                             id="checklist-address-input"
                             name="address"
-                            autocomplete="off"
-                            aria-controls="checklist-address-suggestions"
-                            aria-expanded="false">
+                            autocomplete="street-address"
+                            enterkeyhint="search"
+                            spellcheck="false">
                         <button type="submit">Save address</button>
                     </div>
                     <div
                         class="checklist-address-suggestions"
                         id="checklist-address-suggestions"
+                        role="group"
                         aria-label="Address suggestions"
                         hidden>
                     </div>
@@ -479,7 +482,7 @@
         </div>
     </footer>
 
-    <script src="nav-auth.js"></script>
+    <script src="nav-auth.js" defer></script>
    <!-- =========================================
      CONGRATULATIONS POPUP
      ========================================= -->
@@ -540,7 +543,6 @@
         </div>
     </div>
 </div>
-<script src="mobile-menu.js" defer></script>
 <script>
     document.querySelectorAll("a[href]").forEach(link => {
         if (

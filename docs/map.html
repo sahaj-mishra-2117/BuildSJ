@@ -4,8 +4,9 @@
 
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
     <title>Emergency Map | Build SJ</title>
+    <meta name="description" content="Interactive wildfire hazard severity map for San Jose District 10.">
     <link rel="icon" type="image/webp" href="logo.webp">
-    <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link rel="preload" href="https://fonts.gstatic.com/s/bitter/v42/rax8HiqOu8IVPmn7f4xpLjpSmw.woff2" as="font" type="font/woff2" crossorigin/><link rel="preload" href="https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3w8aZejf5Hc.woff2" as="font" type="font/woff2" crossorigin/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap"/>
     <script>
 (function () {
   var revealQueued = false;
@@ -44,17 +45,9 @@
   });
 })();
 </script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script><script src="supabase-client.js"></script><script src="address-storage.js"></script><script src="map-address.js?v=5"></script><script src="local-house-marker.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" defer></script><script src="supabase-client.js" defer></script><script src="address-storage.js" defer></script><script src="map-address.js?v=5" defer></script><script src="local-house-marker.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js" integrity="sha384-okbbMvvx/qfQkmiQKfd5VifbKZ/W8p1qIsWvE1ROPUfHWsDcC8/BnHohF7vPg2T6" crossorigin="anonymous"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js" integrity="sha384-p96PkhiqMxDcor51hgckjZOJvsNNKl4Uy25L8da4p+suI14Ftn3sOuFs+IPN4vFm" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
 
             <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
             <style>
@@ -93,7 +86,7 @@
 
     <script src="https://unpkg.com/leaflet-control-geocoder@42.0.0/dist/Control.Geocoder.js" integrity="sha384-oI0UXHWXwXkhUz1BECi8/0DB2U2kjSwmSbZrKyxpRYBWZmmIWrEaUSx6IzEzrbH8" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css"/>
-    <link rel="stylesheet" href="website.css?v=27"/>
+    <link rel="stylesheet" href="website.css?v=30"/>
 
                     <style>
                         .foliumtooltip {
@@ -126,10 +119,10 @@
                         }
                     </style>
 
-    <link rel="stylesheet" href="motion-effects.css?v=7"/>
+    <link rel="stylesheet" href="motion-effects.css?v=9"/>
 
-<script src="address-lookup.js?v=3"></script>
-<script src="motion-effects.js?v=11" defer></script>
+<script src="address-lookup.js?v=5"></script>
+<script src="motion-effects.js?v=14" defer></script>
 </head>
 <body>
 <main id="map-main">
@@ -146,7 +139,7 @@
   <p>Wildfire hazard severity zones &middot; City of San Jose GIS (fetched 2026-11-07)</p>
 </div>
 
-<details class="map-legend" open>
+<details class="map-legend">
   <summary><span class="map-legend-title">Wildfire hazard levels</span></summary>
   <ul>
     <li><span class="swatch" style="background:#c1121f"></span>Very High</li>
@@ -156,6 +149,7 @@
   </ul>
   <p class="map-legend-note"><a href="https://www.google.com/maps/d/u/0/viewer?mid=1i42wo50aqNLOdvxXQSgE__udbep49R4" target="_blank" rel="noopener noreferrer">Official D10 map</a></p>
 </details>
+<script src="map-legend.js?v=1"></script>
 
 <section class="map-top-neighborhoods" id="map-top-neighborhoods" aria-labelledby="map-top-neighborhoods-title">
   <h2 id="map-top-neighborhoods-title">Most completed checklists</h2>

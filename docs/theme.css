@@ -9,6 +9,23 @@
      checklist.css  -> preparation checklist
    ========================================================= */
 
+/* Metric-matched fallbacks keep line wraps stable while the web fonts load. */
+@font-face {
+  font-family: "Source Sans 3 Fallback";
+  src: local("Arial");
+  size-adjust: 94.13%;
+  ascent-override: 102%;
+  descent-override: 40%;
+}
+
+@font-face {
+  font-family: "Bitter Fallback";
+  src: local("Georgia");
+  size-adjust: 103.34%;
+  ascent-override: 94%;
+  descent-override: 27%;
+}
+
 :root {
   /* Brand palette: deep ember -> alert red */
   --brand-950: #3b0a0e;
@@ -115,9 +132,9 @@
   --space-8: 64px;
 
   /* Bitter gives headings a sturdy public-service style; Source Sans 3 keeps interface text clear. */
-  --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Bitter", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", "Source Sans 3 Fallback", system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Bitter", "Bitter Fallback", Georgia, "Times New Roman", serif;
   --font-accent: var(--font-sans);
   /* Kept as an alias: existing rules use `var(--font)` for body text */
   --font: var(--font-sans);
@@ -403,9 +420,6 @@ button.nav-link {
     scroll-behavior: auto !important;
   }
 
-  .natural-fire *,
-  .scroll-arrow,
-  .scroll-cue span,
   .popup[aria-hidden="false"] .popup-content.account-popup,
   .site-header .site-nav.mobile-ready.menu-open .mobile-nav-panel {
     animation: none !important;
@@ -1073,85 +1087,6 @@ button.nav-link {
     }
 }
 /* =========================================
-   NATURAL FIRE ANIMATION
-   ========================================= */
-
-.natural-fire {
-    display: inline-block;
-    width: 25px;
-    height: 30px;
-    margin-left: 6px;
-    vertical-align: middle;
-    overflow: visible;
-}
-
-/* Outer orange flame */
-
-.outer-flame {
-    transform-origin: 50% 95%;
-    animation: outerBurn 1.4s ease-in-out infinite;
-}
-
-/* Inner golden flame */
-
-.inner-flame {
-    transform-origin: 50% 95%;
-    animation: innerBurn 0.85s ease-in-out infinite alternate;
-}
-
-/* Bright yellow center */
-
-.fire-core {
-    transform-origin: 50% 95%;
-    animation: coreBurn 1.1s ease-in-out infinite alternate;
-}
-
-@keyframes outerBurn {
-    0%, 100% {
-        transform: scale(1, 1) skewX(0deg);
-    }
-
-    25% {
-        transform: scale(0.96, 1.08) skewX(4deg);
-    }
-
-    55% {
-        transform: scale(1.03, 0.94) skewX(-3deg);
-    }
-
-    80% {
-        transform: scale(0.98, 1.04) skewX(2deg);
-    }
-}
-
-@keyframes innerBurn {
-    0% {
-        transform: scale(1, 0.92) skewX(-5deg);
-    }
-
-    100% {
-        transform: scale(0.9, 1.1) skewX(5deg);
-    }
-}
-
-@keyframes coreBurn {
-    0% {
-        transform: scale(1, 0.85);
-    }
-
-    100% {
-        transform: scale(0.9, 1.1);
-    }
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-    .natural-fire * {
-        animation: none;
-    }
-}
-/* =========================================
    IMPROVED MOBILE DESIGN
    ========================================= */
 
@@ -1192,15 +1127,6 @@ button.nav-link {
         margin-left: 0 !important;
         gap: 5px !important;
         order: 0;
-    }
-
-    /* Animated flame */
-
-    .site-header .natural-fire {
-        width: 20px;
-        height: 25px;
-        margin-left: 2px;
-        flex-shrink: 0;
     }
 
     /* Hamburger button */

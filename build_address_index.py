@@ -7,9 +7,10 @@ Pipeline (run both steps after changing address data):
     python3 build_address_index.py   # docs/addresses.json         (what the site loads)
 
 The index keeps every District 10 address point once, plus the neighborhood and
-CalFire severity zone that point falls inside. The browser loads the file once
-(~1 MB gzipped) and answers suggestions and map clicks locally, so no external
-geocoder is involved at runtime.
+CalFire severity zone that point falls inside. Strings are interned and each
+address is a short row array, so the browser parses a few megabytes instead of
+tens of megabytes. The browser loads the file once and answers suggestions and
+map clicks locally, so no external geocoder is involved at runtime.
 """
 
 import gzip
@@ -276,7 +277,26 @@ def main():
         address["unit"].casefold() if address["unit"] else "",
     ))
 
+    streets = Registry()
+    postcodes = Registry()
+    neighborhoods = Registry()
+    fire_zones = Registry()
+    rows = [
+        [
+            address["house_number"],
+            streets.id(address["street"]),
+            address["unit"],
+            postcodes.id(address["postcode"]),
+            neighborhoods.id(address["neighborhood"]),
+            fire_zones.id(address["fire_zone"]),
+            address["latitude"],
+            address["longitude"],
+        ]
+        for address in addresses
+    ]
+
     payload = {
+        "version": 2,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "OpenStreetMap via Overpass API",
         "attribution": "© OpenStreetMap contributors",
@@ -284,11 +304,15 @@ def main():
         "city": CITY,
         "state": STATE,
         "address_count": len(addresses),
-        "addresses": addresses,
+        "streets": streets.values,
+        "postcodes": postcodes.values,
+        "neighborhoods": neighborhoods.values,
+        "fire_zones": fire_zones.values,
+        "addresses": rows,
     }
 
     DOCS.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
     OUTPUT.write_text(text, encoding="utf-8")
 
     raw_bytes = len(text.encode("utf-8"))
