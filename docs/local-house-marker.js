@@ -78,7 +78,7 @@
       <form method="dialog" class="buildsj-home-confirmation-content">
         <h2 id="buildsj-home-confirmation-title">Save this as your home?</h2>
         <p id="buildsj-home-confirmation-description">
-          We'll keep this marker in this browser. This address will be used for your checklist, and we'll save its hazard zone to your profile.
+          We'll keep this marker's location in this browser and save its hazard zone to your profile. We won't save this location as a street address.
         </p>
         <div class="buildsj-home-confirmation-actions">
           <button type="button" class="buildsj-home-cancel">Not now</button>
