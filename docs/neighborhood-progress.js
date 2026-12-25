@@ -452,46 +452,6 @@
         pie.hidden = false;
     }
 
-    function renderPersonalStatus(panel, entries, context) {
-        const personal = panel.querySelector("[data-neighborhood-personal]");
-        if (!personal) return;
-
-        personal.hidden = true;
-        personal.textContent = "";
-        if (!context.available || !context.signedIn) return;
-        if (!context.neighborhood) {
-            personal.textContent =
-                "Add your address to see your neighborhood on the board.";
-            personal.hidden = false;
-            return;
-        }
-
-        const ownEntry = entries.find(entry =>
-            entry.neighborhood.toLocaleLowerCase() === context.neighborhood.toLocaleLowerCase()
-        );
-        if (!ownEntry) return;
-
-        if (ownEntry.completed === 0) {
-            personal.textContent =
-                `${ownEntry.neighborhood} has no completed checklists yet. Finish yours to put it on the board.`;
-        } else if (ownEntry.rank === 1) {
-            const tiedEntry = entries.find(entry =>
-                entry !== ownEntry && entry.completed === ownEntry.completed
-            );
-            personal.textContent = tiedEntry
-                ? `${ownEntry.neighborhood} is tied for first with ${tiedEntry.neighborhood}.`
-                : `${ownEntry.neighborhood} is in first place.`;
-        } else {
-            const nextEntry = entries.find(entry => entry.completed > ownEntry.completed);
-            const gap = nextEntry ? nextEntry.completed - ownEntry.completed : 0;
-            personal.textContent = nextEntry
-                ? `${ownEntry.neighborhood} is #${ownEntry.rank}. ${gap} more ` +
-                    `checklist${gap === 1 ? "" : "s"} would put it even with ${nextEntry.neighborhood}.`
-                : `${ownEntry.neighborhood} is #${ownEntry.rank} on the board.`;
-        }
-        personal.hidden = false;
-    }
-
     function render(panel, rows, context) {
         const total = panel.querySelector("[data-neighborhood-total]");
         const caption = panel.querySelector("[data-neighborhood-caption]");
@@ -539,11 +499,6 @@
             a.neighborhood.localeCompare(b.neighborhood)
         );
 
-        const ownEntry = context.available && context.signedIn && context.neighborhood
-            ? entries.find(entry =>
-                entry.neighborhood.toLocaleLowerCase() === context.neighborhood.toLocaleLowerCase()
-            )
-            : null;
         const completedTotal = entries.reduce((sum, entry) => sum + entry.completed, 0);
         setCompletedTotal(total, completedTotal);
         setCompletedCaption(caption, completedTotal);
@@ -566,7 +521,6 @@
                     ? "Be the first neighbor to finish a checklist, and the chart will grow from there."
                     : "One neighbor has finished a checklist so far. The chart will appear as more neighbors join in.";
             }
-            renderPersonalStatus(panel, entries, context);
             return;
         }
 
@@ -661,7 +615,6 @@
             status.textContent = "";
             status.hidden = true;
         }
-        renderPersonalStatus(panel, entries, context);
     }
 
     async function refresh() {
@@ -694,7 +647,6 @@
                 const chart = panel.querySelector("[data-neighborhood-chart]");
                 const chartSwitch = panel.querySelector("[data-neighborhood-chart-switch]");
                 const pie = panel.querySelector("[data-neighborhood-pie]");
-                const personal = panel.querySelector("[data-neighborhood-personal]");
 
                 setCompletedTotal(total, null);
                 setCompletedCaption(panel.querySelector("[data-neighborhood-caption]"), null);
@@ -707,10 +659,6 @@
                 if (chart) chart.hidden = true;
                 if (chartSwitch) chartSwitch.hidden = true;
                 if (pie) pie.hidden = true;
-                if (personal) {
-                    personal.hidden = true;
-                    personal.textContent = "";
-                }
             });
         }
     }
