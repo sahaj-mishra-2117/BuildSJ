@@ -4,10 +4,15 @@ function saveAddressToLocalStorage(address) {
   const input = document.getElementById("checklist-address-input");
   const value = String(address || input?.value || "").trim();
 
-  if (value) {
-    localStorage.setItem(ADDRESS_STORAGE_KEY, value);
-  } else {
-    localStorage.removeItem(ADDRESS_STORAGE_KEY);
+  try {
+    if (value) {
+      localStorage.setItem(ADDRESS_STORAGE_KEY, value);
+    } else {
+      localStorage.removeItem(ADDRESS_STORAGE_KEY);
+    }
+    return true;
+  } catch (error) {
+    return false;
   }
 }
 

@@ -101,7 +101,7 @@
   async function saveRecord(record) {
   const label = record.label;
 
-  window.saveAddressLocally(label);
+  const addressSaved = window.saveAddressLocally(label) === true;
   window.loadSavedAddressLocally();
   savedAddress = label;
   input.value = label;
@@ -113,16 +113,24 @@
       if (error) throw error;
       if (data.session && window.profileAddress?.save) {
         await window.profileAddress.save(data.session, coordinates);
-        status.textContent = "Your address stays on this device. Your neighborhood and hazard zone are saved to your account.";
+        status.textContent = addressSaved
+          ? "Your address stays on this device. Your neighborhood and hazard zone are saved to your account."
+          : "Your address couldn't be saved on this device, but your neighborhood and hazard zone are saved to your account.";
       } else {
-        status.textContent = "Your address stays on this device. Sign in to save your neighborhood and hazard zone to your account.";
+        status.textContent = addressSaved
+          ? "Your address stays on this device. Sign in to save your neighborhood and hazard zone to your account."
+          : "Your address couldn't be saved on this device. Sign in to save your neighborhood and hazard zone to your account.";
       }
     } catch (error) {
       console.error("Could not save your neighborhood and hazard zone:", error.message || error);
-      status.textContent = "Your address is saved on this device, but we couldn't save your neighborhood and hazard zone. Please try again.";
+      status.textContent = addressSaved
+        ? "Your address is saved on this device, but we couldn't save your neighborhood and hazard zone. Please try again."
+        : "Your address couldn't be saved on this device, and we couldn't save your neighborhood and hazard zone. Please try again.";
     }
   } else {
-    status.textContent = "Your address is saved on this device.";
+    status.textContent = addressSaved
+      ? "Your address is saved on this device."
+      : "Your address couldn't be saved on this device.";
   }
 
   window.neighborhoodProgress?.refresh();
