@@ -186,7 +186,7 @@
                     const normalizeNeighborhood = name =>
                         String(name || "").replace(/\s+n\.?a\.?c?\.?$/i, "").trim().toLowerCase();
                     const fireZones = geo_json_8640c6f56234a563e1b74f5f4437939f;
-                    const zoneNeighborhoods = {"almaden country club": 2, "almaden golf & country club": 2, "almaden hills estates": 6, "almaden lake apartments": 6, "almaden lake village apartments": 6, "almaden meadows": 3, "almaden mockingbird": 2, "almaden springs": 2, "almaden winery": 4, "almaden-williams": 2, "ariel view": 7, "avenida espa\u00f1a": 10, "bret harte hoa": 1, "brookfield-campagna": 4, "cahalan-canoas": 5, "california grove": 9, "california ridge": 2, "camino verde estates": 9, "castillero and simonds": 2, "cinnabar": 4, "comanche blossom valley": 7, "copperwood hoa": 2, "country view estates": 2, "crossgates": 3, "croydon-holland": 4, "foothill apartments": 9, "glencrest estates hoa": 2, "glenview serenity": 2, "glider": 8, "graystone": 1, "graystone of almaden": 1, "greystone park": 1, "guadalupe oak grove": 3, "hidden glen santa teresa": 6, "hillview": 6, "hoffman via monte": 4, "imperial mobile estates": 6, "jeffrey fontana park": 3, "la colina": 8, "lakeview terrace hoa": 6, "le mirador senior apartments": 3, "legends at almaden lake hoa": 6, "los alamitos": 3, "los paseos": 10, "montego hoa": 3, "montevideo improvement association": 4, "mountain shadows": 2, "noddin": 4, "oak canyon": 4, "oakridge palmia": 7, "oaktree park cabana club": 3, "orchard creek": 2, "park almaden hoa": 6, "park villas peppertree hoa": 4, "parma": 9, "pierce ranch": 3, "playa del rey": 5, "plaza del sol senior living": 4, "rancho santa teresa": 9, "santa teresa apartments": 9, "santa teresa bernal": 9, "santa teresa foothills": 6, "saybrook pointe apartment homes": 5, "shadow brook hoa and swim club": 1, "shadowbrook ii": 1, "silver crest of almaden valley": 2, "sunrise almaden": 1, "tj martin park": 3, "trevino terrace townhomes hoa": 2, "trinidad": 2, "villa teresa mobile community": 5, "village oaks": 9, "villas of almaden hoa": 3, "vista de graystone": 1, "west santa teresa foothills": 6, "westfield oakridge": 6, "williams": 2, "woodside of almaden": 1};
+                    const zoneNeighborhoods = {"almaden country club": 2, "almaden golf & country club": 2, "almaden hills estates": 6, "almaden lake apartments": 6, "almaden lake village apartments": 6, "almaden meadows": 3, "almaden mockingbird": 2, "almaden springs": 2, "almaden winery": 4, "almaden-williams": 2, "ariel view": 7, "avenida espa\u00f1a": 10, "bret harte hoa": 1, "brookfield-campagna": 4, "cahalan-canoas": 5, "california grove": 9, "california ridge": 2, "camino verde estates": 9, "cinnabar": 4, "comanche blossom valley": 7, "copperwood hoa": 2, "country view estates": 2, "crossgates": 3, "croydon-holland": 4, "foothill apartments": 9, "glencrest estates hoa": 2, "glenview serenity": 2, "glider": 8, "graystone of almaden": 1, "greystone park": 1, "guadalupe oak grove": 3, "hidden glen santa teresa": 6, "hillview": 6, "hoffman via monte": 4, "imperial mobile estates": 6, "jeffrey fontana park": 3, "la colina": 8, "lakeview terrace hoa": 6, "le mirador senior apartments": 3, "legends at almaden lake hoa": 6, "los alamitos": 3, "los paseos": 10, "montego hoa": 3, "montevideo improvement association": 4, "mountain shadows": 2, "noddin": 4, "oak canyon": 4, "oakridge palmia": 7, "oaktree park cabana club": 3, "orchard creek": 2, "park almaden hoa": 6, "park villas peppertree hoa": 4, "pierce ranch": 3, "playa del rey": 5, "plaza del sol senior living": 4, "rancho santa teresa": 9, "santa teresa apartments": 9, "santa teresa bernal": 9, "santa teresa foothills": 6, "saybrook pointe apartment homes": 5, "shadow brook hoa and swim club": 1, "shadowbrook ii": 1, "silver crest of almaden valley": 2, "sunrise almaden": 1, "tj martin park": 3, "trevino terrace townhomes hoa": 2, "villa teresa mobile community": 5, "villas of almaden hoa": 3, "vista de graystone": 1, "west santa teresa foothills": 6, "woodside of almaden": 1};
                     const zoneColors = ["#167d83", "#4268af", "#a25529", "#7661a7", "#438443", "#b14c78", "#86721e", "#3c799c", "#b34750", "#4b6d38"];
                     const combinedTooltipLayers = [
                         [geo_json_1ccd1852f838edad3348669e2d07d673, "NAME", "Neighborhood: ", false],
@@ -380,16 +380,16 @@
                     function renderZoneCounts(allRows) {
                         if (!zoneList || !zoneEmpty) return;
                         const zoneCounts = Array.from({ length: zoneColors.length }, () => 0);
-                        let unknownCount = 0;
+                        let unassignedCount = 0;
                         allRows.forEach(function(row) {
                             const zone = zoneNeighborhoods[normalizeNeighborhood(row.name)];
                             if (zone >= 1 && zone <= zoneCounts.length) {
                                 zoneCounts[zone - 1] += row.completed;
                             } else {
-                                unknownCount += row.completed;
+                                unassignedCount += row.completed;
                             }
                         });
-                        const total = zoneCounts.reduce(function(sum, value) { return sum + value; }, unknownCount);
+                        const total = zoneCounts.reduce(function(sum, value) { return sum + value; }, unassignedCount);
                         zoneList.replaceChildren();
                         if (zoneTotal) {
                             zoneTotal.textContent = total
@@ -402,7 +402,7 @@
                             zoneEmpty.hidden = false;
                             return;
                         }
-                        const highest = Math.max.apply(null, zoneCounts.concat(unknownCount));
+                        const highest = Math.max.apply(null, zoneCounts.concat(unassignedCount));
                         function appendZoneRow(label, completed, color) {
                             const item = document.createElement("li");
                             item.className = "map-top-row";
@@ -441,8 +441,8 @@
                         zoneCounts.forEach(function(completed, index) {
                             appendZoneRow("Zone " + (index + 1), completed, zoneColors[index]);
                         });
-                        if (unknownCount > 0) {
-                            appendZoneRow("Unknown zone", unknownCount, "#9aa5b1");
+                        if (unassignedCount > 0) {
+                            appendZoneRow("Unassigned", unassignedCount, "#9aa5b1");
                         }
                         zoneEmpty.hidden = true;
                     }

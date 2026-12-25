@@ -781,16 +781,16 @@ def main():
                     function renderZoneCounts(allRows) {{
                         if (!zoneList || !zoneEmpty) return;
                         const zoneCounts = Array.from({{ length: zoneColors.length }}, () => 0);
-                        let unknownCount = 0;
+                        let unassignedCount = 0;
                         allRows.forEach(function(row) {{
                             const zone = zoneNeighborhoods[normalizeNeighborhood(row.name)];
                             if (zone >= 1 && zone <= zoneCounts.length) {{
                                 zoneCounts[zone - 1] += row.completed;
                             }} else {{
-                                unknownCount += row.completed;
+                                unassignedCount += row.completed;
                             }}
                         }});
-                        const total = zoneCounts.reduce(function(sum, value) {{ return sum + value; }}, unknownCount);
+                        const total = zoneCounts.reduce(function(sum, value) {{ return sum + value; }}, unassignedCount);
                         zoneList.replaceChildren();
                         if (zoneTotal) {{
                             zoneTotal.textContent = total
@@ -803,7 +803,7 @@ def main():
                             zoneEmpty.hidden = false;
                             return;
                         }}
-                        const highest = Math.max.apply(null, zoneCounts.concat(unknownCount));
+                        const highest = Math.max.apply(null, zoneCounts.concat(unassignedCount));
                         function appendZoneRow(label, completed, color) {{
                             const item = document.createElement("li");
                             item.className = "map-top-row";
@@ -842,8 +842,8 @@ def main():
                         zoneCounts.forEach(function(completed, index) {{
                             appendZoneRow("Zone " + (index + 1), completed, zoneColors[index]);
                         }});
-                        if (unknownCount > 0) {{
-                            appendZoneRow("Unknown zone", unknownCount, "#9aa5b1");
+                        if (unassignedCount > 0) {{
+                            appendZoneRow("Unassigned", unassignedCount, "#9aa5b1");
                         }}
                         zoneEmpty.hidden = true;
                     }}
