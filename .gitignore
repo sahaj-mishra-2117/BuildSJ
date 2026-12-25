@@ -2,3 +2,5 @@
 .env*
 # Raw geocoding pulls; rebuild docs/addresses.json with build_address_index.py
 data/
+# Local bug report notes; not part of the site
+BUGS.md

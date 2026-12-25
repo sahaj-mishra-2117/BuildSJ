@@ -35,7 +35,7 @@ This README explains what the site does, how it is built, how to run it locally,
 - **Neighborhood progress charts**: completed checklist counts by neighborhood as bar or pie charts, plus progress shading on the map.
 - **Accounts**: email/password, Google, and Microsoft sign-in using Supabase, with Cloudflare Turnstile on email forms and optional profile pictures in Supabase Storage.
 - **Responsive pages** with a mobile menu, keyboard focus styles, large tap targets, and reduced-motion support.
-- **Legal pages** for the privacy policy and terms and conditions (effective 12/23/2026).
+- **Legal pages** for the privacy policy and terms and conditions (effective 12/25/2026).
 
 ---
 
@@ -68,6 +68,7 @@ The root URL `/` rewrites to `docs/home.html` in `vercel.json`. The map page is 
   - Not signed in: answers stay in the browser in localStorage and move to the account on the first sign-in on that browser.
   - Legacy local checklist keys (`buildSJ.checklist.<itemId>`) are migrated and removed after sign-in.
 - **Address**: the street address stays in the browser (`localStorage` key `checklist-address`). If the user is signed in, the site saves only the looked-up `neighborhood` and `fire_zone` to the profile. The address itself is not sent to Supabase. Signing out clears the saved address from this browser.
+- **Response zone note**: when the checklist address is in District 10 but not inside any response zone, the checklist says it counts as Unassigned, using the same list as the map.
 - **Home marker**: signed-in users get a "Save this as your home?" dialog after choosing an address on the map (from the search results, a marker popup, or the Quick address picker). The marker coordinates stay in this browser under `buildSJ.localHouseMarker:<userId>`. The hazard zone for the marker is saved to the profile. Signing out clears the marker for that account from this browser.
 - **Profile picture**: the account menu can upload a PNG, JPEG, or WebP image up to 5 MB to the public `avatars` bucket in Supabase Storage. The URL and object path are stored in the user's Auth metadata (`avatar_url`, `avatar_path`). Upload, replace, and delete are limited to the user's own folder.
 - **Account menu**: shows the profile picture, saved address (from this browser), home marker status (from this browser), and account email. It also has Sign out and closes on Escape or backdrop click.
@@ -234,6 +235,16 @@ python map.py
 
 If you change a script or stylesheet version query in `map.html`, update the matching version in `map.py` so a rebuild does not revert it.
 
+### Check that map.py and docs/map.html agree
+
+Run this after editing `map.py`, `docs/map.html`, asset versions, or CSP hashes:
+
+```bash
+python check_map_sync.py
+```
+
+It fails if the map page and its generator drift on headings, script and style references, response-zone mappings, or CSP hashes. It also checks that `website.css` uses the same version in `index.html` and `map.html`.
+
 ### Download new data before rebuilding
 
 Wildfire hazard zones from San Jose GIS:
@@ -279,6 +290,7 @@ After changing hazard zone or neighborhood boundaries, rebuild the address index
 ├── README.md
 ├── vercel.json                 # Rewrites and security headers
 ├── map.py                      # Builds docs/map.html
+├── check_map_sync.py           # Checks map.py, docs/map.html, asset versions, and CSP hashes
 ├── fetch_address.py            # Downloads raw OSM address data into data/
 ├── build_address_index.py      # Builds docs/addresses.json
 ├── fetch_fire_zones.py         # Downloads CAL FIRE / San Jose GIS hazard zones
