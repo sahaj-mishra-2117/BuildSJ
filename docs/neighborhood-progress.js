@@ -508,6 +508,16 @@
         setCompletedCaption(caption, completedTotal);
         setChartSummary(summary, entries);
 
+        let currentRank = 0;
+        let previousCount = null;
+        entries.forEach((entry, index) => {
+            if (entry.completed !== previousCount) {
+                currentRank = index + 1;
+                previousCount = entry.completed;
+            }
+            entry.rank = currentRank;
+        });
+
         if (completedTotal < 2) {
             if (status) {
                 status.hidden = false;
@@ -532,14 +542,7 @@
             return COUNT_WEIGHTS[Math.min(COUNT_WEIGHTS.length - 1, Math.max(0, step))];
         }
 
-        let currentRank = 0;
-        let previousCount = null;
         entries.forEach((entry, index) => {
-            if (entry.completed !== previousCount) {
-                currentRank = index + 1;
-                previousCount = entry.completed;
-            }
-            entry.rank = currentRank;
             const weight = countWeight(entry.completed);
 
             const isCurrentNeighborhood =
@@ -551,7 +554,7 @@
             if (isCurrentNeighborhood) item.classList.add("is-current-neighborhood");
             item.setAttribute(
                 "aria-label",
-                `Rank ${currentRank}, ${entry.neighborhood}: ${entry.completed} ` +
+                `Rank ${entry.rank}, ${entry.neighborhood}: ${entry.completed} ` +
                 `completed ${entry.completed === 1 ? "checklist" : "checklists"}` +
                 (isCurrentNeighborhood ? ", your neighborhood" : "")
             );
@@ -562,7 +565,7 @@
             const rankNumber = document.createElement("span");
             rankNumber.className = "neighborhood-chart-rank";
             rankNumber.setAttribute("aria-hidden", "true");
-            rankNumber.textContent = String(currentRank);
+            rankNumber.textContent = String(entry.rank);
             rankNumber.style.fontWeight = String(Math.max(400, weight - 100));
 
             const name = document.createElement("span");
