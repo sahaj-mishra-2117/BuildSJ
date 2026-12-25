@@ -6,6 +6,14 @@
     return `${STORAGE_PREFIX}${userId}`;
   }
 
+  function getSupabaseClient() {
+    try {
+      return typeof supabaseClient === "undefined" ? null : supabaseClient;
+    } catch (error) {
+      return null;
+    }
+  }
+
   function readLocation(userId) {
     const key = locationStorageKey(userId);
     const stored = localStorage.getItem(key);
@@ -38,7 +46,9 @@
 
   function saveHomeFireZone(userId, coordinates) {
     const save = async () => {
-      const { data, error } = await supabaseClient.auth.getSession();
+      const client = getSupabaseClient();
+      if (!client) return;
+      const { data, error } = await client.auth.getSession();
       if (error) throw error;
       if (!data.session || data.session.user.id !== userId) return;
       await window.profileAddress.saveFireZone(data.session, coordinates);
@@ -50,7 +60,9 @@
   }
 
   async function saveConfirmedHomeSelection(userId, selection) {
-    const { data, error } = await supabaseClient.auth.getSession();
+    const client = getSupabaseClient();
+    if (!client) return;
+    const { data, error } = await client.auth.getSession();
     if (error) throw error;
     if (!data.session || data.session.user.id !== userId) return;
 
@@ -166,21 +178,24 @@
       console.warn("Could not clear the unassigned home location:", error.message || error);
     }
 
-    let authEventVersion = 0;
-    supabaseClient.auth.onAuthStateChange((_event, session) => {
-      authEventVersion += 1;
-      setActiveUser(session);
-    });
-
-    const initialAuthEventVersion = authEventVersion;
-    supabaseClient.auth.getSession()
-      .then(({ data, error }) => {
-        if (error) throw error;
-        if (initialAuthEventVersion === authEventVersion) setActiveUser(data.session);
-      })
-      .catch(error => {
-        console.error("Could not check the signed-in account for its home location:", error.message || error);
+    const client = getSupabaseClient();
+    if (client) {
+      let authEventVersion = 0;
+      client.auth.onAuthStateChange((_event, session) => {
+        authEventVersion += 1;
+        setActiveUser(session);
       });
+
+      const initialAuthEventVersion = authEventVersion;
+      client.auth.getSession()
+        .then(({ data, error }) => {
+          if (error) throw error;
+          if (initialAuthEventVersion === authEventVersion) setActiveUser(data.session);
+        })
+        .catch(error => {
+          console.error("Could not check the signed-in account for its home location:", error.message || error);
+        });
+    }
 
     window.addEventListener("map-address-selected", event => {
       if (!activeUserId) return;

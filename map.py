@@ -378,9 +378,6 @@ MAP_ERROR_SCRIPT = """<script>
       revealMapError();
     }
   }
-  window.addEventListener("error", function (event) {
-    if (event.target && event.target.tagName === "SCRIPT") showMapError();
-  }, true);
   window.addEventListener("load", function () {
     window.setTimeout(function () {
       if (typeof L === "undefined" || !document.querySelector(".leaflet-container")) {
@@ -699,7 +696,17 @@ def main():
 
                     neighborhoodAreas.options.style = completionStyle;
 
-                    supabaseClient.rpc("get_neighborhood_checklist_completion_rates")
+                    function getSupabaseClient() {{
+                        try {{
+                            return typeof supabaseClient === "undefined" ? null : supabaseClient;
+                        }} catch (error) {{
+                            return null;
+                        }}
+                    }}
+                    const supabaseClientForMap = getSupabaseClient();
+
+                    if (supabaseClientForMap) {{
+                    supabaseClientForMap.rpc("get_neighborhood_checklist_completion_rates")
                         .then(function(result) {{
                             if (result.error) throw result.error;
                             if (!Array.isArray(result.data)) {{
@@ -737,6 +744,9 @@ def main():
                                 error.message || error
                             );
                         }});
+                    }} else {{
+                        console.error("Could not load neighborhood checklist completion rates: Supabase is not available.");
+                    }}
 
                     const topTabs = Array.from(document.querySelectorAll("[data-map-top-tab]"));
                     function selectTopTab(mode) {{
@@ -838,7 +848,8 @@ def main():
                         zoneEmpty.hidden = true;
                     }}
 
-                    supabaseClient.rpc("get_neighborhood_completed_checklist_counts")
+                    if (supabaseClientForMap) {{
+                    supabaseClientForMap.rpc("get_neighborhood_completed_checklist_counts")
                         .then(function(result) {{
                             if (result.error) throw result.error;
                             const allRows = (Array.isArray(result.data) ? result.data : [])
@@ -946,6 +957,16 @@ def main():
                                 zoneEmpty.hidden = false;
                             }}
                         }});
+                    }} else {{
+                        if (topEmpty) {{
+                            topEmpty.textContent = "Checklist totals are not available right now.";
+                            topEmpty.hidden = false;
+                        }}
+                        if (zoneEmpty) {{
+                            zoneEmpty.textContent = "Checklist totals are not available right now.";
+                            zoneEmpty.hidden = false;
+                        }}
+                    }}
 
                     {map_name}.on("popupopen", function(event) {{
                         const marker = event.popup._source;
