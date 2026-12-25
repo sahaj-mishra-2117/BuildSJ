@@ -126,11 +126,34 @@ async function playCelebrationSound() {
    RED AND GOLD CONFETTI ANIMATION
    ========================================= */
 
+const CONFETTI_SCRIPT_URL = "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js";
+const CONFETTI_SCRIPT_INTEGRITY = "sha384-sPwMflxqfAN+Q5mvlkLmHiX3PORGbZSXHiSGPTXT9VHCD/AB+b+r+vJWsqprv+7k";
+let confettiLoaderPromise = null;
+
+/* The confetti library is small but expensive to parse on phones, so it
+   loads only when the checklist is nearly done or the celebration starts. */
+function loadConfettiLibrary() {
+    if (typeof confetti === "function") return Promise.resolve();
+    if (confettiLoaderPromise) return confettiLoaderPromise;
+
+    confettiLoaderPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = CONFETTI_SCRIPT_URL;
+        script.integrity = CONFETTI_SCRIPT_INTEGRITY;
+        script.crossOrigin = "anonymous";
+        script.onload = () => resolve();
+        script.onerror = () => {
+            confettiLoaderPromise = null;
+            reject(new Error("Confetti library failed to load."));
+        };
+        document.head.appendChild(script);
+    });
+    return confettiLoaderPromise;
+}
+
 function launchConfetti() {
 
     if (confettiCelebrated) return;
-
-    if (typeof confetti !== "function") return;
 
     if (window.matchMedia(
         "(prefers-reduced-motion: reduce)"
@@ -140,6 +163,14 @@ function launchConfetti() {
     playCelebrationSound().catch(error => {
     console.log("Celebration sound unavailable:", error);
 });
+
+    loadConfettiLibrary()
+        .then(startConfetti)
+        .catch(error => console.log("Celebration confetti unavailable:", error));
+}
+
+function startConfetti() {
+    if (typeof confetti !== "function") return;
 
     const duration = 3000;
     const end = Date.now() + duration;
@@ -498,6 +529,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const prefersReducedMotion = window.matchMedia &&
             window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const animateProgress = previousProgressPercentage !== null && !prefersReducedMotion;
+        if (checkedCount >= checkboxes.length - 2 && !confettiCelebrated) {
+            loadConfettiLibrary().catch(() => {});
+        }
         if (
             !prefersReducedMotion &&
             previousProgressPercentage !== null &&
