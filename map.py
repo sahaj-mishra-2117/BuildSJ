@@ -559,9 +559,12 @@ def main():
             folium.Element(
                 '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" defer></script>'
                 '<script src="supabase-client.js" defer></script>'
+                '<script src="address-lookup.js?v=5"></script>'
                 '<script src="address-storage.js" defer></script>'
                 '<script src="map-address.js?v=5" defer></script>'
                 '<script src="local-house-marker.js" defer></script>'
+                '<link rel="stylesheet" href="motion-effects.css?v=11"/>'
+                '<script src="motion-effects.js?v=16" defer></script>'
             )
         )
 
