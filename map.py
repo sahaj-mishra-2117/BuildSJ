@@ -771,13 +771,16 @@ def main():
                     function renderZoneCounts(allRows) {{
                         if (!zoneList || !zoneEmpty) return;
                         const zoneCounts = Array.from({{ length: zoneColors.length }}, () => 0);
+                        let unknownCount = 0;
                         allRows.forEach(function(row) {{
                             const zone = zoneNeighborhoods[normalizeNeighborhood(row.name)];
                             if (zone >= 1 && zone <= zoneCounts.length) {{
                                 zoneCounts[zone - 1] += row.completed;
+                            }} else {{
+                                unknownCount += row.completed;
                             }}
                         }});
-                        const total = zoneCounts.reduce(function(sum, value) {{ return sum + value; }}, 0);
+                        const total = zoneCounts.reduce(function(sum, value) {{ return sum + value; }}, unknownCount);
                         zoneList.replaceChildren();
                         if (zoneTotal) {{
                             zoneTotal.textContent = total
@@ -790,19 +793,18 @@ def main():
                             zoneEmpty.hidden = false;
                             return;
                         }}
-                        const highest = Math.max.apply(null, zoneCounts);
-                        zoneCounts.forEach(function(completed, index) {{
-                            const zoneNumber = index + 1;
+                        const highest = Math.max.apply(null, zoneCounts.concat(unknownCount));
+                        function appendZoneRow(label, completed, color) {{
                             const item = document.createElement("li");
                             item.className = "map-top-row";
                             item.setAttribute(
                                 "aria-label",
-                                "Zone " + zoneNumber + ": " + completed + " completed " +
+                                label + ": " + completed + " completed " +
                                     (completed === 1 ? "checklist" : "checklists")
                             );
                             const swatch = document.createElement("span");
                             swatch.className = "map-top-zone-swatch";
-                            swatch.style.background = zoneColors[index];
+                            swatch.style.background = color;
                             swatch.setAttribute("aria-hidden", "true");
                             const body = document.createElement("div");
                             body.className = "map-top-body";
@@ -810,7 +812,7 @@ def main():
                             head.className = "map-top-head";
                             const name = document.createElement("span");
                             name.className = "map-top-name";
-                            name.textContent = "Zone " + zoneNumber;
+                            name.textContent = label;
                             const count = document.createElement("strong");
                             count.className = "map-top-count";
                             count.textContent = String(completed);
@@ -821,12 +823,18 @@ def main():
                             const bar = document.createElement("span");
                             bar.className = "map-top-bar";
                             bar.style.width = (highest > 0 ? Math.round((completed / highest) * 100) : 0) + "%";
-                            bar.style.background = zoneColors[index];
+                            bar.style.background = color;
                             track.appendChild(bar);
                             body.append(head, track);
                             item.append(swatch, body);
                             zoneList.appendChild(item);
+                        }}
+                        zoneCounts.forEach(function(completed, index) {{
+                            appendZoneRow("Zone " + (index + 1), completed, zoneColors[index]);
                         }});
+                        if (unknownCount > 0) {{
+                            appendZoneRow("Unknown zone", unknownCount, "#9aa5b1");
+                        }}
                         zoneEmpty.hidden = true;
                     }}
 
