@@ -822,6 +822,34 @@ body.information-page {
     outline-offset: 2px;
 }
 
+.information-page .resource-description {
+    margin-top: 18px;
+}
+
+.information-page .resource-description:empty {
+    display: none;
+}
+
+.information-page .resource-description p {
+    margin: 0 0 12px;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.information-page .resource-description p:last-child {
+    margin-bottom: 0;
+}
+
+.information-page .resource-description .resource-use-when {
+    color: var(--ink);
+}
+
+.information-page .resource-description strong {
+    font-weight: 700;
+}
+
 .information-page .resource-open-link {
     display: inline-flex;
     align-items: center;

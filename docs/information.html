@@ -21,7 +21,7 @@
           href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap">
 
     <link rel="stylesheet" href="theme.css?v=6">
-    <link rel="stylesheet" href="information.css?v=7">
+    <link rel="stylesheet" href="information.css?v=8">
 </head>
 
 <body class="information-page">
@@ -460,6 +460,11 @@
 
                     </select>
 
+                    <div id="resource-description"
+                         class="resource-description"
+                         aria-live="polite">
+                    </div>
+
                     <div id="resource-link-container"
                          aria-live="polite">
                     </div>
@@ -506,9 +511,36 @@
         const resourceContainer =
             document.getElementById("resource-link-container");
 
+        const resourceDescription =
+            document.getElementById("resource-description");
+
+        const resourceInfo = {
+            "https://www.sanjoseca.gov/your-government/departments-offices/office-of-the-city-manager/emergency-management/emergency-plans": {
+                description: "The City of San José's official plans for how it prepares for and responds to emergencies. We share it so our neighbors can see how the city coordinates when something big happens.",
+                useWhen: "You want to learn the city's approach ahead of time. It is not a live alert or your household plan."
+            },
+            "https://app.watchduty.org/": {
+                description: "A free app and website from a nonprofit that shows wildfire maps and real-time updates. It can help our neighbors follow a fire, but it is not an official government source.",
+                useWhen: "A fire is burning and you want to follow it. Always follow official alerts and evacuation orders first."
+            },
+            "https://quickmap.dot.ca.gov/": {
+                description: "Caltrans QuickMap shows traffic, lane and road closures, and incidents on state highways.",
+                useWhen: "You're checking highway conditions before you leave. It does not show every local street and is not a navigation app, so don't use it while driving."
+            },
+            "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/mobile-apps.html": {
+                description: "Wildfire safety guidance, plus help finding open Red Cross shelters during a disaster.",
+                useWhen: "You want help preparing, or you need a safe place to stay."
+            },
+            "https://www.sanjoseca.gov/your-government/departments-offices/fire-department": {
+                description: "Our city's fire department, with wildfire preparedness guides for homes and families.",
+                useWhen: "You're getting your home and household ready. In an emergency, call 911."
+            }
+        };
+
         resourceSelect.addEventListener("change", function () {
 
-            resourceContainer.innerHTML = "";
+            resourceDescription.textContent = "";
+            resourceContainer.textContent = "";
 
             const selectedOption =
                 resourceSelect.options[resourceSelect.selectedIndex];
@@ -517,6 +549,25 @@
 
             if (!url) {
                 return;
+            }
+
+            const info = resourceInfo[url];
+
+            if (info) {
+                const description = document.createElement("p");
+                description.textContent = info.description;
+
+                const useWhen = document.createElement("p");
+                useWhen.className = "resource-use-when";
+
+                const useWhenLabel = document.createElement("strong");
+                useWhenLabel.textContent = "Use it when: ";
+
+                useWhen.appendChild(useWhenLabel);
+                useWhen.appendChild(document.createTextNode(info.useWhen));
+
+                resourceDescription.appendChild(description);
+                resourceDescription.appendChild(useWhen);
             }
 
             const link = document.createElement("a");
