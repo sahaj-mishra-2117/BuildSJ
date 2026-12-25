@@ -451,14 +451,20 @@
                     supabaseClientForMap.rpc("get_neighborhood_completed_checklist_counts")
                         .then(function(result) {
                             if (result.error) throw result.error;
-                            const allRows = (Array.isArray(result.data) ? result.data : [])
-                                .map(function(row) {
-                                    return {
-                                        name: String(row.neighborhood || "").trim().replace(/\s+NA$/i, "").trim(),
-                                        completed: Number(row.completed) || 0
-                                    };
-                                })
-                                .filter(function(row) { return row.name && row.completed > 0; });
+                            const mergedRows = new Map();
+                            (Array.isArray(result.data) ? result.data : []).forEach(function(row) {
+                                const name = String(row.neighborhood || "").trim().replace(/\s+n\.?a\.?c?\.?$/i, "").trim();
+                                const completed = Number(row.completed) || 0;
+                                const key = normalizeNeighborhood(name);
+                                if (!key || completed <= 0) return;
+                                const existing = mergedRows.get(key);
+                                if (existing) {
+                                    existing.completed += completed;
+                                } else {
+                                    mergedRows.set(key, { name: name, completed: completed });
+                                }
+                            });
+                            const allRows = Array.from(mergedRows.values());
 
                             // Darker fill for the neighborhood with the most completed
                             // checklists; neighborhoods with fewer get a lighter shade

@@ -24,7 +24,7 @@
     ];
 
     function cleanNeighborhood(value) {
-        return String(value ?? "").trim().replace(/\s+NA$/i, "").trim();
+        return String(value ?? "").trim().replace(/\s+n\.?a\.?c?\.?$/i, "").trim();
     }
 
     let checklistItemCountPromise = null;
@@ -469,16 +469,20 @@
         const existingPie = panel.querySelector("[data-neighborhood-pie]");
         if (existingPie) existingPie.hidden = true;
 
-        const entries = (rows || [])
-            .map(row => ({
-                neighborhood: cleanNeighborhood(row.neighborhood),
-                completed: Number(row.completed) || 0
-            }))
-            .filter(entry =>
-                entry.neighborhood &&
-                Number.isSafeInteger(entry.completed) &&
-                entry.completed > 0
-            );
+        const merged = new Map();
+        (rows || []).forEach(row => {
+            const neighborhood = cleanNeighborhood(row.neighborhood);
+            const completed = Number(row.completed) || 0;
+            if (!neighborhood || !Number.isSafeInteger(completed) || completed <= 0) return;
+            const key = neighborhood.toLocaleLowerCase();
+            const existing = merged.get(key);
+            if (existing) {
+                existing.completed += completed;
+            } else {
+                merged.set(key, { neighborhood, completed });
+            }
+        });
+        const entries = Array.from(merged.values());
 
         if (context.available && context.signedIn && context.neighborhood) {
             const isOnBoard = entries.some(entry =>
