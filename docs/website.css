@@ -619,49 +619,6 @@ html {
   background: var(--brand-50);
 }
 
-.buildsj-address-picker-title {
-  margin: 4px 8px 2px;
-  color: var(--brand-800);
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.buildsj-address-picker-remember {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  margin: 14px 0 0;
-  color: var(--ink-soft);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.buildsj-address-picker-remember input {
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
-  margin: 0;
-}
-
-.buildsj-address-suggestion-note {
-  margin: 4px 8px 8px;
-  color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.4;
-}
-
-.buildsj-address-suggestion small {
-  display: block;
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-
 .leaflet-container {
   font-family: var(--font-sans);
   background: var(--surface-muted);
@@ -700,10 +657,6 @@ html {
   box-shadow:
     0 0 0 2px var(--focus-shadow),
     0 8px 22px var(--scrim-16) !important;
-}
-
-.leaflet-control-geocoder.has-address-candidates {
-  z-index: 1101 !important;
 }
 
 .leaflet-control-geocoder-icon {
@@ -1975,11 +1928,6 @@ html {
         font-size: 1rem;
     }
 
-    .buildsj-address-suggestion small,
-    .buildsj-address-suggestion-note {
-        font-size: 1rem;
-    }
-
     /* Layer list: each row is a full 44px tap target */
     .leaflet-control-layers:not(.leaflet-control-layers-expanded) {
         width: 44px;
@@ -2281,11 +2229,6 @@ html {
   .buildsj-address-suggestion {
     min-height: 44px !important;
     padding: 7px 8px !important;
-    font-size: 0.875rem !important;
-  }
-
-  .buildsj-address-suggestion small,
-  .buildsj-address-suggestion-note {
     font-size: 0.875rem !important;
   }
 

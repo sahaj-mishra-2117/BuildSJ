@@ -561,7 +561,7 @@ def main():
                 '<script src="supabase-client.js" defer></script>'
                 '<script src="address-lookup.js?v=5"></script>'
                 '<script src="address-storage.js" defer></script>'
-                '<script src="map-address.js?v=5" defer></script>'
+                '<script src="map-address.js?v=6" defer></script>'
                 '<script src="local-house-marker.js" defer></script>'
                 '<link rel="stylesheet" href="motion-effects.css?v=12"/>'
                 '<script src="motion-effects.js?v=16" defer></script>'
@@ -994,18 +994,6 @@ def main():
                                 }}
                             }}));
                         }}
-                    }});
-                    {map_name}.on("click", function(event) {{
-                        const target = event.originalEvent && event.originalEvent.target;
-                        if (target instanceof Element && (
-                            target.closest(".leaflet-marker-icon") ||
-                            target.closest(".leaflet-control")
-                        )) return;
-
-                        /* Quick address picker: ask, then offer the nearest house choices. */
-                        window.dispatchEvent(new CustomEvent("map-address-pick-request", {{
-                            detail: {{ lat: event.latlng.lat, lng: event.latlng.lng }}
-                        }}));
                     }});
                     window.initLocalHouseMarker({map_name});
                 }});

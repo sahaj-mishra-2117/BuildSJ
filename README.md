@@ -28,7 +28,7 @@ This README explains what the site does, how it is built, how to run it locally,
 ## What the site does
 
 - **Interactive map** of wildfire hazard severity zones, neighborhood boundaries, and 10 proposed emergency response zones for San Jose District 10.
-- **Address search and Quick address picker**: address suggestions and map taps use a local address index in the browser, so there is no external geocoder at runtime.
+- **Address search**: address suggestions use a local address index in the browser, so there is no external geocoder at runtime.
 - **Optional home marker**: signed-in users can save one home location per account. The marker stays in the browser, and its fire hazard zone is saved to the user profile.
 - **Evacuation information**: before-you-leave steps, source links, and a list of emergency resources.
 - **Preparation checklist**: 19 items in two tabs (Pack a kit and Make a plan), progress tracking, a "Jump to next item" button, address-based neighborhood lookup, and per-item sync for signed-in accounts.
@@ -69,7 +69,7 @@ The root URL `/` rewrites to `docs/home.html` in `vercel.json`. The map page is 
   - Legacy local checklist keys (`buildSJ.checklist.<itemId>`) are migrated and removed after sign-in.
 - **Address**: the street address stays in the browser (`localStorage` key `checklist-address`). If the user is signed in, the site saves only the looked-up `neighborhood` and `fire_zone` to the profile. The address itself is not sent to Supabase. Signing out clears the saved address from this browser.
 - **Response zone note**: when the checklist address is in District 10 but not inside any response zone, the checklist says it counts as Unassigned, using the same list as the map.
-- **Home marker**: signed-in users get a "Save this as your home?" dialog after choosing an address on the map (from the search results, a marker popup, or the Quick address picker). The marker coordinates stay in this browser under `buildSJ.localHouseMarker:<userId>`. The hazard zone for the marker is saved to the profile. Signing out clears the marker for that account from this browser.
+- **Home marker**: signed-in users get a "Save this as your home?" dialog after choosing an address on the map (from the search results or a marker popup). The marker coordinates stay in this browser under `buildSJ.localHouseMarker:<userId>`. The hazard zone for the marker is saved to the profile. Signing out clears the marker for that account from this browser.
 - **Profile picture**: the account menu can upload a PNG, JPEG, or WebP image up to 5 MB to the public `avatars` bucket in Supabase Storage. The URL and object path are stored in the user's Auth metadata (`avatar_url`, `avatar_path`). Upload, replace, and delete are limited to the user's own folder.
 - **Account menu**: shows the profile picture, saved address (from this browser), home marker status (from this browser), and account email. It also has Sign out and closes on Escape or backdrop click.
 - **Neighborhood totals**: public aggregate data comes from two count-only functions:
@@ -229,7 +229,7 @@ python map.py
 - Configures the map bounds, center, and minimum zoom for District 10.
 - Adds the fire hazard layer, general neighborhoods, official D10 neighborhood outlines, and the 10 response zones.
 - Adds the "Most completed checklists" panel (Neighborhoods and Zones tabs) and the wildfire hazard legend.
-- Wires the local geocoder provider and the Quick address picker request event.
+- Wires the local geocoder provider.
 - Collapses the search and layers controls on screens 700px wide or narrower.
 - Injects the favicon and keeps script/style cache-busting versions in sync.
 
@@ -269,7 +269,7 @@ python map.py
 
 ## Refresh address lookup data
 
-The address search box, the checklist address field, and the Quick address picker read `docs/addresses.json`.
+The address search box and the checklist address field read `docs/addresses.json`.
 
 ```bash
 python fetch_address.py
@@ -320,7 +320,7 @@ After changing hazard zone or neighborhood boundaries, rebuild the address index
 │   ├── save_address.js         # Address localStorage helpers
 │   ├── address-storage.js      # Saves neighborhood and fire zone to the profile
 │   ├── address-lookup.js       # Address suggestions, nearest lookup, map geocoder provider
-│   ├── map-address.js          # Quick address picker prompt, candidate list, layers toggle
+│   ├── map-address.js          # Search box setup and map address selection fill
 │   ├── local-house-marker.js   # Home marker, home confirmation dialog, fire-zone save
 │   ├── checklist-address.js    # Checklist address search and save
 │   ├── checklist-sync.js       # Checklist progress, local storage, account sync, dialogs
@@ -350,7 +350,6 @@ The site does not set its own cookies. It uses browser localStorage for device-o
 | `buildSJ.checklist.<itemId>` | Legacy local checklist answers before sign-in (removed after migration to the account). |
 | `buildSJ.checklist.migrated.<userId>` | Temporary marker used while migrating local answers into an account. |
 | `buildSJ.localHouseMarker:<userId>` | Saved home marker coordinates for the signed-in account (this browser only). Cleared on sign-out. |
-| `buildSJ.quickAddressPicker` | Quick address picker mode: `"on"` (run on map taps), `"off"` (never run), or absent (ask each time). |
 
 `buildSJ.localHouseMarker` (without a user ID) is an old unassigned key that the map removes on load.
 
@@ -365,13 +364,6 @@ The site does not set its own cookies. It uses browser localStorage for device-o
   - Response Zones (10) — proposed emergency response zones with meeting-spot information and labels.
 - **Most completed checklists** panel: tabs for Neighborhoods and Zones. Neighborhoods are ranked by completed checklists and top neighborhoods are shown; the Zones tab totals completed checklists per response zone. When there is no data, the panel says "No completed checklists yet."
 - **Address search**: the search box suggests addresses from `docs/addresses.json` and zooms to the selected address. Results close on Escape, on an outside tap, and when typing changes.
-- **Quick address picker**:
-  - Tapping the map asks "Find the nearest house?" with **Not now** and **Find address** buttons.
-  - **Don't ask again** remembers the choice: picking Find address sets the mode to `"on"`; choosing Not now sets it to `"off"`.
-  - The Layers control has a **Quick address picker** checkbox to turn the feature on or off later. It shows checked while the mode is ask or on.
-  - Choosing a house in the results fills the search box, moves the map to the house, and starts the normal address-selection flow (including the "Save this as your home?" dialog when signed in).
-  - Tapping a result never counts as a new map tap. Tapping the map while the results list is open just closes the list.
-  - If no address is within range, the panel says "No house address found near this spot."
 - **Home marker**: only signed-in users get the marker. The marker's popup says "Home Location"; the tooltip says "Home Location". Saving is confirmed with a dialog, and the marker is restored only in the same browser for the same account.
 - **Controls on phones**: the zoom buttons, layers toggle, search icon, legend summary, and list options are at least 44px tall. The layers list and address result panels scroll inside the map instead of scrolling the page.
 - **External map resources**: OpenStreetMap tiles (with attribution), Leaflet libraries from jsDelivr/cdnjs/unpkg, and Google Fonts.
