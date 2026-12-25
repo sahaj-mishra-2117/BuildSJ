@@ -690,17 +690,6 @@ body.information-page {
     padding: 12px;
 }
 
-.information-page .resource-media figcaption {
-    color: var(--muted);
-    font-size: 0.78rem;
-    line-height: 1.4;
-    text-align: right;
-}
-
-.information-page .resource-media figcaption:empty {
-    display: none;
-}
-
 /* =========================================================
    12. FOOTER
    ========================================================= */
