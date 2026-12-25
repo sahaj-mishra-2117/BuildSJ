@@ -56,11 +56,6 @@
         if ("MutationObserver" in window) {
             var selectionObserver = new MutationObserver(function (records) {
                 updateTabIndicator();
-                if (records.some(function (record) {
-                    return record.target.getAttribute("aria-selected") === "true";
-                })) {
-                    animateSelectedPanel(tabs);
-                }
             });
             selectionObserver.observe(tabList, {
                 subtree: true,
@@ -98,8 +93,16 @@
     }
 
     var motionTargets = document.querySelectorAll(
-        "[data-motion-list], [data-motion-photo], .home-page .neighborhood-count-panel, .home-page .home-project-feature"
+        "[data-motion-list], [data-motion-photo], .home-page .neighborhood-count-panel, " +
+        ".home-page .home-project-feature, .checklist-page .progress-panel, " +
+        ".checklist-page .checklist-address-panel"
     );
+
+    document.querySelectorAll(".home-page [data-motion-list]").forEach(function (list) {
+        Array.prototype.forEach.call(list.children, function (item, index) {
+            item.style.setProperty("--motion-delay", (index * 110) + "ms");
+        });
+    });
 
     if (motionAllowed() && "IntersectionObserver" in window && motionTargets.length) {
         var entranceObserver = new IntersectionObserver(function (entries) {
@@ -122,7 +125,10 @@
                 if (target.matches("[data-motion-list], [data-motion-photo]")) {
                     target.classList.add("motion-pending");
                 }
-                if (target.matches(".home-page .neighborhood-count-panel, .home-page .home-project-feature")) {
+                if (target.matches(
+                    ".home-page .neighborhood-count-panel, .home-page .home-project-feature, " +
+                    ".checklist-page .progress-panel, .checklist-page .checklist-address-panel"
+                )) {
                     target.classList.add("motion-rise-pending");
                 }
                 entranceObserver.observe(target);
@@ -176,6 +182,12 @@
             motionTargets.forEach(function (target) {
                 target.classList.remove("motion-pending", "motion-rise-pending", "motion-rise-visible");
             });
+            document.querySelectorAll(".motion-tap").forEach(function (target) {
+                target.classList.remove("motion-tap");
+            });
+            document.querySelectorAll("[data-star-border].is-star-playing").forEach(function (target) {
+                target.classList.remove("is-star-playing");
+            });
         };
         if (reduceMotionQuery.addEventListener) {
             reduceMotionQuery.addEventListener("change", clearMotionClasses);
@@ -211,9 +223,39 @@
         });
     }
 
+    document.addEventListener("pointerdown", function (event) {
+        if (!motionAllowed() || !event.target.closest) {
+            return;
+        }
+
+        var target = event.target.closest(
+            "button:not(:disabled), a[href], summary, input[type='checkbox']"
+        );
+        if (!target) {
+            return;
+        }
+        if (target.closest("#congrats-popup")) {
+            return;
+        }
+        if (target.closest(".information-page .action-item")) {
+            return;
+        }
+        if (target.matches("summary")) {
+            target = target.querySelector(".action-toggle") || target;
+        }
+
+        target.classList.remove("motion-tap");
+        window.requestAnimationFrame(function () {
+            target.classList.add("motion-tap");
+        });
+    }, { passive: true });
+
     document.addEventListener("animationend", function (event) {
         if (event.target.classList.contains("motion-panel-enter")) {
             event.target.classList.remove("motion-panel-enter");
+        }
+        if (event.target.classList.contains("motion-tap")) {
+            event.target.classList.remove("motion-tap");
         }
     });
 })();

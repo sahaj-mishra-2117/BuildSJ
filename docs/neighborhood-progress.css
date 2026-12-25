@@ -290,6 +290,7 @@
     height: 100%;
     background: var(--brand-700);
     border-radius: inherit;
+    transform-origin: left center;
 }
 
 .is-current-neighborhood .neighborhood-chart-bar {
@@ -332,26 +333,24 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .neighborhood-chart-bar {
-        animation: chart-bar-grow 450ms cubic-bezier(0.4, 1, 0.6, 1);
+        animation: chart-bar-grow 620ms cubic-bezier(0.2, 0.8, 0.2, 1.08);
     }
 
     @keyframes chart-bar-grow {
-        from {
-            width: 0%;
-        }
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
     }
 
     .neighborhood-pie-slice {
-        animation: pie-slice-in 220ms cubic-bezier(0.4, 1, 0.6, 1) both;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pie-slice-in 580ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
     }
 
     @keyframes pie-slice-in {
-        from {
-            opacity: 0;
-        }
-        to {
-            opacity: 1;
-        }
+        from { opacity: 0.65; transform: scale(0.84); }
+        74% { opacity: 1; transform: scale(1.04); }
+        to { opacity: 1; transform: scale(1); }
     }
 }
 

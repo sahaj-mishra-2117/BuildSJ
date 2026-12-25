@@ -2089,7 +2089,7 @@ html {
     }
 
     .home-page [data-star-border].is-star-playing::after {
-        animation: home-star-border-sweep 480ms ease-out both;
+        animation: home-star-border-sweep 620ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
     }
 }
 
@@ -2111,7 +2111,7 @@ html {
 
 @supports not ((-webkit-mask-composite: xor) or (mask-composite: exclude)) {
     .home-page [data-star-border].is-star-playing {
-        animation: home-star-border-glow 480ms ease-out both;
+        animation: home-star-border-glow 620ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
     }
 }
 
