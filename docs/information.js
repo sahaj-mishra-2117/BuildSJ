@@ -81,8 +81,8 @@ resourceSelect.addEventListener("change", function () {
             const phoneLink = document.createElement("a");
             phoneLink.className = "emergency-call-link";
             phoneLink.href = "tel:" + info.phoneNumber;
-            phoneLink.textContent = info.phoneNumber;
-            useWhen.append(phoneLink, document.createTextNode("."));
+            phoneLink.textContent = info.phoneNumber + ".";
+            useWhen.append(phoneLink);
         }
 
         resourceDescription.appendChild(description);
