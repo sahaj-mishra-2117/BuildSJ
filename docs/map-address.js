@@ -59,7 +59,7 @@
       searchInput.type = "search";
       searchInput.inputMode = "search";
       searchInput.autocomplete = "street-address";
-      searchInput.setAttribute("aria-label", "Search for an address or place");
+      searchInput.setAttribute("aria-label", "Search for an address in District 10");
     }
 
     const overlays = document.querySelector(".leaflet-control-layers-overlays");

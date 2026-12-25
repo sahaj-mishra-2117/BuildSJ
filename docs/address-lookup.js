@@ -576,13 +576,38 @@
     return panel;
   }
 
+  function directStatusPanel(control) {
+    let status = control.querySelector("[data-buildsj-direct-status]");
+    if (!status) {
+      status = document.createElement("p");
+      status.setAttribute("data-buildsj-direct-status", "");
+      status.className = "buildsj-address-status";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      status.addEventListener("wheel", event => {
+        event.stopPropagation();
+      }, { passive: true });
+      control.appendChild(status);
+    }
+    return status;
+  }
+
+  function hideDirectStatus(control) {
+    const status = control && control.querySelector("[data-buildsj-direct-status]");
+    if (!status) return;
+    status.hidden = true;
+    status.textContent = "";
+  }
+
   async function showDirectResults(input) {
     const control = input.closest(".leaflet-control-geocoder");
     if (!control) return;
 
     const panel = directResultsPanel(control);
+    const status = directStatusPanel(control);
     const query = String(input.value || "").trim();
     panel.replaceChildren();
+    hideDirectStatus(control);
 
     control.querySelectorAll(".leaflet-control-geocoder-alternatives").forEach(native => {
       native.hidden = true;
@@ -594,7 +619,17 @@
       return;
     }
 
-    const records = await suggest(query, 20);
+    let records;
+    try {
+      records = await suggest(query, 20);
+    } catch (error) {
+      console.error("Could not load address suggestions:", error.message || error);
+      if (String(input.value || "").trim() !== query) return;
+      panel.hidden = true;
+      status.textContent = "We can't load address suggestions right now. Try again in a moment.";
+      status.hidden = false;
+      return;
+    }
     if (String(input.value || "").trim() !== query) return;
 
     if (!records.length) {
@@ -631,10 +666,19 @@
 
   function closeDirectResults() {
     const panel = document.querySelector("[data-buildsj-direct-results]");
-    if (!panel || panel.hidden) return false;
-    panel.hidden = true;
-    panel.replaceChildren();
-    return true;
+    const status = document.querySelector("[data-buildsj-direct-status]");
+    let closed = false;
+    if (panel && !panel.hidden) {
+      panel.hidden = true;
+      panel.replaceChildren();
+      closed = true;
+    }
+    if (status && !status.hidden) {
+      status.hidden = true;
+      status.textContent = "";
+      closed = true;
+    }
+    return closed;
   }
 
   document.addEventListener("input", event => {
@@ -666,6 +710,7 @@
       panel.hidden = true;
       panel.replaceChildren();
     }
+    hideDirectStatus(control);
   });
 
   /* Let the map's search box use the same index instead of a remote geocoder. */
