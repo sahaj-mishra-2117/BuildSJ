@@ -392,6 +392,24 @@ document.addEventListener("DOMContentLoaded", () => {
             ? readStorage(`buildSJ.checklist.${oldItemId}`)
             : null;
     }
+    function getSupabaseClient() {
+        try {
+            return typeof supabaseClient === "undefined" ? null : supabaseClient;
+        } catch (error) {
+            return null;
+        }
+    }
+    async function readSession(client) {
+        if (!client) return null;
+        try {
+            const { data, error } = await client.auth.getSession();
+            if (error) throw error;
+            return data.session || null;
+        } catch (error) {
+            console.error("Could not check the signed-in session:", error.message || error);
+            return null;
+        }
+    }
     signInPrompt?.querySelector(".checklist-signin-dismiss")
         .addEventListener("click", closeChecklistSignInPrompt);
     signInPrompt?.addEventListener("click", event => {
@@ -596,7 +614,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     async function saveAnswer(checkbox, checked) {
-        const { error } = await supabaseClient.rpc("set_checklist_answer", {
+        const client = getSupabaseClient();
+        if (!client) throw new Error("Supabase is not available.");
+        const { error } = await client.rpc("set_checklist_answer", {
             p_item_id: checkbox.id,
             p_checked: checked
         });
@@ -604,7 +624,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function fetchSavedAnswers(session) {
-        const { data, error } = await supabaseClient
+        const client = getSupabaseClient();
+        if (!client) throw new Error("Supabase is not available.");
+        const { data, error } = await client
             .from("profiles")
             .select("checklist_answers")
             .eq("id", session.user.id)
@@ -614,7 +636,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function loadAnswers(session) {
-        const { data, error } = await supabaseClient
+        const client = getSupabaseClient();
+        if (!client) throw new Error("Supabase is not available.");
+        const { data, error } = await client
             .from("profiles")
             .select("checklist_answers, tasks_completed")
             .eq("id", session.user.id)
@@ -702,11 +726,11 @@ document.addEventListener("DOMContentLoaded", () => {
         submitButton.disabled = true;
 
         try {
-            const { data, error } = await supabaseClient.auth.getSession();
-            if (error) throw error;
+            const client = getSupabaseClient();
+            const session = await readSession(client);
 
-            if (data.session) {
-                await loadAnswers(data.session);
+            if (session) {
+                await loadAnswers(session);
                 if (!submitStatus.textContent) {
                     submitStatus.textContent = "Your saved checklist is ready.";
                 }
@@ -738,10 +762,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 submitButton.disabled = true;
 
                 try {
-                    const { data, error } = await supabaseClient.auth.getSession();
-                    if (error) throw error;
+                    const client = getSupabaseClient();
+                    const session = await readSession(client);
 
-                    if (!data.session) {
+                    if (!session) {
                         const savedLocally = writeStorage(
                             legacyStorageKey(checkbox),
                             String(requestedValue)
@@ -804,9 +828,9 @@ if (completedBefore !== completedAfter) {
         submitStatus.textContent = "Saving your checklist…";
 
         try {
-            const { data, error } = await supabaseClient.auth.getSession();
-            if (error) throw error;
-            if (!data.session) {
+            const client = getSupabaseClient();
+            const session = await readSession(client);
+            if (!session) {
                 submitStatus.textContent =
                     "Your checklist is saved in this browser. Sign in to save it to your account.";
                 showChecklistSignInPrompt(submitButton);
@@ -816,7 +840,7 @@ if (completedBefore !== completedAfter) {
             // Each change is saved right away. Reload the saved answers instead
             // of writing this tab's copy, which could overwrite changes from
             // another tab or device.
-            const savedAnswers = await fetchSavedAnswers(data.session);
+            const savedAnswers = await fetchSavedAnswers(session);
             checkboxes.forEach(checkbox => {
                 checkbox.checked = savedAnswers[checkbox.id] === true;
             });
