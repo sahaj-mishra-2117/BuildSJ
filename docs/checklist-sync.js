@@ -155,10 +155,6 @@ function launchConfetti() {
 
     if (confettiCelebrated) return;
 
-    if (window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches) return;
-
     confettiCelebrated = true;
     playCelebrationSound().catch(error => {
     console.log("Celebration sound unavailable:", error);
@@ -193,8 +189,7 @@ function startConfetti() {
             startVelocity: 55,
             origin: { x: 0, y: 0.7 },
             colors: colors,
-            zIndex: 10001,
-            disableForReducedMotion: true
+            zIndex: 10001
         });
 
         // Confetti from the right side
@@ -205,8 +200,7 @@ function startConfetti() {
             startVelocity: 55,
             origin: { x: 1, y: 0.7 },
             colors: colors,
-            zIndex: 10001,
-            disableForReducedMotion: true
+            zIndex: 10001
         });
 
         if (Date.now() < end) {
