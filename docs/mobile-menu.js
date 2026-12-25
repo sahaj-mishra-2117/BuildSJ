@@ -69,7 +69,11 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    window.matchMedia("(max-width: 900px)")
-        .addEventListener("change", closeMenu);
+    const mobileMedia = window.matchMedia("(max-width: 900px)");
+    if (typeof mobileMedia.addEventListener === "function") {
+        mobileMedia.addEventListener("change", closeMenu);
+    } else if (typeof mobileMedia.addListener === "function") {
+        mobileMedia.addListener(closeMenu);
+    }
 
 });
