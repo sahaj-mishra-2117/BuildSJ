@@ -301,11 +301,14 @@ def load_response_zone_neighborhoods():
 
 
 TITLE_HTML = """
-<div class="map-title">
-  <h1 class="visually-hidden">Emergency Map</h1>
-  <h2>San Jose &middot; District 10</h2>
-  <p>Wildfire hazard severity zones &middot; CalFire</p>
-</div>
+<details class="map-title">
+  <summary aria-label="Map information" title="Map information">i</summary>
+  <div class="map-title-panel">
+    <h1 class="visually-hidden">Emergency Map</h1>
+    <h2>San Jose &middot; District 10</h2>
+    <p>Wildfire hazard severity zones &middot; City of San Jose GIS (fetched 2026-11-07)</p>
+  </div>
+</details>
 """
 
 LEGEND_HTML = """
@@ -319,7 +322,7 @@ LEGEND_HTML = """
   </ul>
   <p class="map-legend-note"><a href="https://www.google.com/maps/d/u/0/viewer?mid=1i42wo50aqNLOdvxXQSgE__udbep49R4" target="_blank" rel="noopener noreferrer">Official D10 map</a></p>
 </details>
-<script src="map-legend.js?v=1"></script>
+<script src="map-legend.js?v=2"></script>
 """
 
 TOP_NEIGHBORHOODS_HTML = """
@@ -441,7 +444,7 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=27")]
+        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=31")]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map
@@ -735,7 +738,6 @@ def main():
                             );
                         }});
 
-                    const mapTitle = document.querySelector(".map-title");
                     const topTabs = Array.from(document.querySelectorAll("[data-map-top-tab]"));
                     function selectTopTab(mode) {{
                         topTabs.forEach(function(tab) {{
@@ -745,7 +747,6 @@ def main():
                             const panel = document.getElementById(tab.getAttribute("aria-controls"));
                             if (panel) panel.hidden = !selected;
                         }});
-                        if (mapTitle) mapTitle.hidden = mode === "zones";
                     }}
                     topTabs.forEach(function(tab, index) {{
                         tab.addEventListener("click", function() {{

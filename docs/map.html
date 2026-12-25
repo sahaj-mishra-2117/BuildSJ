@@ -86,7 +86,7 @@
 
     <script src="https://unpkg.com/leaflet-control-geocoder@42.0.0/dist/Control.Geocoder.js" integrity="sha384-oI0UXHWXwXkhUz1BECi8/0DB2U2kjSwmSbZrKyxpRYBWZmmIWrEaUSx6IzEzrbH8" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css"/>
-    <link rel="stylesheet" href="website.css?v=30"/>
+    <link rel="stylesheet" href="website.css?v=31"/>
 
                     <style>
                         .foliumtooltip {
@@ -133,11 +133,14 @@
 </div>
 
 
-<div class="map-title">
-  <h1 class="visually-hidden">Emergency Map</h1>
-  <h2>San Jose &middot; District 10</h2>
-  <p>Wildfire hazard severity zones &middot; City of San Jose GIS (fetched 2026-11-07)</p>
-</div>
+<details class="map-title">
+  <summary aria-label="Map information" title="Map information">i</summary>
+  <div class="map-title-panel">
+    <h1 class="visually-hidden">Emergency Map</h1>
+    <h2>San Jose &middot; District 10</h2>
+    <p>Wildfire hazard severity zones &middot; City of San Jose GIS (fetched 2026-11-07)</p>
+  </div>
+</details>
 
 <details class="map-legend">
   <summary><span class="map-legend-title">Wildfire hazard levels</span></summary>
@@ -149,7 +152,7 @@
   </ul>
   <p class="map-legend-note"><a href="https://www.google.com/maps/d/u/0/viewer?mid=1i42wo50aqNLOdvxXQSgE__udbep49R4" target="_blank" rel="noopener noreferrer">Official D10 map</a></p>
 </details>
-<script src="map-legend.js?v=1"></script>
+<script src="map-legend.js?v=2"></script>
 
 <section class="map-top-neighborhoods" id="map-top-neighborhoods" aria-labelledby="map-top-neighborhoods-title">
   <h2 id="map-top-neighborhoods-title">Most completed checklists</h2>
