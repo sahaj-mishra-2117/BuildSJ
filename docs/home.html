@@ -23,7 +23,7 @@
           href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap">
 
     <link rel="stylesheet" href="theme.css?v=6">
-    <link rel="stylesheet" href="home.css?v=22">
+    <link rel="stylesheet" href="home.css?v=23">
     <link rel="stylesheet" href="neighborhood-progress.css?v=19">
 
 </head>
@@ -280,6 +280,7 @@
                 <a href="checklist.html"
                    class="btn btn-primary"
                    data-checklist-cta
+                   data-star-border
                    data-cta-pending>
                     Start your Checklist
                 </a>
@@ -323,7 +324,7 @@
             <div class="home-action-intro">
                 <h2 id="home-action-heading">Next Steps</h2>
             </div>
-            <ol class="home-action-list">
+            <ol class="home-action-list" data-motion-list>
                 <li>
                     <span class="home-action-number" aria-hidden="true">01</span>
                     <div>
@@ -351,7 +352,8 @@
         <section class="home-project-feature" aria-labelledby="home-project-heading">
             <img
                 src="https://cdn.phototourl.com/anon/2026-11-14-4c704735-63d5-45b9-b36d-662d1230a8ec.jpg"
-                alt="Build SJ student team">
+                alt="Build SJ student team"
+                data-motion-photo>
             <div class="home-project-copy">
                 <h2 id="home-project-heading">Made by Local Students</h2>
                 <p>BuildSJ is a youth organization in partnership w/ San Jose's District 10 office and 
@@ -407,6 +409,7 @@
 
     <script src="nav-auth.js"></script>
     <script src="mobile-menu.js" defer></script>
+    <script src="motion-effects.js?v=1" defer></script>
 
 </body>
 </html>

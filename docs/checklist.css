@@ -597,13 +597,31 @@ body.checklist-page {
 }
 
 .checklist-page .checklist-tab-list {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: 0 24px;
     border-bottom: 1px solid var(--line);
 }
 
+.checklist-page .checklist-tab-list::after {
+    position: absolute;
+    top: var(--tab-indicator-top, 0px);
+    left: var(--tab-indicator-left, 0px);
+    width: var(--tab-indicator-width, 0px);
+    height: 2px;
+    background: var(--brand-700);
+    content: none;
+    pointer-events: none;
+    transition: top 0.2s ease, left 0.2s ease, width 0.2s ease;
+}
+
+.checklist-page .checklist-tab-list[data-indicator-ready]::after {
+    content: "";
+}
+
 .checklist-page .checklist-tab {
+    position: relative;
     display: inline-flex;
     align-items: baseline;
     gap: 9px;
@@ -629,6 +647,10 @@ body.checklist-page {
 .checklist-page .checklist-tab[aria-selected="true"] {
     border-bottom-color: var(--brand-700);
     font-weight: 600;
+}
+
+.checklist-page .checklist-tab-list[data-indicator-ready] .checklist-tab[aria-selected="true"] {
+    border-bottom-color: transparent;
 }
 
 .checklist-page .checklist-tab:focus-visible {
