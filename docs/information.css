@@ -672,9 +672,9 @@ body.information-page {
 .information-page .resource-media img {
     display: block;
     width: 100%;
+    max-height: 420px;
     height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
     background: var(--page);
     border: 1px solid var(--line);
@@ -683,7 +683,9 @@ body.information-page {
 }
 
 .information-page .resource-media.is-contained img {
-    object-fit: contain;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
     background: #ffffff;
     padding: 12px;
 }
