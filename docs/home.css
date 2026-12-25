@@ -329,29 +329,6 @@
     border-color: var(--brand-800);
 }
 
-.home-page .hero-motion-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 10px 14px;
-    color: var(--surface);
-    background: var(--white-08);
-    border: 1px solid var(--white-75);
-    border-radius: var(--radius-control);
-    font: inherit;
-    font-size: 0.95rem;
-    cursor: pointer;
-}
-
-.home-page .hero-motion-toggle[hidden] {
-    display: none;
-}
-
-.home-page .hero-motion-toggle:hover {
-    background: var(--white-18);
-}
-
 .home-page .hero .btn-secondary {
     color: var(--surface);
     background: var(--white-08);

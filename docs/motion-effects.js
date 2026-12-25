@@ -64,69 +64,6 @@
     window.addEventListener("offline", showOfflineNotice);
     window.addEventListener("online", showOnlineNotice);
 
-    var heroBackground = document.querySelector("[data-motion-background]");
-    var heroMotionToggle = document.querySelector("[data-hero-motion-toggle]");
-
-    if (heroBackground && heroMotionToggle) {
-        var heroMotionManuallyPaused = false;
-        var heroBackgroundVisible = true;
-
-        function syncHeroBackgroundMotion() {
-            var allowed = motionAllowed();
-            heroMotionToggle.hidden = !allowed;
-            heroBackground.classList.toggle("motion-background-active", allowed);
-            heroBackground.classList.toggle(
-                "motion-background-user-paused",
-                heroMotionManuallyPaused
-            );
-            heroBackground.classList.toggle(
-                "motion-paused",
-                !allowed || document.hidden || !heroBackgroundVisible
-            );
-            heroMotionToggle.setAttribute("aria-pressed", String(heroMotionManuallyPaused));
-            heroMotionToggle.setAttribute(
-                "aria-label",
-                heroMotionManuallyPaused ? "Resume background movement" : "Pause background movement"
-            );
-            heroMotionToggle.textContent = heroMotionManuallyPaused
-                ? "Resume background"
-                : "Pause background";
-        }
-
-        heroMotionToggle.addEventListener("click", function () {
-            heroMotionManuallyPaused = !heroMotionManuallyPaused;
-            syncHeroBackgroundMotion();
-        });
-
-        function updateHeroBackgroundVisibility() {
-            var rect = heroBackground.getBoundingClientRect();
-            heroBackgroundVisible = rect.bottom > 0 && rect.top < window.innerHeight;
-            syncHeroBackgroundMotion();
-        }
-
-        if ("IntersectionObserver" in window) {
-            var heroBackgroundObserver = new IntersectionObserver(function (entries) {
-                heroBackgroundVisible = entries[0].isIntersecting;
-                syncHeroBackgroundMotion();
-            }, { rootMargin: "40px" });
-            heroBackgroundObserver.observe(heroBackground);
-        } else {
-            window.addEventListener("scroll", updateHeroBackgroundVisibility, { passive: true });
-            window.addEventListener("resize", updateHeroBackgroundVisibility, { passive: true });
-        }
-
-        document.addEventListener("visibilitychange", syncHeroBackgroundMotion);
-        if (reduceMotionQuery) {
-            if (reduceMotionQuery.addEventListener) {
-                reduceMotionQuery.addEventListener("change", syncHeroBackgroundMotion);
-            } else if (reduceMotionQuery.addListener) {
-                reduceMotionQuery.addListener(syncHeroBackgroundMotion);
-            }
-        }
-
-        syncHeroBackgroundMotion();
-    }
-
     var tabList = document.querySelector(".checklist-tab-list");
 
     function animatePanel(panel) {

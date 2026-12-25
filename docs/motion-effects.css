@@ -61,13 +61,8 @@
         box-shadow: none;
     }
 
-    .home-page [data-motion-background].motion-background-active::before {
-        animation: motion-hero-background-drift 24s ease-in-out infinite alternate;
-        will-change: transform;
-    }
-
-    .home-page [data-motion-background].motion-background-active.motion-background-user-paused::before {
-        animation-play-state: paused;
+    .home-page [data-motion-background]::before {
+        animation: motion-hero-background-drift 5s ease-in-out 1 both;
     }
 
     .home-page .hero .hi {
@@ -170,11 +165,6 @@
         transform: translateY(0);
         transition: transform 380ms cubic-bezier(0.2, 0.65, 0.3, 1);
     }
-}
-
-.motion-paused,
-.motion-paused::before {
-    animation-play-state: paused !important;
 }
 
 @keyframes motion-home-enter {
@@ -601,10 +591,6 @@
     .home-page [data-motion-background]::before {
         animation: none !important;
         will-change: auto;
-    }
-
-    .home-page .hero-motion-toggle {
-        display: none !important;
     }
 
     .home-page .hero .hi,
