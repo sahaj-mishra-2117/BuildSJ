@@ -165,8 +165,24 @@ function launchConfetti() {
         .catch(error => console.log("Celebration confetti unavailable:", error));
 }
 
+let confettiCanvas = null;
+
 function startConfetti() {
     if (typeof confetti !== "function") return;
+
+    if (confettiCanvas) confettiCanvas.remove();
+    confettiCanvas = document.createElement("canvas");
+    confettiCanvas.setAttribute("aria-hidden", "true");
+    confettiCanvas.style.cssText =
+        "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10001;";
+    document.body.appendChild(confettiCanvas);
+
+    // Draw on our own canvas without the library's worker.
+    // Our Content Security Policy blocks worker scripts from blob: URLs.
+    const fireConfetti = confetti.create(confettiCanvas, {
+        resize: true,
+        useWorker: false
+    });
 
     const duration = 3000;
     const end = Date.now() + duration;
@@ -182,25 +198,23 @@ function startConfetti() {
     function frame() {
 
         // Confetti from the left side
-        confetti({
+        fireConfetti({
             particleCount: 5,
             angle: 60,
             spread: 70,
             startVelocity: 55,
             origin: { x: 0, y: 0.7 },
-            colors: colors,
-            zIndex: 10001
+            colors: colors
         });
 
         // Confetti from the right side
-        confetti({
+        fireConfetti({
             particleCount: 5,
             angle: 120,
             spread: 70,
             startVelocity: 55,
             origin: { x: 1, y: 0.7 },
-            colors: colors,
-            zIndex: 10001
+            colors: colors
         });
 
         if (Date.now() < end) {
@@ -209,6 +223,11 @@ function startConfetti() {
     }
 
     frame();
+
+    setTimeout(() => {
+        confettiCanvas?.remove();
+        confettiCanvas = null;
+    }, duration + 5000);
 }
 
 function showCongratulations() {
