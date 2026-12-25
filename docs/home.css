@@ -603,11 +603,8 @@ width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .home-page *,
-    .home-page *::before,
-    .home-page *::after {
+    html {
         scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
     }
 }
 

@@ -60,7 +60,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: drift 40s ease-in-out infinite alternate;
+  transform: scale(1.04);
 }
 
 .bg-overlay {
@@ -68,17 +68,6 @@ body {
   inset: 0;
   background: rgba(0, 0, 0, 0.12);
 }
-
-@keyframes drift {
-  from {
-    transform: scale(1.04);
-  }
-
-  to {
-    transform: scale(1.14) translate3d(-1.5%, -1%, 0);
-  }
-}
-
 
 /* =====================================================
    3. TOP NAVIGATION

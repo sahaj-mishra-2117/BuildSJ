@@ -1066,12 +1066,8 @@ body.information-page {
         scroll-behavior: auto !important;
     }
 
-    .information-page *,
-    .information-page *::before,
-    .information-page *::after {
+    .information-page * {
         scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
     }
 
 }

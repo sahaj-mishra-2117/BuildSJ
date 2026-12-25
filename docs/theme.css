@@ -399,12 +399,16 @@ button.nav-link {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    transform: none !important;
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .natural-fire *,
+  .scroll-arrow,
+  .scroll-cue span,
+  .popup[aria-hidden="false"] .popup-content.account-popup,
+  .site-header .site-nav.mobile-ready.menu-open .mobile-nav-panel {
+    animation: none !important;
   }
 }
 

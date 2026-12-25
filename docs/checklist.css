@@ -894,11 +894,14 @@ body.checklist-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .checklist-page *,
-    .checklist-page *::before,
-    .checklist-page *::after {
+    .checklist-page * {
         scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
+    }
+
+    .checklist-page .checklist-tab-list::after,
+    .checklist-page progress::-webkit-progress-value,
+    .checklist-page progress::-moz-progress-bar {
+        transition: none !important;
     }
 }
 

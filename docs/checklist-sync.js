@@ -697,7 +697,12 @@ if (completedBefore !== completedAfter) {
         if (tab) activateChecklistTab(tab);
 
         nextCheckbox.focus({ preventScroll: true });
-        nextCheckbox.scrollIntoView({ block: "center", behavior: "smooth" });
+        const reduceMotion = window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        nextCheckbox.scrollIntoView({
+            block: "center",
+            behavior: reduceMotion ? "auto" : "smooth"
+        });
         const targetItem = nextCheckbox.closest(".checklist-item");
         if (targetItem) {
             targetItem.classList.remove("is-jump-target");
