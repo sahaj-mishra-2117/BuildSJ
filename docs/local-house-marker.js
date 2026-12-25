@@ -44,30 +44,19 @@
     }
   }
 
-  function saveHomeFireZone(userId, coordinates) {
-    const save = async () => {
-      const client = getSupabaseClient();
-      if (!client) return;
-      const { data, error } = await client.auth.getSession();
-      if (error) throw error;
-      if (!data.session || data.session.user.id !== userId) return;
-      await window.profileAddress.saveFireZone(data.session, coordinates);
-    };
-
-    save().catch(error => {
-      console.error("Could not save home fire-zone severity to the profile:", error.message || error);
-    });
-  }
-
-  async function saveConfirmedHomeSelection(userId, selection) {
+  async function saveProfileFireZone(userId, coordinates) {
     const client = getSupabaseClient();
     if (!client) return;
     const { data, error } = await client.auth.getSession();
     if (error) throw error;
     if (!data.session || data.session.user.id !== userId) return;
+    await window.profileAddress.saveFireZone(data.session, coordinates);
+  }
 
-   
-    await window.profileAddress.saveFireZone(data.session, selection.coordinates);
+  function saveHomeFireZone(userId, coordinates) {
+    saveProfileFireZone(userId, coordinates).catch(error => {
+      console.error("Could not save home fire-zone severity to the profile:", error.message || error);
+    });
   }
 
   window.initLocalHouseMarker = map => {
@@ -120,7 +109,7 @@
       } catch (error) {
         console.warn("Could not save the home location in this browser:", error.message || error);
       }
-      saveConfirmedHomeSelection(activeUserId, selection).catch(error => {
+      saveProfileFireZone(activeUserId, selection.coordinates).catch(error => {
         console.error("Could not save the confirmed home address and fire-zone severity:", error.message || error);
       });
     });

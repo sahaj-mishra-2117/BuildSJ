@@ -138,7 +138,6 @@
   const label = record.label;
 
   const addressSaved = window.saveAddressLocally(label) === true;
-  window.loadSavedAddressLocally();
   savedAddress = label;
   input.value = label;
 

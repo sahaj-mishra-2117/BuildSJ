@@ -20,10 +20,6 @@
     padding: clamp(26px, 4vw, 42px);
 }
 
-.checklist-page .neighborhood-count-summary strong {
-    font-size: clamp(3rem, 8vw, 5rem);
-}
-
 .checklist-page .neighborhood-chart {
     gap: 16px;
 }
@@ -40,15 +36,6 @@
     height: 11px;
 }
 
-.neighborhood-count-intro .eyebrow {
-    margin: 0 0 12px;
-    color: var(--brand-700);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
 .neighborhood-count-intro h2 {
     margin: 0 0 16px;
     color: var(--brand-950);
@@ -56,7 +43,7 @@
     line-height: 1.2;
 }
 
-.neighborhood-count-intro > p:not(.eyebrow) {
+.neighborhood-count-intro > p {
     max-width: 46ch;
     margin: 0;
     color: var(--muted);
@@ -95,44 +82,6 @@
 
 .neighborhood-count-results {
     min-width: 0;
-}
-
-.neighborhood-count-summary {
-    display: flex;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: var(--space-1);
-    margin: 0 0 var(--space-4);
-    color: var(--brand-950);
-}
-
-.neighborhood-count-caption {
-    color: var(--muted);
-    font-size: 0.95rem;
-    line-height: 1.5;
-}
-
-.neighborhood-count-generated-summary {
-    margin: 0 0 var(--space-4);
-    color: var(--ink-soft);
-    font-size: 1rem;
-    line-height: 1.5;
-}
-
-.neighborhood-count-summary strong {
-    color: var(--brand-800);
-    font-family: var(--font-serif);
-    font-size: clamp(2.2rem, 4vw, 3rem);
-    font-weight: 400;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-}
-
-.neighborhood-count-note {
-    margin: 10px 0 0;
-    color: var(--muted);
-    font-size: 0.85rem;
-    line-height: 1.5;
 }
 
 .neighborhood-chart-switch {
@@ -548,11 +497,9 @@
 }
 
 @media (max-width: 700px) {
-    .neighborhood-count-intro .eyebrow {
-        font-size: 1rem;
-    }
+    
 
-    .neighborhood-count-intro > p:not(.eyebrow) {
+    .neighborhood-count-intro > p {
         font-size: 1rem;
     }
 

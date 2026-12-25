@@ -529,10 +529,6 @@
     return hit ? hit.fireZone : null;
   }
 
-  function label(record) {
-    return record && record.label ? record.label : "";
-  }
-
   function ready() {
     return loadIndex().then(index => ({
       streets: index.entries.length,
@@ -544,9 +540,7 @@
   window.addressLookup = {
     ready,
     suggest,
-    nearest,
     nearestCandidates,
-    label,
     isInDistrict10,
     neighborhoodFor,
     fireZoneFor,

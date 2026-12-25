@@ -3,7 +3,6 @@
    Tesla-inspired minimalist design
    ========================================================= */
 
-
 /* =========================================================
    1. GLOBAL STYLES
    ========================================================= */
@@ -32,7 +31,6 @@ body.checklist-page {
 .checklist-page a {
     text-decoration: none;
 }
-
 
 /* =========================================================
    2. NAVIGATION
@@ -117,21 +115,6 @@ body.checklist-page {
     font-weight: 700;
 }
 
-.checklist-page .nav-action {
-    justify-self: end;
-    padding: 9px 19px;
-    color: var(--surface);
-    background: var(--ink);
-    border-radius: var(--radius-control);
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: background 0.2s ease;
-}
-
-.checklist-page .nav-action:hover {
-    background: var(--brand-700);
-}
-
 .checklist-page #login-btn,
 .checklist-page #signup-btn,
 .checklist-page #logout-btn {
@@ -181,89 +164,7 @@ body.checklist-page {
    3. HERO SECTION
    ========================================================= */
 
-.checklist-page .checklist-hero {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 620px;
-    height: min(760px, calc(100vh - 68px));
-    padding: 90px 10% 75px;
-    overflow: hidden;
-
-    background:
-        linear-gradient(
-            90deg,
-            var(--scrim-82) 0%,
-            var(--scrim-52) 48%,
-            var(--scrim-12) 100%
-        ),
-        linear-gradient(
-            0deg,
-            var(--scrim-42),
-            transparent 45%
-        ),
-        url("https://images.unsplash.com/photo-1624638764471-cffef5035746?auto=format&fit=crop&w=2000&q=85");
-
-    background-size: cover;
-    background-position: center;
-    color: var(--surface);
-}
-
-.checklist-page .hero-content {
-    position: relative;
-    z-index: 2;
-    width: min(650px, 100%);
-}
-
-.checklist-page .eyebrow {
-    margin: 0 0 18px;
-    color: var(--muted);
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    line-height: 1.5;
-}
-
-.checklist-page .checklist-hero .eyebrow {
-    color: var(--white-80);
-}
-
 /* Hero heading removed */
-
-.checklist-page .hero-description {
-    max-width: 480px;
-    margin: 0 0 32px;
-    color: var(--white-90);
-    font-size: 1.05rem;
-    line-height: 1.7;
-}
-
-.checklist-page .hero-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 24px;
-    min-width: 190px;
-    padding: 13px 22px;
-    color: var(--surface);
-    background: var(--brand-700);
-    border: 1px solid var(--brand-700);
-    border-radius: var(--radius-control);
-    font-size: 1rem;
-    font-weight: 600;
-    transition: background 0.25s ease, color 0.25s ease;
-}
-
-.checklist-page .hero-button:hover {
-    color: var(--surface);
-    background: var(--brand-800);
-    border-color: var(--brand-800);
-}
-
-.checklist-page .hero-button span {
-    font-size: 1.1rem;
-}
 
 /* =========================================================
    4. MAIN CHECKLIST CONTAINER
@@ -274,7 +175,6 @@ body.checklist-page {
     margin: 0 auto;
     padding: 90px 35px 100px;
 }
-
 
 /* =========================================================
    5. PROGRESS PANEL
@@ -295,11 +195,6 @@ body.checklist-page {
     justify-content: space-between;
     gap: 25px;
     margin-bottom: 30px;
-}
-
-.checklist-page .progress-panel .eyebrow {
-    margin-bottom: 12px;
-    color: var(--brand-700);
 }
 
 .checklist-page .progress-panel h2 {
@@ -345,14 +240,6 @@ body.checklist-page {
     border: 1px solid var(--line);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
-}
-
-.checklist-page .checklist-address-panel .eyebrow {
-    margin: 0 0 8px;
-    color: var(--brand-700);
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
 }
 
 .checklist-page .checklist-address-panel h2 {
@@ -550,7 +437,6 @@ body.checklist-page {
     --fill: var(--brand-700);
 }
 
-
 /* =========================================================
    6. CHECKLIST SECTION HEADING
    ========================================================= */
@@ -572,11 +458,6 @@ body.checklist-page {
     margin-bottom: 30px;
     padding-bottom: 25px;
     border-bottom: 1px solid var(--line);
-}
-
-.checklist-page .section-heading .eyebrow {
-    margin-bottom: 10px;
-    color: var(--brand-700);
 }
 
 .checklist-page .section-heading h2 {
@@ -691,17 +572,6 @@ body.checklist-page {
     line-height: 1.5;
 }
 
-.checklist-page .checklist-note {
-    margin: 26px 0 0;
-    padding: 14px 18px;
-    background: var(--page);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-control);
-    color: var(--ink);
-    font-size: 0.95rem;
-    line-height: 1.55;
-}
-
 .checklist-page .checklist-source {
     margin: 26px 0 0;
     color: var(--muted);
@@ -810,7 +680,6 @@ body.checklist-page {
     outline-offset: 3px;
 }
 
-
 /* =========================================================
    8. COMPLETED CHECKLIST ITEMS
    ========================================================= */
@@ -833,31 +702,6 @@ body.checklist-page {
 /* =========================================================
    9. BOTTOM CALL TO ACTION
    ========================================================= */
-
-.checklist-page .checklist-bottom {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 390px;
-    margin-top: 100px;
-    padding: 65px 25px;
-    text-align: center;
-    background: var(--page);
-}
-
-.checklist-page .checklist-bottom .eyebrow {
-    color: var(--muted);
-}
-
-.checklist-page .checklist-bottom h2 {
-    margin: 0 0 28px;
-    color: var(--ink);
-    font-size: clamp(2.2rem, 4vw, 3.3rem);
-    font-weight: 400;
-    letter-spacing: -1.3px;
-    line-height: 1.12;
-}
 
 .checklist-page .bottom-button {
     margin-top: 60px;
@@ -897,7 +741,6 @@ body.checklist-page {
     color: var(--ink);
 }
 
-
 /* =========================================================
    10. FOOTER
    ========================================================= */
@@ -928,7 +771,6 @@ body.checklist-page {
     text-align: center;
 }
 
-
 /* =========================================================
    11. ACCESSIBILITY
    ========================================================= */
@@ -951,7 +793,6 @@ body.checklist-page {
     }
 }
 
-
 /* =========================================================
    12. TABLET RESPONSIVENESS
    ========================================================= */
@@ -963,14 +804,9 @@ body.checklist-page {
         font-size: 0.9rem;
     }
 
-    .checklist-page .nav-action {
-        display: none;
-    }
+    
 
-    .checklist-page .checklist-hero {
-        padding-right: 7%;
-        padding-left: 7%;
-    }
+    
 
     .checklist-page .checklist {
         column-gap: 25px;
@@ -981,7 +817,6 @@ body.checklist-page {
         padding-left: 28px;
     }
 }
-
 
 /* =========================================================
    13. MOBILE RESPONSIVENESS
@@ -1022,16 +857,9 @@ body.checklist-page {
         font-size: 0.9rem;
     }
 
-    .checklist-page .checklist-hero {
-        min-height: 570px;
-        height: auto;
-        padding: 95px 25px 100px;
-        background-position: center;
-    }
+    
 
-    .checklist-page .hero-description {
-        font-size: 1rem;
-    }
+    
 
     .checklist-page .checklist-main {
         padding: 60px 20px 65px;
@@ -1089,10 +917,7 @@ body.checklist-page {
         font-size: 1rem;
     }
 
-    .checklist-page .checklist-bottom {
-        min-height: 330px;
-        margin-top: 65px;
-    }
+    
 
     .checklist-page .site-footer {
         flex-direction: column;
@@ -1199,7 +1024,6 @@ body.checklist-page {
 
 /* Selected Preparation Checklist tab */
 
-.checklist-page .site-header .nav-links a.active,
 .checklist-page .site-header .nav-links a.nav-checklist,
 .checklist-page .site-header .nav-links a[href="checklist.html"],
 .checklist-page .site-header .nav-links a[aria-current="page"] {
@@ -1655,26 +1479,8 @@ body.checklist-page {
 }
 
 /* Make hero fill the screen below the header */
-.checklist-page .checklist-hero {
-    width: 100%;
-    min-height: 100vh;
-    height: 100vh;
-
-    padding-top: 160px;
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
 
 /* Desktop */
-@media (min-width: 601px) {
-    .checklist-page .checklist-hero {
-        min-height: 100vh;
-        height: 100vh;
-    }
-}
-
 
 /* =========================================================
    ADDED: bigger "Wildfire Preparedness" label and a larger,
@@ -1683,43 +1489,12 @@ body.checklist-page {
    ========================================================= */
 
 /* "| WILDFIRE PREPAREDNESS" label: bigger */
-.checklist-page .checklist-hero .eyebrow {
-    font-size: 1rem;
-    letter-spacing: 2.2px;
-    margin-bottom: 22px;
-}
 
 /* "Be Prepared. Stay Safe." heading: bigger + new color */
-.checklist-page .hero-content h3 {
-    margin: 0 0 24px;
-    color: var(--surface);
-    font-size: clamp(2.8rem, 6vw, 4.5rem);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -1.5px;
-}
+
 /* =========================================
    INCREASE TOP HEADER SPACING
    ========================================= */
-.checklist-page .checklist-hero .eyebrow {
-    margin-bottom: 65px;
-}
-
-.checklist-page .hero-content h3 {
-    margin-bottom: 68px;
-}
-
-.checklist-page .hero-description {
-    margin-bottom: 75px;
-}
-
-.checklist-page .hero-button {
-    margin-top: 40px;
-}
-.checklist-page .checklist-hero .eyebrow {
-    font-size: 1rem;
-    letter-spacing: 0.08em;
-}
 
 /* =========================================
    PREPARATION PROGRESS TITLE FIX
@@ -1877,54 +1652,25 @@ body.checklist-page {
 
     /* HERO SECTION */
 
-    .checklist-page .checklist-hero {
-        width: 100%;
-        height: auto;
-        min-height: calc(100svh - 68px);
-        padding: 60px 25px;
-        justify-content: center;
-        background-position: center;
-    }
+    
 
-    .checklist-page .hero-content {
-        width: 100%;
-        max-width: 650px;
-    }
+    
 
     /* WILDFIRE PREPAREDNESS LABEL */
 
-    .checklist-page .checklist-hero .eyebrow {
-        font-size: 0.9rem;
-        letter-spacing: 1.5px;
-        margin-bottom: 24px;
-    }
+    
 
     /* BE PREPARED. STAY SAFE. */
 
-    .checklist-page .hero-content h3 {
-        font-size: clamp(2.2rem, 7vw, 3.5rem);
-        line-height: 1.15;
-        letter-spacing: -0.8px;
-        margin-bottom: 24px;
-    }
+    
 
     /* HERO DESCRIPTION */
 
-    .checklist-page .hero-description {
-        max-width: 100%;
-        font-size: 1rem;
-        line-height: 1.7;
-        margin-bottom: 28px;
-    }
+    
 
     /* HERO BUTTON */
 
-    .checklist-page .hero-button {
-        margin-top: 0;
-        min-height: 48px;
-        max-width: 100%;
-        padding: 14px 22px;
-    }
+    
 
     /* MAIN CHECKLIST */
 
@@ -2073,18 +1819,9 @@ body.checklist-page {
 
     /* BOTTOM SUBMISSION SECTION */
 
-    .checklist-page .checklist-bottom {
-        min-height: auto;
-        margin-top: 45px;
-        padding: 40px 20px;
-    }
+    
 
-    .checklist-page .checklist-bottom h2 {
-        font-size: clamp(1.8rem, 6vw, 2.5rem);
-        line-height: 1.25;
-        letter-spacing: -0.5px;
-        margin-bottom: 20px;
-    }
+    
 
     .checklist-page .bottom-button {
         width: 100%;
@@ -2129,7 +1866,6 @@ body.checklist-page {
     }
 }
 
-
 /* =========================================
    PHONE SCREEN OPTIMIZATION
    ========================================= */
@@ -2142,10 +1878,7 @@ body.checklist-page {
 
     /* FULL WIDTH HERO BUTTON */
 
-    .checklist-page .hero-button {
-        width: 100%;
-        max-width: 380px;
-    }
+    
 
     /* ADDRESS SEARCH */
 
@@ -2187,10 +1920,7 @@ body.checklist-page {
         margin-top: 28px;
     }
 
-    .checklist-page .checklist-note {
-        padding: 14px;
-        font-size: 0.9rem;
-    }
+    
 
     /* CONGRATULATIONS POPUP */
 
@@ -2224,20 +1954,15 @@ body.checklist-page {
     }
 }
 
-
 /* =========================================
    EXTRA SMALL PHONES
    ========================================= */
 
 @media (max-width: 380px) {
 
-    .checklist-page .checklist-hero {
-        padding: 40px 18px;
-    }
+    
 
-    .checklist-page .hero-content h3 {
-        font-size: 2rem;
-    }
+    
 
     .checklist-page .checklist-main {
         padding: 30px 14px 45px;
@@ -2255,7 +1980,6 @@ body.checklist-page {
         font-size: 0.85rem;
     }
 }
-
 
 /* =========================================================
    PROFESSIONAL SITE FOOTER
@@ -2420,9 +2144,7 @@ body.checklist-page {
         font-size: 1rem;
     }
 
-    .checklist-page .checklist-note {
-        font-size: 1rem;
-    }
+    
 
     .checklist-page .checklist-source {
         font-size: 1rem;

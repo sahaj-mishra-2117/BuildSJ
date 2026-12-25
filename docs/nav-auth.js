@@ -186,7 +186,7 @@ function updateHomeMarker(session) {
   }
 
   try {
-    const stored = localStorage.getItem(`buildSJ.localHouseMarker:${session.user.id}`);
+    const stored = localStorage.getItem(`${HOME_MARKER_PREFIX}${session.user.id}`);
     const marker = stored ? JSON.parse(stored) : null;
     const coordinates = marker && marker.coordinates;
     const validCoordinates =
@@ -211,7 +211,6 @@ function updateHomeMarker(session) {
 }
 
 async function updateAccountDetails(session) {
-  const request = ++accountDetailsRequest;
   if (accountStatus) accountStatus.textContent = "";
   updateHomeMarker(session);
 
@@ -224,8 +223,6 @@ async function updateAccountDetails(session) {
   }
 
   const address = readStoredAddress();
-
-  if (request !== accountDetailsRequest) return;
 
   accountAddress.textContent = address || "You haven't saved an address yet.";
   if (accountAddressLink) {

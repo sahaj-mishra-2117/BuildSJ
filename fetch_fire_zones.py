@@ -44,7 +44,7 @@ if "features" not in data:
     raise SystemExit(f"Unexpected response (no 'features): {str(data)[:300]}") 
 # if we don't have 'features', then our code stops and prints out 
 # a cut version of the data so we can see what's in it 
-if data.get("excededTransferLimit"): 
+if data.get("exceededTransferLimit"): 
     print("Warning: server truncated the results - we need to page through them")
 # if the data is too big, then it tells us that stuff is missing 
 

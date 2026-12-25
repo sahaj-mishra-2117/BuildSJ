@@ -716,7 +716,6 @@
     }
 
     window.neighborhoodProgress = { refresh };
-    window.addEventListener("profile-neighborhood-updated", refresh);
     const client = getSupabaseClient();
     if (client) {
         client.auth.onAuthStateChange(() => window.setTimeout(refresh, 0));

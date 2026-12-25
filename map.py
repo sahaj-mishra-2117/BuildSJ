@@ -441,7 +441,7 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=32")]
+        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=33")]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map
@@ -563,7 +563,7 @@ def main():
                 '<script src="address-storage.js" defer></script>'
                 '<script src="map-address.js?v=5" defer></script>'
                 '<script src="local-house-marker.js" defer></script>'
-                '<link rel="stylesheet" href="motion-effects.css?v=11"/>'
+                '<link rel="stylesheet" href="motion-effects.css?v=12"/>'
                 '<script src="motion-effects.js?v=16" defer></script>'
             )
         )

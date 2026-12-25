@@ -227,22 +227,8 @@ img {
    ========================================================= */
 
 /* Short overlines use the interface face for a quieter, more natural hierarchy. */
-.eyebrow {
-  margin: 0 0 10px;
-  color: var(--brand-600);
-  font-family: var(--font-accent);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 
 /* Intro paragraph */
-.lead {
-  max-width: 62ch;
-  color: var(--ink-soft);
-  font-size: 1.05rem;
-}
 
 /* White content card */
 .panel {

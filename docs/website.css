@@ -799,8 +799,6 @@ html {
   cursor: pointer;
 }
 
-
-
 .leaflet-control-geocoder input {
   width: 100%;
   height: 32px;
@@ -1144,7 +1142,6 @@ html {
 
 /* Selected Emergency Map tab */
 
-.map-page .site-header .nav-links a.active,
 .map-page .site-header .nav-links a.nav-map,
 .map-page .site-header .nav-links a[href="map.html"],
 .map-page .site-header .nav-links a[aria-current="page"] {
@@ -1681,7 +1678,6 @@ html {
     }
 }
 
-
 /* =========================================
    PHONE SCREEN OPTIMIZATION
    ========================================= */
@@ -1719,7 +1715,6 @@ html {
     }
 }
 
-
 /* =========================================
    EXTRA SMALL PHONES
    ========================================= */
@@ -1742,7 +1737,6 @@ html {
         padding: 18px;
     }
 }
-
 
 /* =========================================================
    PROFESSIONAL SITE FOOTER
@@ -2425,7 +2419,6 @@ html {
     bottom: env(safe-area-inset-bottom) !important;
   }
 }
-
 
 /* Landscape phones: keep the map page footer compact so the map keeps vertical room. */
 @media (max-height: 520px) {

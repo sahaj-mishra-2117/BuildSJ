@@ -109,5 +109,5 @@
     return { neighborhood: changes.neighborhood || null };
   }
 
-  window.profileAddress = { save, saveFireZone, neighborhoodFor: findNeighborhood };
+  window.profileAddress = { save, saveFireZone };
 })();
