@@ -273,20 +273,6 @@
 
 
 
-/* Hero description */
-
-.home-page .hero-text {
-    position: relative;
-    z-index: 2;
-
-    max-width: 500px;
-    margin: 28px 0 30px;
-
-    color: var(--white-88);
-    font-size: 1.08rem;
-    line-height: 1.7;
-}
-
 /* Hero buttons */
 
 .home-page .hero-actions {
@@ -738,11 +724,6 @@
         width: 75%;
         max-width: 280px;
         max-height: none;
-    }
-
-    .home-page .hero-text {
-        margin-top: 25px;
-        font-size: 1rem;
     }
 
     .home-page .hero-actions {
@@ -1950,109 +1931,16 @@
     }
 }
 
-/* =========================================
-   ANIMATED SCROLL INDICATOR
-   ========================================= */
-
 html {
     scroll-behavior: smooth;
-}
-
-.hero {
-    position: relative;
-}
-
-.scroll-indicator {
-    position: absolute;
-    bottom: 35px;
-    left: 50%;
-    transform: translateX(-50%);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    gap: 8px;
-    color: white;
-    text-decoration: none;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 500;
-    white-space: nowrap;
-
-    z-index: 100;
-    cursor: pointer;
-    pointer-events: auto;
-}
-
-.scroll-arrow {
-    display: block;
-    margin: 0 auto;
-    animation: arrowBounce 1.8s ease-in-out infinite;
-}
-
-@keyframes arrowBounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(8px);
-    }
-}
-
-.hero {
-    position: relative;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-#next-section {
-    scroll-margin-top: 90px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .scroll-arrow {
-        animation: none;
-    }
-
     html {
         scroll-behavior: auto;
     }
 }
 
-.scroll-indicator:hover {
-    opacity: 1;
-}
-
-.scroll-arrow {
-    animation: arrowBounce 1.8s ease-in-out infinite;
-}
-
-@keyframes arrowBounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(8px);
-    }
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-    .scroll-arrow {
-        animation: none;
-    }
-
-    html {
-        scroll-behavior: auto;
-    }
-}
 #next-section {
     scroll-margin-top: 100px;
 }
@@ -2246,17 +2134,6 @@ html {
         margin: 0 auto;
     }
 
-    /* Hero description */
-
-    .home-page .hero-text {
-        width: 100%;
-        max-width: 500px;
-        margin: 24px auto;
-        font-size: 1rem;
-        line-height: 1.7;
-        text-align: center;
-    }
-
     /* Hero buttons */
 
     .home-page .hero-actions {
@@ -2274,18 +2151,6 @@ html {
         min-height: 48px;
         padding: 14px 20px;
         font-size: 0.95rem;
-    }
-
-    /* Scroll down indicator */
-
-    .home-page .scroll-indicator {
-        position: relative;
-        bottom: auto;
-        left: auto;
-        transform: none;
-        margin: 32px auto 0;
-        font-size: 14px;
-        gap: 6px;
     }
 
     .home-page #next-section {
@@ -2479,10 +2344,6 @@ html {
 
     .home-page .hero img {
         max-width: 200px;
-    }
-
-    .home-page .hero-text {
-        font-size: 0.95rem;
     }
 
     .home-page .home-content-layout {

@@ -303,45 +303,7 @@
         });
     }
 
-    var loopElements = Array.prototype.slice.call(document.querySelectorAll(
-        ".scroll-arrow, .scroll-cue span, .natural-fire *"
-    )).filter(function (element) {
-        return window.getComputedStyle(element).animationIterationCount === "infinite";
-    });
-
-    if (loopElements.length) {
-        var loopObserver = "IntersectionObserver" in window
-            ? new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    entry.target.classList.toggle("motion-paused", !entry.isIntersecting || document.hidden);
-                });
-            }, { rootMargin: "40px" })
-            : null;
-
-        loopElements.forEach(function (element) {
-            element.classList.add("motion-loop");
-            if (loopObserver) {
-                loopObserver.observe(element);
-            } else if (document.hidden) {
-                element.classList.add("motion-paused");
-            }
-        });
-
-        document.addEventListener("visibilitychange", function () {
-            loopElements.forEach(function (element) {
-                if (document.hidden) {
-                    element.classList.add("motion-paused");
-                } else {
-                    var rect = element.getBoundingClientRect();
-                    var visible = rect.bottom >= 0 && rect.top <= window.innerHeight &&
-                        rect.right >= 0 && rect.left <= window.innerWidth;
-                    element.classList.toggle("motion-paused", !visible);
-                }
-            });
-        });
-    }
-
-    var evacuationDetails = document.querySelectorAll(".information-page .action-item");
+    var evacuationDetails = document.querySelectorAll(".information-page .action-item");    var evacuationDetails = document.querySelectorAll(".information-page .action-item");
     var evacuationAnimations = new Map();
 
     function clearEvacuationAnimation(details) {

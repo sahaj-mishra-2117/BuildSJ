@@ -262,9 +262,6 @@
         transition: none;
     }
 
-    .scroll-arrow,
-    .scroll-cue span,
-    .natural-fire *,
     .motion-loop {
         animation: none !important;
     }
