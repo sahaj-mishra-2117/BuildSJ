@@ -359,6 +359,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!checkboxes.length || !submitButton || !progressBar || !progressText || !submitStatus) return;
 
+    const pendingSaves = new Set();
+    let submitInProgress = false;
+    function refreshSubmitButtonState() {
+        submitButton.disabled = submitInProgress || pendingSaves.size > 0;
+    }
+
     const legacyStorageKey = checkbox => `buildSJ.checklist.${checkbox.id}`;
     function readStorage(key) {
         try {
@@ -755,12 +761,12 @@ document.addEventListener("DOMContentLoaded", () => {
             let savedChecked = checkbox.checked;
             checkbox.disabled = false;
 
-            checkbox.addEventListener("change", async () => {
+            checkbox.addEventListener("change", () => {
                 const requestedValue = checkbox.checked;
                 const previousCount = getProgressState().checkedCount + (savedChecked ? 1 : -1);
                 checkbox.disabled = true;
-                submitButton.disabled = true;
-
+                let savePromise;
+                savePromise = (async () => {
                 try {
                     const client = getSupabaseClient();
                     const session = await readSession(client);
@@ -810,24 +816,33 @@ if (completedBefore !== completedAfter) {
                     console.error("Could not save checklist answer:", error.message || error);
                     submitStatus.textContent = "We couldn't sync that change. Please try again.";
                 } finally {
-                    checkbox.disabled = false;
-                    submitButton.disabled = false;
+                    checkbox.disabled = submitInProgress;
+                    pendingSaves.delete(savePromise);
+                    refreshSubmitButtonState();
                 }
+                })();
+                pendingSaves.add(savePromise);
+                refreshSubmitButtonState();
             });
         });
 
-        submitButton.disabled = false;
+        refreshSubmitButtonState();
         updateProgress();
     }
 
     submitButton.addEventListener("click", async () => {
-        submitButton.disabled = true;
+        if (submitInProgress) return;
+        submitInProgress = true;
+        refreshSubmitButtonState();
         checkboxes.forEach(checkbox => {
             checkbox.disabled = true;
         });
         submitStatus.textContent = "Saving your checklist…";
 
         try {
+            if (pendingSaves.size) {
+                await Promise.allSettled(Array.from(pendingSaves));
+            }
             const client = getSupabaseClient();
             const session = await readSession(client);
             if (!session) {
@@ -859,7 +874,8 @@ if (completedBefore !== completedAfter) {
             console.error("Could not submit checklist:", error.message || error);
             submitStatus.textContent = "We couldn't save your checklist. Please try again.";
         } finally {
-            submitButton.disabled = false;
+            submitInProgress = false;
+            refreshSubmitButtonState();
             checkboxes.forEach(checkbox => {
                 checkbox.disabled = false;
             });
