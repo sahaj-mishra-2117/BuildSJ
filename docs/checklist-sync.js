@@ -367,6 +367,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const submitButton = document.getElementById("submit-checklist");
     const submitStatus = document.getElementById("submit-status");
     const signInPrompt = document.getElementById("checklist-signin-prompt");
+    const reducedMotionMedia = window.matchMedia
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
+        : null;
     let previousProgressPercentage = null;
     let progressAnimationFrame = 0;
 
@@ -563,8 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateProgress() {
         const { checkedCount, percentage } = getProgressState();
-        const prefersReducedMotion = window.matchMedia &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const prefersReducedMotion = !reducedMotionMedia || reducedMotionMedia.matches;
         const animateProgress = previousProgressPercentage !== null && !prefersReducedMotion;
         if (checkedCount >= checkboxes.length - 2 && !confettiCelebrated) {
             loadConfettiLibrary().catch(() => {});
@@ -594,8 +596,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const duration = 240;
 
             function animateProgressValue(time) {
-                const reducedDuringAnimation = window.matchMedia &&
-                    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                const reducedDuringAnimation = reducedMotionMedia && reducedMotionMedia.matches;
                 const progress = Math.min((time - startTime) / duration, 1);
                 const easedProgress = 1 - Math.pow(1 - progress, 3);
                 progressBar.value = startValue + (percentage - startValue) * easedProgress;
@@ -906,8 +907,7 @@ if (completedBefore !== completedAfter) {
         if (tab) activateChecklistTab(tab);
 
         nextCheckbox.focus({ preventScroll: true });
-        const reduceMotion = window.matchMedia &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const reduceMotion = !reducedMotionMedia || reducedMotionMedia.matches;
         nextCheckbox.scrollIntoView({
             block: "center",
             behavior: reduceMotion ? "auto" : "smooth"

@@ -17,10 +17,24 @@
     backToTopButton.hidden = true;
     document.body.appendChild(backToTopButton);
 
+    var backToTopVisible = false;
+    var backToTopFrame = 0;
+
     function syncBackToTopButton() {
+        backToTopFrame = 0;
         var visible = window.scrollY > 560 || document.activeElement === backToTopButton;
+        if (visible === backToTopVisible) {
+            return;
+        }
+        backToTopVisible = visible;
         backToTopButton.hidden = !visible;
         backToTopButton.classList.toggle("is-visible", visible);
+    }
+
+    function queueBackToTopSync() {
+        if (!backToTopFrame) {
+            backToTopFrame = window.requestAnimationFrame(syncBackToTopButton);
+        }
     }
 
     backToTopButton.addEventListener("click", function () {
@@ -29,9 +43,9 @@
             behavior: motionAllowed() ? "smooth" : "auto"
         });
     });
-    backToTopButton.addEventListener("focusout", syncBackToTopButton);
-    window.addEventListener("scroll", syncBackToTopButton, { passive: true });
-    window.addEventListener("resize", syncBackToTopButton, { passive: true });
+    backToTopButton.addEventListener("focusout", queueBackToTopSync);
+    window.addEventListener("scroll", queueBackToTopSync, { passive: true });
+    window.addEventListener("resize", queueBackToTopSync, { passive: true });
 
     var networkStatus = document.createElement("p");
     var onlineNoticeTimer = 0;
