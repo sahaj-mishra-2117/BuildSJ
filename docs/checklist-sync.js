@@ -564,6 +564,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const complete = items.filter(item => item.checked).length;
             counter.textContent = `${complete}/${items.length}`;
             counter.setAttribute("aria-label", `${complete} of ${items.length} complete`);
+            tab.classList.toggle("is-finished", items.length > 0 && complete === items.length);
         });
     }
 

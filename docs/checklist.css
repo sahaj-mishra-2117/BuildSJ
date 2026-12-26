@@ -562,6 +562,28 @@ body.checklist-page {
     font-weight: 500;
 }
 
+.checklist-page .checklist-tab-label {
+    position: relative;
+}
+
+.checklist-page .checklist-tab-label::after {
+    position: absolute;
+    right: 0;
+    bottom: -2px;
+    left: 0;
+    height: 2px;
+    background: var(--brand-700);
+    border-radius: 1px;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 220ms ease-out;
+}
+
+.checklist-page .checklist-tab.is-finished .checklist-tab-label::after {
+    transform: scaleX(1);
+}
+
 .checklist-page .checklist-tab-panel {
     padding-top: 8px;
 }
@@ -807,6 +829,7 @@ body.checklist-page {
     }
 
     .checklist-page .checklist-tab-list::after,
+    .checklist-page .checklist-tab-label::after,
     .checklist-page progress::-webkit-progress-value,
     .checklist-page progress::-moz-progress-bar {
         transition: none !important;
