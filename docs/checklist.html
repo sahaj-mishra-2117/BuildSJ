@@ -23,7 +23,7 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="theme.css?v=15">
     <link rel="stylesheet" href="checklist.css?v=19">
-    <link rel="stylesheet" href="neighborhood-progress.css?v=27">
+    <link rel="stylesheet" href="neighborhood-progress.css?v=28">
     <link rel="stylesheet" href="motion-effects.css?v=15">
 
     <!-- Checklist functionality -->
@@ -31,7 +31,7 @@
     <script src="supabase-client.js" defer></script>
     <script src="address-lookup.js?v=6" defer></script>
     <script src="address-storage.js?v=2" defer></script>
-    <script src="neighborhood-progress.js?v=26" defer></script>
+    <script src="neighborhood-progress.js?v=27" defer></script>
     <script src="save_address.js" defer></script>
 <script src="checklist-address.js?v=3" defer></script>
     <!-- Red and gold confetti library -->
@@ -442,12 +442,18 @@
                     <h2 id="checklist-neighborhood-count-heading">Where Your Neighborhood Stands</h2>
                 </div>
                 <div class="neighborhood-count-results">
+                    <p class="neighborhood-participation" data-neighborhood-participation hidden>
+                        <span class="neighborhood-participation-figure">
+                            <strong data-participation-count>0</strong>
+                            <span class="neighborhood-participation-divider">/</span>
+                            <span class="neighborhood-participation-total" data-participation-total>0</span>
+                        </span>
+                        <span class="neighborhood-participation-label">neighborhoods participating</span>
+                    </p>
+                    <p class="neighborhood-participation-message" data-participation-message
+                       role="status" aria-live="polite" hidden></p>
                     <div class="neighborhood-chart" data-neighborhood-chart role="group"
                          aria-label="Completed checklists by neighborhood" hidden>
-                        <div class="neighborhood-chart-head" aria-hidden="true">
-                            <span>Neighborhood</span>
-                            <span>Completed checklists</span>
-                        </div>
                         <ol class="neighborhood-chart-list" data-neighborhood-list
                             aria-label="Scrollable neighborhoods ranked by completed checklists"
                             tabindex="0"></ol>

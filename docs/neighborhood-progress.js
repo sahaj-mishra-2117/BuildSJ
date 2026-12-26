@@ -27,6 +27,39 @@
         return String(value ?? "").trim().replace(/\s+n\.?a\.?c?\.?$/i, "").trim();
     }
 
+    let neighborhoodListPromise = null;
+
+    /* The total number of neighborhoods comes from the same list the site uses
+       for response zones, so it is never hardcoded here. */
+    function loadNeighborhoodList() {
+        if (neighborhoodListPromise) return neighborhoodListPromise;
+        neighborhoodListPromise = fetch(new URL("response_zone_neighborhoods.json", document.baseURI))
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Neighborhood list unavailable (${response.status}).`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (!data || typeof data !== "object" || Array.isArray(data)) {
+                    throw new Error("Neighborhood list is malformed.");
+                }
+                const names = new Set();
+                Object.keys(data).forEach(name => {
+                    const key = cleanNeighborhood(name).toLocaleLowerCase();
+                    if (key) names.add(key);
+                });
+                if (!names.size) throw new Error("Neighborhood list is empty.");
+                return names;
+            })
+            .catch(error => {
+                console.warn("Could not load the neighborhood list:", error.message || error);
+                neighborhoodListPromise = null;
+                return null;
+            });
+        return neighborhoodListPromise;
+    }
+
     let checklistItemCountPromise = null;
 
     function getChecklistItemCount() {
@@ -217,6 +250,40 @@
         element.hidden = true;
     }
 
+    const PARTICIPATION_COMPLETE_MESSAGE =
+        "Every neighborhood is participating. Thank you for helping District 10 prepare.";
+
+    function setParticipation(panel, participating, neighborhoodList) {
+        const box = panel.querySelector("[data-neighborhood-participation]");
+        const message = panel.querySelector("[data-participation-message]");
+        if (!box) return;
+
+        const total = neighborhoodList ? neighborhoodList.size : 0;
+        if (!total) {
+            box.hidden = true;
+            box.classList.remove("is-complete");
+            if (message) {
+                message.textContent = "";
+                message.hidden = true;
+            }
+            return;
+        }
+
+        const shown = Math.min(Math.max(0, participating), total);
+        const count = box.querySelector("[data-participation-count]");
+        const totalElement = box.querySelector("[data-participation-total]");
+        if (count) count.textContent = String(shown);
+        if (totalElement) totalElement.textContent = String(total);
+        box.hidden = false;
+
+        const allParticipating = shown >= total;
+        box.classList.toggle("is-complete", allParticipating);
+        if (message) {
+            message.textContent = allParticipating ? PARTICIPATION_COMPLETE_MESSAGE : "";
+            message.hidden = !allParticipating;
+        }
+    }
+
     function setChartSummary(element) {
         if (!element) return;
         element.textContent = "";
@@ -243,10 +310,8 @@
         if (mode === "pie" && pieButton?.disabled) return;
 
         panel.dataset.neighborhoodChartMode = mode;
-        const chartHead = panel.querySelector(".neighborhood-chart-head");
         const list = panel.querySelector("[data-neighborhood-list]");
         const pie = panel.querySelector("[data-neighborhood-pie]");
-        if (chartHead) chartHead.hidden = mode === "pie";
         if (list) list.hidden = mode === "pie";
         if (pie) pie.hidden = mode !== "pie";
 
@@ -452,7 +517,7 @@
         pie.hidden = false;
     }
 
-    function render(panel, rows, context) {
+    function render(panel, rows, context, neighborhoodList) {
         const total = panel.querySelector("[data-neighborhood-total]");
         const caption = panel.querySelector("[data-neighborhood-caption]");
         const summary = panel.querySelector("[data-neighborhood-summary]");
@@ -484,6 +549,10 @@
             }
         });
         const entries = Array.from(merged.values());
+        const participating = neighborhoodList
+            ? Array.from(merged.keys()).filter(key => neighborhoodList.has(key)).length
+            : 0;
+        setParticipation(panel, participating, neighborhoodList);
 
         if (context.available && context.signedIn && context.neighborhood) {
             const isOnBoard = entries.some(entry =>
@@ -650,13 +719,17 @@
         try {
             const client = getSupabaseClient();
             if (!client) throw new Error("Supabase is not available.");
-            const { data, error } = await client.rpc(
-                "get_neighborhood_completed_checklist_counts"
-            );
+            const [neighborhoodList, result] = await Promise.all([
+                loadNeighborhoodList(),
+                client.rpc("get_neighborhood_completed_checklist_counts")
+            ]);
+            const { data, error } = result;
             if (error) throw error;
 
             panels.forEach(panel =>
-                whenPanelNearViewport(panel, () => render(panel, data, context))
+                whenPanelNearViewport(panel, () =>
+                    render(panel, data, context, neighborhoodList)
+                )
             );
         } catch (error) {
             console.error("Could not load neighborhood completion totals:", error.message || error);
@@ -671,6 +744,7 @@
                 setCompletedTotal(total, null);
                 setCompletedCaption(panel.querySelector("[data-neighborhood-caption]"), null);
                 setChartSummary(panel.querySelector("[data-neighborhood-summary]"), []);
+                setParticipation(panel, 0, null);
                 if (status) {
                     status.hidden = false;
                     status.textContent = "We couldn't load neighborhood progress. Check your connection and refresh to try again.";
