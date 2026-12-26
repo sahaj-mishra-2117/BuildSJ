@@ -23,15 +23,15 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="theme.css?v=15">
     <link rel="stylesheet" href="checklist.css?v=19">
-    <link rel="stylesheet" href="neighborhood-progress.css?v=28">
-    <link rel="stylesheet" href="motion-effects.css?v=15">
+    <link rel="stylesheet" href="neighborhood-progress.css?v=29">
+    <link rel="stylesheet" href="motion-effects.css?v=16">
 
     <!-- Checklist functionality -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" defer></script>
     <script src="supabase-client.js" defer></script>
     <script src="address-lookup.js?v=6" defer></script>
     <script src="address-storage.js?v=2" defer></script>
-    <script src="neighborhood-progress.js?v=27" defer></script>
+    <script src="neighborhood-progress.js?v=28" defer></script>
     <script src="save_address.js" defer></script>
 <script src="checklist-address.js?v=3" defer></script>
     <!-- Red and gold confetti library -->
@@ -443,12 +443,14 @@
                 </div>
                 <div class="neighborhood-count-results">
                     <p class="neighborhood-participation" data-neighborhood-participation hidden>
-                        <span class="neighborhood-participation-figure">
-                            <strong data-participation-count>0</strong>
-                            <span class="neighborhood-participation-divider">/</span>
+                        <span class="neighborhood-participation-line">
+                            <strong data-participation-count>0</strong> of
                             <span class="neighborhood-participation-total" data-participation-total>0</span>
+                            neighborhoods participating
                         </span>
-                        <span class="neighborhood-participation-label">neighborhoods participating</span>
+                        <span class="neighborhood-participation-track" aria-hidden="true">
+                            <span class="neighborhood-participation-fill"></span>
+                        </span>
                     </p>
                     <p class="neighborhood-participation-message" data-participation-message
                        role="status" aria-live="polite" hidden></p>

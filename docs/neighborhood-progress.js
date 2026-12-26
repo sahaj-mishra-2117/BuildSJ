@@ -262,6 +262,7 @@
         if (!total) {
             box.hidden = true;
             box.classList.remove("is-complete");
+            box.style.removeProperty("--participation-progress");
             if (message) {
                 message.textContent = "";
                 message.hidden = true;
@@ -274,6 +275,7 @@
         const totalElement = box.querySelector("[data-participation-total]");
         if (count) count.textContent = String(shown);
         if (totalElement) totalElement.textContent = String(total);
+        box.style.setProperty("--participation-progress", String(shown / total));
         box.hidden = false;
 
         const allParticipating = shown >= total;
@@ -351,7 +353,8 @@
             chartSwitch.appendChild(button);
         });
 
-        chart.before(chartSwitch);
+        const anchor = panel.querySelector("[data-neighborhood-participation]") || chart;
+        anchor.before(chartSwitch);
         return chartSwitch;
     }
 

@@ -63,9 +63,9 @@
         box-shadow: none;
     }
 
-    /* Hero background: slow, small drift. */
+    /* Hero background: slow, small drift that glides back and repeats. */
     .home-page [data-motion-background]::before {
-        animation: motion-hero-background-drift 5s ease-in-out 1 both;
+        animation: motion-hero-background-drift 5s ease-in-out infinite alternate both;
     }
 
     /* Page entrances: short travel, no overshoot. */
