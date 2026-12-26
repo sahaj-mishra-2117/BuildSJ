@@ -25,7 +25,7 @@
     }
 
     .checklist-page .checklist-item input:checked + label.motion-check-draw::after {
-        animation: motion-checkmark-draw 260ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
+        animation: motion-checkmark-draw 200ms ease-out both;
     }
 
     .map-top-tabs {
@@ -279,12 +279,12 @@
 @keyframes motion-checkmark-draw {
     from {
         clip-path: inset(0 100% 0 0);
-        transform: rotate(45deg) scale(0.2);
+        transform: rotate(45deg);
     }
 
     to {
-        clip-path: inset(0);
-        transform: rotate(45deg) scale(1);
+        clip-path: inset(0 0 0 0);
+        transform: rotate(45deg);
     }
 }
 
