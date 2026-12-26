@@ -564,7 +564,7 @@ def main():
                 '<script src="map-address.js?v=6" defer></script>'
                 '<script src="local-house-marker.js" defer></script>'
                 '<link rel="stylesheet" href="motion-effects.css?v=15"/>'
-                '<script src="motion-effects.js?v=19" defer></script>'
+                '<script src="motion-effects.js?v=20" defer></script>'
             )
         )
 
