@@ -591,7 +591,7 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
             const startValue = progressBar.value;
             const startTime = performance.now();
-            const duration = 360;
+            const duration = 240;
 
             function animateProgressValue(time) {
                 const reducedDuringAnimation = window.matchMedia &&

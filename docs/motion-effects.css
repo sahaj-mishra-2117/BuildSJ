@@ -4,11 +4,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
     ::view-transition-old(root) {
-        animation: motion-page-leave 140ms ease both;
+        animation: motion-page-leave 120ms ease both;
     }
 
     ::view-transition-new(root) {
-        animation: motion-page-enter 180ms ease-out both;
+        animation: motion-page-enter 160ms ease-out both;
     }
 }
 
@@ -48,12 +48,14 @@
         transform: translateX(var(--map-tab-indicator-x, 0px))
             scaleX(var(--map-tab-indicator-scale, 0.5));
         transform-origin: left center;
-        transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1.12);
+        transition: transform 180ms ease-out;
     }
 
     .map-top-tab {
         position: relative;
         z-index: 1;
+        transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease,
+            transform 150ms ease-out;
     }
 
     .map-top-tab[aria-selected="true"] {
@@ -61,332 +63,139 @@
         box-shadow: none;
     }
 
+    /* Hero background: slow, small drift. */
     .home-page [data-motion-background]::before {
-        animation: motion-hero-background-drift 5s ease-in-out 1 both;
+        animation: motion-hero-background-drift 6s ease-in-out 1 both;
     }
 
+    /* Page entrances: short travel, no overshoot. */
     .home-page .hero .hi {
-        animation: motion-home-enter 520ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-home-enter 320ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
     }
 
     .home-page .hero-actions {
-        animation: motion-home-enter 420ms cubic-bezier(0.2, 0.65, 0.3, 1) 90ms both;
+        animation: motion-home-enter 300ms cubic-bezier(0.2, 0.65, 0.3, 1) 60ms both;
     }
 
     .home-page .hero img {
-        animation: motion-home-image 620ms cubic-bezier(0.2, 0.65, 0.3, 1) 70ms both;
+        animation: motion-home-image 340ms cubic-bezier(0.2, 0.65, 0.3, 1) 40ms both;
     }
 
-    .home-page .home-action-list li {
-        transition: transform 220ms cubic-bezier(0.2, 0.65, 0.3, 1);
+    .home-page .progress-panel,
+    .checklist-page .progress-panel {
+        animation: motion-home-enter 300ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
     }
 
-    .map-page .map-top-panel.motion-panel-enter,
+    .map-top-panel:not([hidden]),
+    .map-top-panel.motion-panel-enter {
+        animation: motion-panel-in 220ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+    }
+
     .auth-main #auth-form {
-        animation: motion-panel-in 240ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-panel-in 280ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
     }
 
     .auth-main h1 {
-        animation: motion-home-enter 380ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-home-enter 300ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
     }
 
     .auth-main .intro {
-        animation: motion-home-enter 380ms cubic-bezier(0.2, 0.65, 0.3, 1) 45ms both;
+        animation: motion-home-enter 280ms cubic-bezier(0.2, 0.65, 0.3, 1) 40ms both;
+    }
+
+    .popup[aria-hidden="false"] .popup-content.account-popup {
+        animation: motion-dialog-enter 180ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+    }
+
+    /* Scroll reveals: small lifts, no scaling. */
+    .home-page [data-motion-list].motion-pending > li {
+        opacity: 0.92;
+        transform: translateY(10px);
+    }
+
+    .home-page [data-motion-list].motion-visible > li {
+        animation: motion-card-enter 300ms cubic-bezier(0.2, 0.65, 0.3, 1) var(--motion-delay, 0ms) both;
+    }
+
+    .home-page [data-motion-photo] {
+        transition: opacity 280ms ease-out, transform 300ms cubic-bezier(0.2, 0.65, 0.3, 1);
+    }
+
+    .home-page [data-motion-photo].motion-pending {
+        opacity: 0.9;
+        transform: translateY(10px);
+    }
+
+    .home-page [data-motion-photo].motion-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .motion-rise-pending {
+        transform: translateY(10px);
+    }
+
+    .motion-rise-visible {
+        transform: translateY(0);
+        transition: transform 300ms cubic-bezier(0.2, 0.65, 0.3, 1);
+    }
+
+    .checklist-page .checklist-address-panel {
+        transition: transform 300ms cubic-bezier(0.2, 0.65, 0.3, 1);
+    }
+
+    .home-page .home-action-list li {
+        transition: transform 160ms ease-out;
+    }
+
+    .checklist-page .checklist-tab-list::after {
+        transition-duration: 180ms;
+        transition-timing-function: ease-out;
+    }
+
+    .checklist-page .checklist-item:has(input:checked) {
+        transition: background-color 180ms ease;
+    }
+
+    .map-top-list > li {
+        animation: motion-card-enter 240ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+    }
+
+    .map-top-list > li:nth-child(2) { animation-delay: 30ms; }
+    .map-top-list > li:nth-child(3) { animation-delay: 60ms; }
+    .map-top-list > li:nth-child(4) { animation-delay: 90ms; }
+    .map-top-list > li:nth-child(n+5) { animation-delay: 120ms; }
+
+    .map-top-bar {
+        transform-origin: left center;
+        animation: motion-bar-enter 320ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
     }
 
     .information-page .action-item {
-        transition: border-color 180ms ease, box-shadow 220ms ease;
+        transition: border-color 160ms ease, box-shadow 180ms ease;
     }
 
     .information-page .action-item[open] {
         box-shadow: var(--shadow-card);
     }
 
-    .map-top-tab {
-        transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
-    }
-
-    .checklist-page .checklist-tab-list::after {
-        transition-duration: 240ms;
-        transition-timing-function: cubic-bezier(0.2, 0.65, 0.3, 1);
-    }
-
-    .checklist-page .checklist-item:has(input:checked) {
-        transition: background-color 200ms ease;
-    }
-
+    /* Buttons: same calm tap feedback everywhere, no hover lift on touch. */
     .home-page .hero .btn,
     .home-page .neighborhood-count-cta,
     .checklist-page .readiness-next button,
     .checklist-page .checklist-address-row button,
     .map-top-tab,
     .account-popup-actions button,
+    .neighborhood-chart-switch-button,
     #email-form button,
     .oauth-btn {
-        transition: transform 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+        transition: transform 150ms ease-out, background-color 160ms ease-out,
+            border-color 160ms ease-out, box-shadow 160ms ease-out, color 160ms ease-out;
     }
 
-    .home-page .hero .btn:active:not(:focus-visible),
-    .home-page .neighborhood-count-cta:active:not(:focus-visible),
-    .checklist-page .readiness-next button:active:not(:focus-visible),
-    .checklist-page .checklist-address-row button:active:not(:focus-visible),
-    .account-popup-actions button:active:not(:focus-visible),
-    #email-form button:active:not(:focus-visible),
-    .oauth-btn:active:not(:focus-visible) {
-        transform: scale(0.985);
-    }
-
-    .home-page .site-footer a,
-    .checklist-page .site-footer a,
-    .information-page .site-footer a,
-    .map-page .site-footer a,
-    .auth-main a,
-    body.privacy-page main a,
-    body.terms-page main a {
-        text-underline-offset: 0.18em;
-        transition: color 180ms ease, text-underline-offset 180ms ease;
-    }
-
-    .home-page .site-footer a:hover,
-    .checklist-page .site-footer a:hover,
-    .information-page .site-footer a:hover,
-    .map-page .site-footer a:hover,
-    .auth-main a:hover,
-    body.privacy-page main a:hover,
-    body.terms-page main a:hover {
-        text-underline-offset: 0.28em;
-    }
-
-    .motion-rise-pending {
-        transform: translateY(8px);
-    }
-
-    .motion-rise-visible {
-        transform: translateY(0);
-        transition: transform 380ms cubic-bezier(0.2, 0.65, 0.3, 1);
-    }
-}
-
-@keyframes motion-home-enter {
-    from {
-        opacity: 0.72;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes motion-home-image {
-    from {
-        opacity: 0.84;
-        transform: translateY(8px) scale(0.985);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@keyframes motion-panel-in {
-    from {
-        opacity: 0.78;
-        transform: translateY(6px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
-    .home-page .hero .hi,
-    .home-page .hero-actions,
-    .home-page .hero img {
-        animation-duration: 360ms;
-    }
-
-    .motion-rise-pending {
-        transform: translateY(5px);
-    }
-
-    .home-page .home-action-list li:hover {
-        transform: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto !important;
-    }
-
-    .home-page .hero .hi,
-    .home-page .hero-actions,
-    .home-page .hero img,
-    .map-page .map-top-panel.motion-panel-enter,
-    .auth-main h1,
-    .auth-main .intro,
-    .auth-main #auth-form {
-        animation: none !important;
-    }
-
-    .motion-rise-pending,
-    .motion-rise-visible,
-    .home-page .home-action-list li:hover,
-    .home-page .hero .btn:active,
-    .home-page .neighborhood-count-cta:active,
-    .checklist-page .readiness-next button:active,
-    .checklist-page .checklist-address-row button:active,
-    .account-popup-actions button:active,
-    #email-form button:active,
-    .oauth-btn:active {
-        transform: none !important;
-        transition: none !important;
-    }
-
-    .checklist-page .checklist-tab-list::after {
-        transition: none;
-    }
-
-    
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .home-page .home-action-list li:hover {
-        transform: translateX(3px);
-    }
-
-    .home-page .hero .btn:hover,
-    .home-page .neighborhood-count-cta:hover,
-    .checklist-page .readiness-next button:hover,
-    .checklist-page .checklist-address-row button:hover,
-    .account-popup-actions button:hover,
-    #email-form button:hover,
-    .oauth-btn:hover {
-        transform: translateY(-1px);
-    }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .home-page .hero .hi {
-        animation: motion-hero-enter 650ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
-    }
-
-    .home-page .hero img {
-        animation: motion-hero-image 650ms cubic-bezier(0.2, 0.8, 0.2, 1.08) 80ms both;
-    }
-
-    .home-page .hero-actions {
-        animation: motion-content-enter 620ms cubic-bezier(0.2, 0.8, 0.2, 1.08) 150ms both;
-    }
-
-    .home-page .progress-panel,
-    .checklist-page .progress-panel {
-        animation: motion-content-enter 640ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
-    }
-
-    .home-page [data-motion-list].motion-pending > li {
-        opacity: 0.92;
-        transform: translateY(50px) scale(0.975);
-    }
-
-    .home-page [data-motion-list].motion-visible > li {
-        animation: motion-card-enter 640ms cubic-bezier(0.2, 0.8, 0.2, 1.08) var(--motion-delay, 0ms) both;
-    }
-
-    .home-page [data-motion-photo] {
-        transition: opacity 620ms ease-out, transform 640ms cubic-bezier(0.2, 0.8, 0.2, 1.08);
-    }
-
-    .home-page [data-motion-photo].motion-pending {
-        opacity: 0.88;
-        transform: translateY(48px) scale(0.965);
-    }
-
-    .home-page [data-motion-photo].motion-visible {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-
-    .motion-rise-pending {
-        transform: translateY(48px) scale(0.98);
-    }
-
-    .motion-rise-visible {
-        transform: translateY(0) scale(1);
-        transition: transform 640ms cubic-bezier(0.2, 0.8, 0.2, 1.08);
-    }
-
-    .checklist-page .checklist-address-panel {
-        transition: transform 640ms cubic-bezier(0.2, 0.8, 0.2, 1.08);
-    }
-
-    .checklist-page .checklist-tab-list::after {
-        transition-duration: 320ms;
-        transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1.12);
-    }
-
-    .map-top-tab {
-        transition: color 220ms ease, background-color 220ms ease, box-shadow 280ms ease, transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1.12);
-    }
-
-    .map-top-panel:not([hidden]),
-    .map-top-panel.motion-panel-enter {
-        animation: motion-content-enter 420ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
-    }
-
-    .map-top-list > li {
-        animation: motion-card-enter 520ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
-    }
-
-    .map-top-list > li:nth-child(2) { animation-delay: 55ms; }
-    .map-top-list > li:nth-child(3) { animation-delay: 110ms; }
-    .map-top-list > li:nth-child(4) { animation-delay: 165ms; }
-    .map-top-list > li:nth-child(n+5) { animation-delay: 220ms; }
-
-    .map-top-bar {
-        transform-origin: left center;
-        animation: motion-bar-enter 640ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
-    }
-
-    .auth-main h1 {
-        animation: motion-hero-enter 620ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
-    }
-
-    .auth-main .intro {
-        animation: motion-content-enter 600ms cubic-bezier(0.2, 0.8, 0.2, 1.08) 80ms both;
-    }
-
-    .auth-main #auth-form {
-        animation: motion-content-enter 640ms cubic-bezier(0.2, 0.8, 0.2, 1.08) 140ms both;
-    }
-
-    .popup[aria-hidden="false"] .popup-content.account-popup {
-        animation: motion-dialog-enter 420ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
-    }
-
-    .information-page .action-item {
-        transition: border-color 220ms ease;
-    }
-
-    .home-page .hero .btn,
-    .home-page .neighborhood-count-cta,
-    .checklist-page .readiness-next button,
-    .checklist-page .checklist-address-row button,
-    .map-top-tab,
-    .account-popup-actions button,
-    #email-form button,
-    .oauth-btn,
-    .nav-link {
-        transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1.12), background-color 220ms ease, border-color 220ms ease, box-shadow 280ms ease;
-    }
-
+    /* Tap feedback: slight press, 150 ms, straight back. No bounce. */
     .motion-tap {
-        animation: motion-tap-bounce 400ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
+        animation: motion-tap-press 150ms ease-out both;
         transform-origin: center;
     }
 
@@ -397,14 +206,71 @@
     .checklist-page .progress-panel.motion-tap,
     .checklist-page .checklist-address-panel.motion-tap,
     .neighborhood-chart-row.motion-tap {
-        animation: motion-tap-bounce 400ms cubic-bezier(0.2, 0.8, 0.2, 1.08) both;
+        animation: motion-tap-press 150ms ease-out both;
         transform-origin: center;
+    }
+
+    .home-page .site-footer a,
+    .checklist-page .site-footer a,
+    .information-page .site-footer a,
+    .map-page .site-footer a,
+    .auth-main a,
+    body.privacy-page main a,
+    body.terms-page main a {
+        text-underline-offset: 0.18em;
+        transition: color 160ms ease, text-underline-offset 160ms ease;
+    }
+
+    .home-page .site-footer a:hover,
+    .checklist-page .site-footer a:hover,
+    .information-page .site-footer a:hover,
+    .map-page .site-footer a:hover,
+    .auth-main a:hover,
+    body.privacy-page main a:hover,
+    body.terms-page main a:hover {
+        text-underline-offset: 0.24em;
+    }
+}
+
+@keyframes motion-home-enter {
+    from {
+        opacity: 0.8;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes motion-home-image {
+    from {
+        opacity: 0.86;
+        transform: translateY(6px) scale(0.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes motion-panel-in {
+    from {
+        opacity: 0.85;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
 @keyframes motion-hero-background-drift {
-    from { transform: translate3d(-2%, 0, 0); }
-    to { transform: translate3d(2%, 0, 0); }
+    from { transform: translate3d(-1.5%, 0, 0); }
+    to { transform: translate3d(1.5%, 0, 0); }
 }
 
 @keyframes motion-checkmark-draw {
@@ -422,14 +288,14 @@
 @keyframes motion-page-leave {
     to {
         opacity: 0;
-        transform: translateY(-4px);
+        transform: translateY(-2px);
     }
 }
 
 @keyframes motion-page-enter {
     from {
         opacity: 0;
-        transform: translateY(4px);
+        transform: translateY(2px);
     }
 
     to {
@@ -450,68 +316,15 @@
     }
 }
 
-@keyframes motion-hero-enter {
-    from {
-        opacity: 0.9;
-        transform: translateY(50px) scale(0.975);
-    }
-
-    72% {
-        opacity: 1;
-        transform: translateY(-7px) scale(1.012);
-    }
-
-    to {
-        transform: translateY(0) scale(1);
-    }
-}
-
-@keyframes motion-hero-image {
-    from {
-        opacity: 0.86;
-        transform: scale(0.92) rotate(-1deg);
-    }
-
-    76% {
-        opacity: 1;
-        transform: scale(1.035) rotate(0.4deg);
-    }
-
-    to {
-        transform: scale(1) rotate(0);
-    }
-}
-
-@keyframes motion-content-enter {
-    from {
-        opacity: 0.9;
-        transform: translateY(44px) scale(0.985);
-    }
-
-    74% {
-        opacity: 1;
-        transform: translateY(-6px) scale(1.008);
-    }
-
-    to {
-        transform: translateY(0) scale(1);
-    }
-}
-
 @keyframes motion-card-enter {
     from {
-        opacity: 0.9;
-        transform: translateY(48px) scale(0.975);
-    }
-
-    72% {
-        opacity: 1;
-        transform: translateY(-7px) scale(1.012);
+        opacity: 0.88;
+        transform: translateY(10px);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 
@@ -522,31 +335,25 @@
 
 @keyframes motion-dialog-enter {
     from {
-        opacity: 0.9;
-        transform: translateY(-46px) scale(0.96);
-    }
-
-    74% {
-        opacity: 1;
-        transform: translateY(6px) scale(1.012);
+        opacity: 0.92;
+        transform: translateY(-8px) scale(0.985);
     }
 
     to {
+        opacity: 1;
         transform: translateY(0) scale(1);
     }
 }
 
-@keyframes motion-tap-bounce {
+@keyframes motion-tap-press {
     0% { transform: scale(1); }
-    32% { transform: scale(0.92); }
-    62% { transform: scale(1.07); }
-    84% { transform: scale(0.985); }
+    40% { transform: scale(0.98); }
     100% { transform: scale(1); }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .home-page .home-action-list li:hover {
-        transform: translateX(7px) scale(1.015);
+        transform: translateX(2px);
     }
 
     .home-page .hero .btn:hover,
@@ -556,30 +363,38 @@
     .account-popup-actions button:hover,
     #email-form button:hover,
     .oauth-btn:hover {
-        transform: translateY(-4px) scale(1.025);
+        transform: translateY(-1px);
     }
 }
 
 @media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
     .home-page .hero .hi,
     .home-page .hero img {
-        animation-duration: 680ms;
+        animation-duration: 300ms;
     }
 
     .home-page .hero-actions {
-        animation-duration: 640ms;
+        animation-duration: 280ms;
     }
 
     .motion-rise-pending {
-        transform: translateY(54px) scale(0.98);
+        transform: translateY(8px);
     }
 
     .home-page [data-motion-list].motion-pending > li {
-        transform: translateY(54px) scale(0.975);
+        transform: translateY(8px);
+    }
+
+    .home-page .home-action-list li:hover {
+        transform: none;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
     .map-top-tabs::before {
         content: none;
         transition: none;
@@ -599,6 +414,7 @@
     .home-page [data-motion-list] > li,
     .home-page [data-motion-photo],
     .map-top-panel:not([hidden]),
+    .map-top-panel.motion-panel-enter,
     .map-top-list > li,
     .map-top-bar,
     .auth-main h1,
@@ -609,14 +425,25 @@
         animation: none !important;
     }
 
+    .checklist-page .checklist-tab-list::after,
+    .map-top-tab,
+    .home-page .home-action-list li,
     .home-page .home-action-list li:hover,
     .motion-rise-pending,
     .motion-rise-visible,
+    .checklist-page .checklist-address-panel,
     .home-page [data-motion-list] > li,
     .home-page [data-motion-photo],
     .motion-tap {
         transform: none !important;
         transition: none !important;
+    }
+
+    .motion-tap,
+    .motion-rise-pending,
+    .motion-rise-visible,
+    .home-page [data-motion-list] > li,
+    .home-page [data-motion-photo] {
         opacity: 1;
         filter: none;
     }
@@ -682,6 +509,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .back-to-top {
-        transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+        transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
     }
 }

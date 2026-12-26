@@ -275,7 +275,7 @@ h1 {
 }
 
 #password.invalid-password-shake {
-  animation: invalidPasswordShake 0.32s ease-in-out;
+  animation: invalidPasswordShake 0.24s ease-in-out;
 }
 
 @keyframes invalidPasswordShake {
@@ -284,11 +284,11 @@ h1 {
   }
 
   20%, 60% {
-    transform: translateX(-6px);
+    transform: translateX(-4px);
   }
 
   40%, 80% {
-    transform: translateX(6px);
+    transform: translateX(4px);
   }
 }
 

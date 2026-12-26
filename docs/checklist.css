@@ -318,13 +318,13 @@ body.checklist-page {
 
 @media (prefers-reduced-motion: no-preference) {
     .checklist-page .checklist-address-suggestions:not([hidden]) {
-        animation: address-suggestions-in 140ms cubic-bezier(0.4, 1, 0.6, 1);
+        animation: address-suggestions-in 120ms ease-out;
     }
 
     @keyframes address-suggestions-in {
         from {
             opacity: 0;
-            transform: translateY(-3px);
+            transform: translateY(-2px);
         }
         to {
             opacity: 1;
@@ -1292,7 +1292,7 @@ body.checklist-page {
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
     text-align: left;
-    animation: checklistSignInIn 0.24s ease-out both;
+    animation: checklistSignInIn 0.18s ease-out both;
 }
 
 .checklist-signin-box h2 {
@@ -1335,7 +1335,7 @@ body.checklist-page {
 @keyframes checklistSignInIn {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(4px);
     }
 
     to {

@@ -204,7 +204,7 @@
 
     document.querySelectorAll(".home-page [data-motion-list]").forEach(function (list) {
         Array.prototype.forEach.call(list.children, function (item, index) {
-            item.style.setProperty("--motion-delay", Math.min(index * 65, 260) + "ms");
+            item.style.setProperty("--motion-delay", Math.min(index * 40, 140) + "ms");
         });
     });
 
@@ -292,8 +292,8 @@
                     { height: targetHeight + "px", paddingBottom: targetPaddingBottom }
                 ],
                 {
-                    duration: 520,
-                    easing: "cubic-bezier(0.2, 0.8, 0.2, 1.08)",
+                    duration: 260,
+                    easing: "cubic-bezier(0.2, 0, 0, 1)",
                     fill: "both"
                 }
             );
@@ -360,8 +360,9 @@
             });
         }
 
-        starBorderButton.addEventListener("pointerenter", playStarBorder, { passive: true });
-        starBorderButton.addEventListener("pointerdown", playStarBorder, { passive: true });
+        if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+            starBorderButton.addEventListener("pointerenter", playStarBorder, { passive: true });
+        }
         starBorderButton.addEventListener("focus", playStarBorder);
         starBorderButton.addEventListener("animationend", function (event) {
             if (event.target === starBorderButton) {
@@ -432,7 +433,7 @@
             event.target.classList.remove("motion-panel-enter");
         }
         if (
-            event.animationName === "motion-tap-bounce" &&
+            event.animationName === "motion-tap-press" &&
             event.target.classList.contains("motion-tap")
         ) {
             event.target.classList.remove("motion-tap");
