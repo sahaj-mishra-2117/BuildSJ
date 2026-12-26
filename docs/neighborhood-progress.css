@@ -204,7 +204,7 @@
     border-radius: inherit;
     transform: scaleX(var(--participation-progress, 0));
     transform-origin: left center;
-    transition: transform 240ms ease-out;
+    transition: transform 300ms ease-out;
 }
 
 .neighborhood-participation-message {

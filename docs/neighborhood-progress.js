@@ -253,6 +253,52 @@
     const PARTICIPATION_COMPLETE_MESSAGE =
         "Every neighborhood is participating. Thank you for helping District 10 prepare.";
 
+    const reducedMotionQuery = window.matchMedia
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
+        : null;
+    const participationCounts = new WeakMap();
+
+    function motionAllowed() {
+        return !reducedMotionQuery || !reducedMotionQuery.matches;
+    }
+
+    function animateParticipationCount(count, from, to) {
+        if (!count) return;
+        const previous = participationCounts.get(count);
+        if (previous && previous.frame) {
+            window.cancelAnimationFrame(previous.frame);
+        }
+        if (!motionAllowed() || from === to || typeof window.requestAnimationFrame !== "function") {
+            count.textContent = String(to);
+            participationCounts.set(count, { frame: 0, value: to });
+            return;
+        }
+        const state = { frame: 0, value: from };
+        const startTime = performance.now();
+        const duration = 300;
+        function step(time) {
+            if (!motionAllowed()) {
+                count.textContent = String(to);
+                participationCounts.set(count, { frame: 0, value: to });
+                return;
+            }
+            const progress = Math.min((time - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = Math.round(from + (to - from) * eased);
+            count.textContent = String(value);
+            state.value = value;
+            if (progress < 1) {
+                state.frame = window.requestAnimationFrame(step);
+                participationCounts.set(count, state);
+            } else {
+                count.textContent = String(to);
+                participationCounts.set(count, { frame: 0, value: to });
+            }
+        }
+        state.frame = window.requestAnimationFrame(step);
+        participationCounts.set(count, state);
+    }
+
     function setParticipation(panel, participating, neighborhoodList) {
         const box = panel.querySelector("[data-neighborhood-participation]");
         const message = panel.querySelector("[data-participation-message]");
@@ -263,6 +309,12 @@
             box.hidden = true;
             box.classList.remove("is-complete");
             box.style.removeProperty("--participation-progress");
+            const hiddenCount = box.querySelector("[data-participation-count]");
+            if (hiddenCount) {
+                const state = participationCounts.get(hiddenCount);
+                if (state && state.frame) window.cancelAnimationFrame(state.frame);
+                participationCounts.set(hiddenCount, { frame: 0, value: 0 });
+            }
             if (message) {
                 message.textContent = "";
                 message.hidden = true;
@@ -273,10 +325,23 @@
         const shown = Math.min(Math.max(0, participating), total);
         const count = box.querySelector("[data-participation-count]");
         const totalElement = box.querySelector("[data-participation-total]");
-        if (count) count.textContent = String(shown);
+        const wasHidden = box.hidden;
+        const previousCount = count
+            ? (participationCounts.get(count)?.value ?? 0)
+            : 0;
         if (totalElement) totalElement.textContent = String(total);
-        box.style.setProperty("--participation-progress", String(shown / total));
         box.hidden = false;
+
+        const reveal = () => {
+            box.style.setProperty("--participation-progress", String(shown / total));
+        };
+        if (wasHidden && motionAllowed()) {
+            void box.offsetWidth;
+            window.requestAnimationFrame(reveal);
+        } else {
+            reveal();
+        }
+        animateParticipationCount(count, wasHidden ? 0 : previousCount, shown);
 
         const allParticipating = shown >= total;
         box.classList.toggle("is-complete", allParticipating);
