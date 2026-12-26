@@ -402,11 +402,12 @@
         var target = event.target.closest(
             "button:not(:disabled), a[href], summary, input[type='checkbox']"
         );
-        if (!target) {
+        if (!target && !event.target.closest("input:not([type='checkbox']), textarea, select")) {
             target = event.target.closest(
                 ".home-page .home-action-list > li, .home-page .neighborhood-count-panel, " +
                 ".home-page .home-project-feature, .checklist-page .checklist-item, " +
                 ".checklist-page .progress-panel, .checklist-page .checklist-address-panel, " +
+                ".checklist-page .neighborhood-count-panel, .information-page .resource-panel, " +
                 ".neighborhood-chart-row"
             );
         }
@@ -414,9 +415,6 @@
             return;
         }
         if (target.closest("#congrats-popup")) {
-            return;
-        }
-        if (target.closest(".information-page .action-item")) {
             return;
         }
         if (target.matches("summary")) {
