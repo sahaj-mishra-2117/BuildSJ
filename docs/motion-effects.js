@@ -198,8 +198,8 @@
 
     var motionTargets = document.querySelectorAll(
         "[data-motion-list], [data-motion-photo], .home-page .neighborhood-count-panel, " +
-        ".home-page .home-project-feature, .checklist-page .progress-panel, " +
-        ".checklist-page .checklist-address-panel"
+        ".checklist-page .neighborhood-count-panel, .home-page .home-project-feature, " +
+        ".checklist-page .progress-panel, .checklist-page .checklist-address-panel"
     );
 
     document.querySelectorAll(".home-page [data-motion-list]").forEach(function (list) {
@@ -230,8 +230,9 @@
                     target.classList.add("motion-pending");
                 }
                 if (target.matches(
-                    ".home-page .neighborhood-count-panel, .home-page .home-project-feature, " +
-                    ".checklist-page .progress-panel, .checklist-page .checklist-address-panel"
+                    ".home-page .neighborhood-count-panel, .checklist-page .neighborhood-count-panel, " +
+                    ".home-page .home-project-feature, .checklist-page .progress-panel, " +
+                    ".checklist-page .checklist-address-panel"
                 )) {
                     target.classList.add("motion-rise-pending");
                 }

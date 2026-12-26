@@ -48,7 +48,7 @@
         transform: translateX(var(--map-tab-indicator-x, 0px))
             scaleX(var(--map-tab-indicator-scale, 0.5));
         transform-origin: left center;
-        transition: transform 180ms ease-out;
+        transition: transform 140ms ease-out;
     }
 
     .map-top-tab {
@@ -65,65 +65,65 @@
 
     /* Hero background: slow, small drift. */
     .home-page [data-motion-background]::before {
-        animation: motion-hero-background-drift 6s ease-in-out 1 both;
+        animation: motion-hero-background-drift 5s ease-in-out 1 both;
     }
 
     /* Page entrances: short travel, no overshoot. */
     .home-page .hero .hi {
-        animation: motion-home-enter 320ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-home-enter 280ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
     }
 
     .home-page .hero-actions {
-        animation: motion-home-enter 300ms cubic-bezier(0.2, 0.65, 0.3, 1) 60ms both;
+        animation: motion-home-enter 260ms cubic-bezier(0.2, 0.65, 0.3, 1) 40ms both;
     }
 
     .home-page .hero img {
-        animation: motion-home-image 340ms cubic-bezier(0.2, 0.65, 0.3, 1) 40ms both;
+        animation: motion-home-image 300ms cubic-bezier(0.2, 0.65, 0.3, 1) 30ms both;
     }
 
     .home-page .progress-panel,
     .checklist-page .progress-panel {
-        animation: motion-home-enter 300ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-home-enter 260ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
     }
 
     .map-top-panel:not([hidden]),
     .map-top-panel.motion-panel-enter {
-        animation: motion-panel-in 220ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-panel-in 200ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
     }
 
     .auth-main #auth-form {
-        animation: motion-panel-in 280ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-panel-in 240ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
     }
 
     .auth-main h1 {
-        animation: motion-home-enter 300ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-home-enter 260ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
     }
 
     .auth-main .intro {
-        animation: motion-home-enter 280ms cubic-bezier(0.2, 0.65, 0.3, 1) 40ms both;
+        animation: motion-home-enter 240ms cubic-bezier(0.2, 0.65, 0.3, 1) 30ms both;
     }
 
     .popup[aria-hidden="false"] .popup-content.account-popup {
-        animation: motion-dialog-enter 180ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-dialog-enter 160ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
     }
 
     /* Scroll reveals: small lifts, no scaling. */
     .home-page [data-motion-list].motion-pending > li {
-        opacity: 0.92;
-        transform: translateY(10px);
+        opacity: 0.94;
+        transform: translateY(8px);
     }
 
     .home-page [data-motion-list].motion-visible > li {
-        animation: motion-card-enter 300ms cubic-bezier(0.2, 0.65, 0.3, 1) var(--motion-delay, 0ms) both;
+        animation: motion-card-enter 260ms cubic-bezier(0.2, 0.65, 0.3, 1) var(--motion-delay, 0ms) both;
     }
 
     .home-page [data-motion-photo] {
-        transition: opacity 280ms ease-out, transform 300ms cubic-bezier(0.2, 0.65, 0.3, 1);
+        transition: opacity 260ms ease-out, transform 280ms cubic-bezier(0.2, 0.65, 0.3, 1);
     }
 
     .home-page [data-motion-photo].motion-pending {
-        opacity: 0.9;
-        transform: translateY(10px);
+        opacity: 0.92;
+        transform: translateY(8px);
     }
 
     .home-page [data-motion-photo].motion-visible {
@@ -132,20 +132,20 @@
     }
 
     .motion-rise-pending {
-        transform: translateY(10px);
+        transform: translateY(8px);
     }
 
     .motion-rise-visible {
         transform: translateY(0);
-        transition: transform 300ms cubic-bezier(0.2, 0.65, 0.3, 1);
+        transition: transform 280ms cubic-bezier(0.2, 0.65, 0.3, 1);
     }
 
     .checklist-page .checklist-address-panel {
-        transition: transform 300ms cubic-bezier(0.2, 0.65, 0.3, 1);
+        transition: transform 280ms cubic-bezier(0.2, 0.65, 0.3, 1);
     }
 
     .home-page .home-action-list li {
-        transition: transform 160ms ease-out;
+        transition: transform 140ms ease-out;
     }
 
     .checklist-page .checklist-tab-list::after {
@@ -158,17 +158,17 @@
     }
 
     .map-top-list > li {
-        animation: motion-card-enter 240ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-card-enter 200ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
     }
 
-    .map-top-list > li:nth-child(2) { animation-delay: 30ms; }
-    .map-top-list > li:nth-child(3) { animation-delay: 60ms; }
-    .map-top-list > li:nth-child(4) { animation-delay: 90ms; }
-    .map-top-list > li:nth-child(n+5) { animation-delay: 120ms; }
+    .map-top-list > li:nth-child(2) { animation-delay: 20ms; }
+    .map-top-list > li:nth-child(3) { animation-delay: 40ms; }
+    .map-top-list > li:nth-child(4) { animation-delay: 60ms; }
+    .map-top-list > li:nth-child(n+5) { animation-delay: 80ms; }
 
     .map-top-bar {
         transform-origin: left center;
-        animation: motion-bar-enter 320ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-bar-enter 240ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
     }
 
     .information-page .action-item {
@@ -205,6 +205,7 @@
     .checklist-page .checklist-item.motion-tap,
     .checklist-page .progress-panel.motion-tap,
     .checklist-page .checklist-address-panel.motion-tap,
+    .checklist-page .neighborhood-count-panel.motion-tap,
     .neighborhood-chart-row.motion-tap {
         animation: motion-tap-press 150ms ease-out both;
         transform-origin: center;
@@ -236,8 +237,8 @@
 
 @keyframes motion-home-enter {
     from {
-        opacity: 0.8;
-        transform: translateY(8px);
+        opacity: 0.84;
+        transform: translateY(6px);
     }
 
     to {
@@ -248,20 +249,20 @@
 
 @keyframes motion-home-image {
     from {
-        opacity: 0.86;
-        transform: translateY(6px) scale(0.99);
+        opacity: 0.88;
+        transform: translateY(5px);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 
 @keyframes motion-panel-in {
     from {
-        opacity: 0.85;
-        transform: translateY(6px);
+        opacity: 0.88;
+        transform: translateY(5px);
     }
 
     to {
@@ -271,8 +272,8 @@
 }
 
 @keyframes motion-hero-background-drift {
-    from { transform: translate3d(-1.5%, 0, 0); }
-    to { transform: translate3d(1.5%, 0, 0); }
+    from { transform: translate3d(-0.8%, 0, 0); }
+    to { transform: translate3d(0.8%, 0, 0); }
 }
 
 @keyframes motion-checkmark-draw {
@@ -320,8 +321,8 @@
 
 @keyframes motion-card-enter {
     from {
-        opacity: 0.88;
-        transform: translateY(10px);
+        opacity: 0.9;
+        transform: translateY(8px);
     }
 
     to {
@@ -337,8 +338,8 @@
 
 @keyframes motion-dialog-enter {
     from {
-        opacity: 0.92;
-        transform: translateY(-8px) scale(0.985);
+        opacity: 0.94;
+        transform: translateY(-4px) scale(0.992);
     }
 
     to {
@@ -355,7 +356,7 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .home-page .home-action-list li:hover {
-        transform: translateX(2px);
+        transform: translateX(1px);
     }
 
     .home-page .hero .btn:hover,
@@ -372,11 +373,11 @@
 @media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
     .home-page .hero .hi,
     .home-page .hero img {
-        animation-duration: 300ms;
+        animation-duration: 260ms;
     }
 
     .home-page .hero-actions {
-        animation-duration: 280ms;
+        animation-duration: 240ms;
     }
 
     .motion-rise-pending {

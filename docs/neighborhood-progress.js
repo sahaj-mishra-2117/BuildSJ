@@ -378,7 +378,7 @@
                 angle = end;
             }
 
-            shape.style.animationDelay = `${Math.min(index * 25, 150)}ms`;
+            shape.style.animationDelay = `${Math.min(index * 15, 75)}ms`;
             shape.setAttribute("fill", colors.fill);
             shape.setAttribute(
                 "class",

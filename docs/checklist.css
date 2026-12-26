@@ -339,7 +339,7 @@ body.checklist-page {
     }
 
     .checklist-page .checklist-item.is-jump-target {
-        animation: checklist-jump-highlight 600ms ease-out;
+        animation: checklist-jump-highlight 420ms ease-out;
     }
 
     @keyframes checklist-jump-highlight {
