@@ -559,7 +559,7 @@ def main():
             folium.Element(
                 '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" defer></script>'
                 '<script src="supabase-client.js" defer></script>'
-                '<script src="address-lookup.js?v=6"></script>'
+                '<script src="address-lookup.js?v=7"></script>'
                 '<script src="address-storage.js" defer></script>'
                 '<script src="map-address.js?v=6" defer></script>'
                 '<script src="local-house-marker.js" defer></script>'
@@ -1132,7 +1132,7 @@ def main():
         # Folium emits the plugin scripts after header scripts we add, so move the
         # tag to the end of the head here. It must stay synchronous because the map
         # initializes during parse and calls the provider registered by this file.
-        provider_script = '<script src="address-lookup.js?v=6"></script>'
+        provider_script = '<script src="address-lookup.js?v=7"></script>'
         if provider_script not in generated_html:
             raise ValueError("Could not find the address lookup script tag.")
         generated_html = generated_html.replace(provider_script, "", 1)
@@ -1148,6 +1148,24 @@ def main():
         )
         if geocoder_collapsed_count != 1:
             raise ValueError("Could not configure the mobile address search control.")
+
+        # Glide to a searched address instead of jumping there.
+        geocode_move_replacement = (
+            'if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) '
+            '&& typeof ' + map_name + '.flyTo === "function") {\n'
+            '                ' + map_name + '.flyTo(e.geocode.center, zoom, { duration: 0.35, easeLinearity: 0.25 });\n'
+            '                } else {\n'
+            '                ' + map_name + '.setView(e.geocode.center, zoom);\n'
+            '                }'
+        )
+        generated_html, geocode_move_count = re.subn(
+            r"(" + re.escape(map_name) + r")\.setView\(e\.geocode\.center, zoom\);",
+            lambda match: geocode_move_replacement,
+            generated_html,
+            count=1,
+        )
+        if geocode_move_count != 1:
+            raise ValueError("Could not smooth the address search map move.")
 
         generated_html, layers_collapsed_count = re.subn(
             r'("position": "topright",\s*"collapsed": )false',

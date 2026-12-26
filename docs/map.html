@@ -116,7 +116,7 @@
                         }
                     </style>
 
-<script src="address-lookup.js?v=6"></script>
+<script src="address-lookup.js?v=7"></script>
 </head>
 <body>
 <main id="map-main">
@@ -760,7 +760,11 @@
                 geocoderOpts_geocoder_96e125f93e696134bfd6a77a1ae28603
             ).on('markgeocode', function(e) {
                 var zoom = geocoderOpts_geocoder_96e125f93e696134bfd6a77a1ae28603['zoom'] || map_3c9f361d581b85985ed3ad26e409fc64.getZoom();
-                map_3c9f361d581b85985ed3ad26e409fc64.setView(e.geocode.center, zoom);
+                if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) && typeof map_3c9f361d581b85985ed3ad26e409fc64.flyTo === "function") {
+                    map_3c9f361d581b85985ed3ad26e409fc64.flyTo(e.geocode.center, zoom, { duration: 0.35, easeLinearity: 0.25 });
+                } else {
+                    map_3c9f361d581b85985ed3ad26e409fc64.setView(e.geocode.center, zoom);
+                }
             }).addTo(map_3c9f361d581b85985ed3ad26e409fc64);
 
 

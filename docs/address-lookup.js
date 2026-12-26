@@ -654,7 +654,18 @@
               value && typeof value === "object" && typeof value.setView === "function"
             )
           : null;
-        if (leafletMap) leafletMap.setView([record.lat, record.lng], 15);
+        if (leafletMap) {
+          const reducedMotion = window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!reducedMotion && typeof leafletMap.flyTo === "function") {
+            leafletMap.flyTo([record.lat, record.lng], 15, {
+              duration: 0.35,
+              easeLinearity: 0.25,
+            });
+          } else {
+            leafletMap.setView([record.lat, record.lng], 15);
+          }
+        }
         window.dispatchEvent(new CustomEvent("map-address-selected", {
           detail: {
             address: record.label,
