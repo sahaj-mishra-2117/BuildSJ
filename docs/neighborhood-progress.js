@@ -256,92 +256,240 @@
     const reducedMotionQuery = window.matchMedia
         ? window.matchMedia("(prefers-reduced-motion: reduce)")
         : null;
-    const participationCounts = new WeakMap();
+    const participationStates = new WeakMap();
+    const chartBarStates = new WeakMap();
+    const chartRevealState = new WeakMap();
+    const INTRO_DURATION = 1200;
+    const UPDATE_DURATION = 250;
+    const INTRO_EASING = "cubic-bezier(0.7, 0, 0.84, 0)";
+    const UPDATE_EASING = "cubic-bezier(0, 0, 0.58, 1)";
+
+    function createBezierEase(x1, y1, x2, y2) {
+        const cx = 3 * x1;
+        const bx = 3 * (x2 - x1) - cx;
+        const ax = 1 - cx - bx;
+        const cy = 3 * y1;
+        const by = 3 * (y2 - y1) - cy;
+        const ay = 1 - cy - by;
+        const sampleX = t => ((ax * t + bx) * t + cx) * t;
+        const sampleY = t => ((ay * t + by) * t + cy) * t;
+        const sampleDX = t => (3 * ax * t + 2 * bx) * t + cx;
+        return x => {
+            if (x <= 0) return 0;
+            if (x >= 1) return 1;
+            let t = x;
+            for (let i = 0; i < 8; i += 1) {
+                const dx = sampleX(t) - x;
+                if (Math.abs(dx) < 1e-6) break;
+                const d = sampleDX(t);
+                if (Math.abs(d) < 1e-6) break;
+                t -= dx / d;
+            }
+            t = Math.max(0, Math.min(1, t));
+            if (Math.abs(sampleX(t) - x) > 1e-5) {
+                let low = 0;
+                let high = 1;
+                for (let i = 0; i < 20; i += 1) {
+                    const mid = (low + high) / 2;
+                    if (sampleX(mid) < x) low = mid; else high = mid;
+                }
+                t = (low + high) / 2;
+            }
+            return sampleY(t);
+        };
+    }
+
+    const introEase = createBezierEase(0.7, 0, 0.84, 0);
+    const updateEase = createBezierEase(0, 0, 0.58, 1);
 
     function motionAllowed() {
         return !reducedMotionQuery || !reducedMotionQuery.matches;
     }
 
-    function animateParticipationCount(count, from, to) {
-        if (!count) return;
-        const previous = participationCounts.get(count);
-        if (previous && previous.frame) {
-            window.cancelAnimationFrame(previous.frame);
+    function stopBarMotion(state) {
+        if (state.frame) {
+            window.cancelAnimationFrame(state.frame);
+            state.frame = 0;
         }
-        if (!motionAllowed() || from === to || typeof window.requestAnimationFrame !== "function") {
-            count.textContent = String(to);
-            participationCounts.set(count, { frame: 0, value: to });
+        if (state.animation) {
+            state.animation.cancel();
+            state.animation = null;
+        }
+    }
+
+    function finishBarMotion(state, targetFraction, targetCount) {
+        stopBarMotion(state);
+        state.fraction = targetFraction;
+        state.count = targetCount;
+        state.bar.style.transform = `scaleX(${targetFraction})`;
+        if (state.countElement) state.countElement.textContent = String(targetCount);
+    }
+
+    function animateBarState(state, targetFraction, targetCount, duration, easing, ease) {
+        stopBarMotion(state);
+        const fromFraction = state.fraction;
+        const fromCount = state.count;
+        if (
+            !motionAllowed() ||
+            typeof state.bar.animate !== "function" ||
+            typeof window.requestAnimationFrame !== "function" ||
+            (fromFraction === targetFraction && fromCount === targetCount)
+        ) {
+            finishBarMotion(state, targetFraction, targetCount);
             return;
         }
-        const state = { frame: 0, value: from };
-        const startTime = performance.now();
-        const duration = 300;
-        function step(time) {
+        const animation = state.bar.animate(
+            [
+                { transform: `scaleX(${fromFraction})` },
+                { transform: `scaleX(${targetFraction})` }
+            ],
+            { duration, easing, fill: "both" }
+        );
+        state.animation = animation;
+        function finish() {
+            finishBarMotion(state, targetFraction, targetCount);
+        }
+        function step() {
             if (!motionAllowed()) {
-                count.textContent = String(to);
-                participationCounts.set(count, { frame: 0, value: to });
+                finish();
                 return;
             }
-            const progress = Math.min((time - startTime) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            const value = Math.round(from + (to - from) * eased);
-            count.textContent = String(value);
-            state.value = value;
+            const current = typeof animation.currentTime === "number" ? animation.currentTime : 0;
+            const progress = Math.min(Math.max(current / duration, 0), 1);
+            const eased = ease(progress);
+            state.fraction = fromFraction + (targetFraction - fromFraction) * eased;
+            state.count = Math.round(fromCount + (targetCount - fromCount) * eased);
+            if (state.countElement) state.countElement.textContent = String(state.count);
             if (progress < 1) {
                 state.frame = window.requestAnimationFrame(step);
-                participationCounts.set(count, state);
             } else {
-                count.textContent = String(to);
-                participationCounts.set(count, { frame: 0, value: to });
+                finish();
             }
         }
         state.frame = window.requestAnimationFrame(step);
-        participationCounts.set(count, state);
+    }
+
+    function observeParticipation(state) {
+        if (state.observer) return;
+        if (!("IntersectionObserver" in window)) {
+            state.introduced = true;
+            animateBarState(
+                state,
+                state.targetFraction,
+                state.targetCount,
+                INTRO_DURATION,
+                INTRO_EASING,
+                introEase
+            );
+            return;
+        }
+        const observer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            state.observer = null;
+            state.introduced = true;
+            animateBarState(
+                state,
+                state.targetFraction,
+                state.targetCount,
+                INTRO_DURATION,
+                INTRO_EASING,
+                introEase
+            );
+        }, { threshold: 0.15 });
+        state.observer = observer;
+        observer.observe(state.box);
+    }
+
+    function revealChartBars(list) {
+        if (!list) return;
+        list.querySelectorAll(".neighborhood-chart-bar").forEach(bar => {
+            const state = chartBarStates.get(bar);
+            if (!state) return;
+            animateBarState(
+                state,
+                state.targetFraction,
+                state.targetCount,
+                INTRO_DURATION,
+                INTRO_EASING,
+                introEase
+            );
+        });
+    }
+
+    function observeChartList(list, reveal) {
+        if (reveal.observer) {
+            reveal.observer.disconnect();
+            reveal.observer = null;
+        }
+        if (!("IntersectionObserver" in window)) {
+            reveal.introduced = true;
+            revealChartBars(list);
+            return;
+        }
+        const observer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            reveal.observer = null;
+            reveal.introduced = true;
+            revealChartBars(list);
+        }, { threshold: 0.1 });
+        reveal.observer = observer;
+        observer.observe(list);
     }
 
     function setParticipation(panel, participating, neighborhoodList) {
         const box = panel.querySelector("[data-neighborhood-participation]");
         const message = panel.querySelector("[data-participation-message]");
         if (!box) return;
+        const fill = box.querySelector(".neighborhood-participation-fill");
+        const count = box.querySelector("[data-participation-count]");
+        const totalElement = box.querySelector("[data-participation-total]");
+        let state = participationStates.get(box);
+        if (!state) {
+            state = {
+                box,
+                bar: fill,
+                countElement: count,
+                fraction: 0,
+                count: 0,
+                targetFraction: 0,
+                targetCount: 0,
+                introduced: false,
+                observer: null,
+                animation: null,
+                frame: 0
+            };
+            participationStates.set(box, state);
+        }
 
         const total = neighborhoodList ? neighborhoodList.size : 0;
         if (!total) {
             box.hidden = true;
             box.classList.remove("is-complete");
             box.style.removeProperty("--participation-progress");
-            const hiddenCount = box.querySelector("[data-participation-count]");
-            if (hiddenCount) {
-                const state = participationCounts.get(hiddenCount);
-                if (state && state.frame) window.cancelAnimationFrame(state.frame);
-                participationCounts.set(hiddenCount, { frame: 0, value: 0 });
+            if (state.observer) {
+                state.observer.disconnect();
+                state.observer = null;
             }
+            stopBarMotion(state);
+            state.fraction = 0;
+            state.count = 0;
+            state.targetFraction = 0;
+            state.targetCount = 0;
+            if (state.bar) state.bar.style.transform = "scaleX(0)";
+            if (state.countElement) state.countElement.textContent = "0";
             if (message) {
                 message.textContent = "";
                 message.hidden = true;
             }
             return;
         }
+        if (!fill || !count) return;
 
         const shown = Math.min(Math.max(0, participating), total);
-        const count = box.querySelector("[data-participation-count]");
-        const totalElement = box.querySelector("[data-participation-total]");
-        const wasHidden = box.hidden;
-        const previousCount = count
-            ? (participationCounts.get(count)?.value ?? 0)
-            : 0;
-        if (totalElement) totalElement.textContent = String(total);
         box.hidden = false;
-
-        const reveal = () => {
-            box.style.setProperty("--participation-progress", String(shown / total));
-        };
-        if (wasHidden && motionAllowed()) {
-            void box.offsetWidth;
-            window.requestAnimationFrame(reveal);
-        } else {
-            reveal();
-        }
-        animateParticipationCount(count, wasHidden ? 0 : previousCount, shown);
+        if (totalElement) totalElement.textContent = String(total);
 
         const allParticipating = shown >= total;
         box.classList.toggle("is-complete", allParticipating);
@@ -349,6 +497,32 @@
             message.textContent = allParticipating ? PARTICIPATION_COMPLETE_MESSAGE : "";
             message.hidden = !allParticipating;
         }
+
+        state.targetFraction = shown / total;
+        state.targetCount = shown;
+        if (!state.introduced) {
+            if (!motionAllowed()) {
+                if (state.observer) {
+                    state.observer.disconnect();
+                    state.observer = null;
+                }
+                state.introduced = true;
+                finishBarMotion(state, state.targetFraction, state.targetCount);
+                return;
+            }
+            state.countElement.textContent = "0";
+            state.bar.style.transform = "scaleX(0)";
+            observeParticipation(state);
+            return;
+        }
+        animateBarState(
+            state,
+            state.targetFraction,
+            state.targetCount,
+            UPDATE_DURATION,
+            UPDATE_EASING,
+            updateEase
+        );
     }
 
     function setChartSummary(element) {
@@ -665,6 +839,13 @@
         setCompletedTotal(total, null);
         setCompletedCaption(caption, null);
         setChartSummary(summary, []);
+        const previousChartValues = panel._chartSnapshot || null;
+        const chartReveal = chartRevealState.get(panel) || { introduced: false, observer: null };
+        chartRevealState.set(panel, chartReveal);
+        if (chartReveal.observer) {
+            chartReveal.observer.disconnect();
+            chartReveal.observer = null;
+        }
         list.replaceChildren();
         chart.hidden = true;
         if (chartSwitch) chartSwitch.hidden = true;
@@ -784,7 +965,17 @@
 
             const count = document.createElement("strong");
             count.className = "neighborhood-chart-value";
-            count.textContent = String(entry.completed);
+            const fraction = highest > 0 ? entry.completed / highest : 0;
+            let startFraction = 0;
+            let startCount = 0;
+            if (chartReveal.introduced && previousChartValues) {
+                const previous = previousChartValues.get(entry.neighborhood.toLocaleLowerCase());
+                if (previous) {
+                    startFraction = previous.fraction;
+                    startCount = previous.completed;
+                }
+            }
+            count.textContent = String(startCount);
             count.style.fontWeight = String(weight);
 
             head.append(rankNumber, name, count);
@@ -795,10 +986,17 @@
 
             const bar = document.createElement("span");
             bar.className = "neighborhood-chart-bar";
-            const percentage = highest > 0
-                ? Math.round((entry.completed / highest) * 100)
-                : 0;
-            bar.style.setProperty("--bar", `${percentage}%`);
+            bar.style.transform = `scaleX(${startFraction})`;
+            chartBarStates.set(bar, {
+                bar,
+                countElement: count,
+                fraction: startFraction,
+                count: startCount,
+                targetFraction: fraction,
+                targetCount: entry.completed,
+                animation: null,
+                frame: 0
+            });
             track.appendChild(bar);
 
             item.append(head, track);
@@ -816,6 +1014,34 @@
                 panel.dataset.neighborhoodChartMode = "bar";
             }
             setChartMode(panel, panel.dataset.neighborhoodChartMode || "pie");
+        }
+        panel._chartSnapshot = new Map(
+            entries.map(entry => [
+                entry.neighborhood.toLocaleLowerCase(),
+                {
+                    completed: entry.completed,
+                    fraction: highest > 0 ? entry.completed / highest : 0
+                }
+            ])
+        );
+        if (chartReveal.introduced) {
+            list.querySelectorAll(".neighborhood-chart-bar").forEach(bar => {
+                const state = chartBarStates.get(bar);
+                if (!state) return;
+                animateBarState(
+                    state,
+                    state.targetFraction,
+                    state.targetCount,
+                    UPDATE_DURATION,
+                    UPDATE_EASING,
+                    updateEase
+                );
+            });
+        } else if (!motionAllowed()) {
+            chartReveal.introduced = true;
+            revealChartBars(list);
+        } else {
+            observeChartList(list, chartReveal);
         }
         if (status) {
             status.textContent = "";

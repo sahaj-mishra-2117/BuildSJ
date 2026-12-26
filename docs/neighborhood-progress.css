@@ -228,7 +228,6 @@
     border-radius: inherit;
     transform: scaleX(var(--participation-progress, 0));
     transform-origin: left center;
-    transition: transform 300ms ease-out;
 }
 
 .neighborhood-participation-message {
@@ -322,10 +321,11 @@
 
 .neighborhood-chart-bar {
     display: block;
-    width: var(--bar, 0%);
+    width: 100%;
     height: 100%;
     background: var(--brand-700);
     border-radius: inherit;
+    transform: scaleX(0);
     transform-origin: left center;
 }
 
@@ -372,15 +372,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .neighborhood-chart-bar {
-        animation: chart-bar-grow 260ms ease-out;
-    }
-
-    @keyframes chart-bar-grow {
-        from { transform: scaleX(0); }
-        to { transform: scaleX(1); }
-    }
-
     .neighborhood-pie-slice {
         animation: pie-slice-in 220ms ease-out both;
     }
@@ -391,7 +382,6 @@
     }
 
     /* Do not animate chart graphics while their panel is still off-screen. */
-    .motion-rise-pending .neighborhood-chart-bar,
     .motion-rise-pending .neighborhood-pie-slice {
         animation-play-state: paused;
     }

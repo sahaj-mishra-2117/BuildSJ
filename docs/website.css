@@ -483,6 +483,7 @@ html {
   height: 100%;
   background: var(--brand-600);
   border-radius: 999px;
+  transform-origin: left center;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -492,21 +493,6 @@ html {
 
   .leaflet-popup-content-wrapper {
     animation: map-popup-in 120ms ease-out;
-  }
-
-  .map-top-bar {
-    transform-origin: left center;
-    animation: map-bar-grow 300ms ease-out;
-  }
-
-  @keyframes map-bar-grow {
-    from {
-      transform: scaleX(0);
-    }
-
-    to {
-      transform: scaleX(1);
-    }
   }
 
   .map-top-panel:not([hidden]) {

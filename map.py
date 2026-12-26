@@ -441,7 +441,7 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=36")]
+        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=37")]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map
@@ -781,6 +781,124 @@ def main():
                     const zoneEmpty = document.querySelector("[data-map-zone-empty]");
                     const zoneTotal = document.querySelector("[data-map-zone-total]");
 
+                    const mapBarGroups = new WeakMap();
+                    const MAP_BAR_INTRO_EASING = "cubic-bezier(0.7, 0, 0.84, 0)";
+                    function createMapBarEase(x1, y1, x2, y2) {{
+                        const cx = 3 * x1;
+                        const bx = 3 * (x2 - x1) - cx;
+                        const ax = 1 - cx - bx;
+                        const cy = 3 * y1;
+                        const by = 3 * (y2 - y1) - cy;
+                        const ay = 1 - cy - by;
+                        const sampleX = function(t) {{ return ((ax * t + bx) * t + cx) * t; }};
+                        const sampleY = function(t) {{ return ((ay * t + by) * t + cy) * t; }};
+                        const sampleDX = function(t) {{ return (3 * ax * t + 2 * bx) * t + cx; }};
+                        return function(x) {{
+                            if (x <= 0) return 0;
+                            if (x >= 1) return 1;
+                            let t = x;
+                            for (let i = 0; i < 8; i += 1) {{
+                                const dx = sampleX(t) - x;
+                                if (Math.abs(dx) < 1e-6) break;
+                                const d = sampleDX(t);
+                                if (Math.abs(d) < 1e-6) break;
+                                t -= dx / d;
+                            }}
+                            t = Math.max(0, Math.min(1, t));
+                            if (Math.abs(sampleX(t) - x) > 1e-5) {{
+                                let low = 0;
+                                let high = 1;
+                                for (let i = 0; i < 20; i += 1) {{
+                                    const mid = (low + high) / 2;
+                                    if (sampleX(mid) < x) low = mid; else high = mid;
+                                }}
+                                t = (low + high) / 2;
+                            }}
+                            return sampleY(t);
+                        }};
+                    }}
+                    const mapBarIntroEase = createMapBarEase(0.7, 0, 0.84, 0);
+                    function mapBarMotionAllowed() {{
+                        return !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+                    }}
+                    function revealMapBars(bars) {{
+                        bars.forEach(function(item) {{
+                            if (
+                                typeof window.requestAnimationFrame !== "function" ||
+                                typeof item.bar.animate !== "function" ||
+                                !mapBarMotionAllowed()
+                            ) {{
+                                item.bar.style.transform = "scaleX(1)";
+                                item.count.textContent = String(item.completed);
+                                return;
+                            }}
+                            const animation = item.bar.animate(
+                                [{{ transform: "scaleX(0)" }}, {{ transform: "scaleX(1)" }}],
+                                {{ duration: 1200, easing: MAP_BAR_INTRO_EASING, fill: "both" }}
+                            );
+                            const toCount = item.completed;
+                            function finish() {{
+                                animation.cancel();
+                                item.bar.style.transform = "scaleX(1)";
+                                item.count.textContent = String(toCount);
+                            }}
+                            function step() {{
+                                if (!mapBarMotionAllowed()) {{
+                                    finish();
+                                    return;
+                                }}
+                                const current = typeof animation.currentTime === "number" ? animation.currentTime : 0;
+                                const progress = Math.min(Math.max(current / 1200, 0), 1);
+                                const eased = mapBarIntroEase(progress);
+                                item.count.textContent = String(Math.round(toCount * eased));
+                                if (progress < 1) {{
+                                    window.requestAnimationFrame(step);
+                                }} else {{
+                                    finish();
+                                }}
+                            }}
+                            window.requestAnimationFrame(step);
+                        }});
+                    }}
+                    const mapBarObserver = "IntersectionObserver" in window
+                        ? new IntersectionObserver(function(entries) {{
+                            entries.forEach(function(entry) {{
+                                if (!entry.isIntersecting) return;
+                                const group = mapBarGroups.get(entry.target);
+                                if (!group) return;
+                                mapBarObserver.unobserve(entry.target);
+                                mapBarGroups.delete(entry.target);
+                                revealMapBars(group.bars);
+                            }});
+                        }}, {{ threshold: 0.1 }})
+                        : null;
+                    function registerMapBar(list, bar, count, completed, width) {{
+                        bar.style.width = width;
+                        if (!mapBarMotionAllowed()) {{
+                            bar.style.transform = "scaleX(1)";
+                            count.textContent = String(completed);
+                            return;
+                        }}
+                        bar.style.transform = "scaleX(0)";
+                        count.textContent = "0";
+                        let group = mapBarGroups.get(list);
+                        if (!group) {{
+                            group = {{ bars: [] }};
+                            mapBarGroups.set(list, group);
+                        }}
+                        group.bars.push({{ bar: bar, count: count, completed: completed }});
+                        if (mapBarObserver) {{
+                            if (group.bars.length === 1) mapBarObserver.observe(list);
+                        }} else if (group.bars.length === 1) {{
+                            window.requestAnimationFrame(function() {{
+                                const pending = mapBarGroups.get(list);
+                                if (!pending) return;
+                                mapBarGroups.delete(list);
+                                revealMapBars(pending.bars);
+                            }});
+                        }}
+                    }}
+
                     function renderZoneCounts(allRows) {{
                         if (!zoneList || !zoneEmpty) return;
                         const zoneCounts = Array.from({{ length: zoneColors.length }}, () => 0);
@@ -835,12 +953,13 @@ def main():
                             track.setAttribute("aria-hidden", "true");
                             const bar = document.createElement("span");
                             bar.className = "map-top-bar";
-                            bar.style.width = (highest > 0 ? Math.round((completed / highest) * 100) : 0) + "%";
+                            const barWidth = (highest > 0 ? Math.round((completed / highest) * 100) : 0) + "%";
                             bar.style.background = color;
                             track.appendChild(bar);
                             body.append(head, track);
                             item.append(swatch, body);
                             zoneList.appendChild(item);
+                            registerMapBar(zoneList, bar, count, completed, barWidth);
                         }}
                         zoneCounts.forEach(function(completed, index) {{
                             appendZoneRow("Zone " + (index + 1), completed, zoneColors[index]);
@@ -944,11 +1063,12 @@ def main():
                                 track.setAttribute("aria-hidden", "true");
                                 const bar = document.createElement("span");
                                 bar.className = "map-top-bar";
-                                bar.style.width = Math.round((row.completed / highest) * 100) + "%";
+                                const barWidth = Math.round((row.completed / highest) * 100) + "%";
                                 track.appendChild(bar);
                                 body.append(head, track);
                                 item.append(rank, body);
                                 topList.appendChild(item);
+                                registerMapBar(topList, bar, count, row.completed, barWidth);
                             }});
                             topEmpty.hidden = true;
                         }})

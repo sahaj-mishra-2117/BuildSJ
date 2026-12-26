@@ -372,8 +372,181 @@ document.addEventListener("DOMContentLoaded", () => {
         : null;
     let previousProgressPercentage = null;
     let progressAnimationFrame = 0;
+    let progressAnimation = null;
+    let progressIntroStarted = false;
+    let progressObserver = null;
+    let progressTarget = null;
+    let progressDisplayed = { checkedCount: 0, percentage: 0 };
+    const PROGRESS_INTRO_DURATION = 1200;
+    const PROGRESS_UPDATE_DURATION = 250;
+    const PROGRESS_INTRO_EASING = "cubic-bezier(0.7, 0, 0.84, 0)";
+    const PROGRESS_UPDATE_EASING = "cubic-bezier(0, 0, 0.58, 1)";
 
     if (!checkboxes.length || !submitButton || !progressBar || !progressText || !submitStatus) return;
+
+    const progressTrack = progressBar.closest(".progress-track");
+    let progressFill = null;
+    if (progressTrack) {
+        progressFill = document.createElement("span");
+        progressFill.className = "progress-visual-fill";
+        progressFill.setAttribute("aria-hidden", "true");
+        progressTrack.classList.add("has-visual-fill");
+        progressTrack.appendChild(progressFill);
+        progressFill.style.transform = "scaleX(0)";
+    }
+
+    function progressMotionAllowed() {
+        return !(reducedMotionMedia && reducedMotionMedia.matches);
+    }
+
+    function createProgressEase(x1, y1, x2, y2) {
+        const cx = 3 * x1;
+        const bx = 3 * (x2 - x1) - cx;
+        const ax = 1 - cx - bx;
+        const cy = 3 * y1;
+        const by = 3 * (y2 - y1) - cy;
+        const ay = 1 - cy - by;
+        const sampleX = t => ((ax * t + bx) * t + cx) * t;
+        const sampleY = t => ((ay * t + by) * t + cy) * t;
+        const sampleDX = t => (3 * ax * t + 2 * bx) * t + cx;
+        return x => {
+            if (x <= 0) return 0;
+            if (x >= 1) return 1;
+            let t = x;
+            for (let i = 0; i < 8; i += 1) {
+                const dx = sampleX(t) - x;
+                if (Math.abs(dx) < 1e-6) break;
+                const d = sampleDX(t);
+                if (Math.abs(d) < 1e-6) break;
+                t -= dx / d;
+            }
+            t = Math.max(0, Math.min(1, t));
+            if (Math.abs(sampleX(t) - x) > 1e-5) {
+                let low = 0;
+                let high = 1;
+                for (let i = 0; i < 20; i += 1) {
+                    const mid = (low + high) / 2;
+                    if (sampleX(mid) < x) low = mid; else high = mid;
+                }
+                t = (low + high) / 2;
+            }
+            return sampleY(t);
+        };
+    }
+
+    const progressIntroEase = createProgressEase(0.7, 0, 0.84, 0);
+    const progressUpdateEase = createProgressEase(0, 0, 0.58, 1);
+
+    function writeProgressDisplay(checkedCount, percentage) {
+        progressText.textContent = `${percentage}% (${checkedCount} of ${checkboxes.length} items)`;
+        if (progressFill) {
+            progressFill.style.transform = `scaleX(${percentage / 100})`;
+        } else {
+            progressBar.value = percentage;
+        }
+    }
+
+    function stopProgressAnimation() {
+        if (progressAnimationFrame) {
+            window.cancelAnimationFrame(progressAnimationFrame);
+            progressAnimationFrame = 0;
+        }
+        if (progressAnimation) {
+            progressAnimation.cancel();
+            progressAnimation = null;
+        }
+    }
+
+    function setProgressInstantly(checkedCount, percentage) {
+        stopProgressAnimation();
+        progressDisplayed = { checkedCount, percentage };
+        writeProgressDisplay(checkedCount, percentage);
+        progressBar.value = percentage;
+    }
+
+    function animateProgressTo(checkedCount, percentage, duration, easing, ease) {
+        stopProgressAnimation();
+        const fromChecked = progressDisplayed.checkedCount;
+        const fromPercentage = progressDisplayed.percentage;
+        const fromFraction = fromPercentage / 100;
+        const toFraction = percentage / 100;
+        if (
+            !progressFill ||
+            !progressMotionAllowed() ||
+            typeof progressFill.animate !== "function" ||
+            typeof window.requestAnimationFrame !== "function" ||
+            (fromChecked === checkedCount && fromPercentage === percentage)
+        ) {
+            setProgressInstantly(checkedCount, percentage);
+            return;
+        }
+        const animation = progressFill.animate(
+            [
+                { transform: `scaleX(${fromFraction})` },
+                { transform: `scaleX(${toFraction})` }
+            ],
+            { duration, easing, fill: "both" }
+        );
+        progressAnimation = animation;
+        function finish() {
+            setProgressInstantly(checkedCount, percentage);
+        }
+        function step() {
+            if (!progressMotionAllowed()) {
+                finish();
+                return;
+            }
+            const current = typeof animation.currentTime === "number" ? animation.currentTime : 0;
+            const progress = Math.min(Math.max(current / duration, 0), 1);
+            const eased = ease(progress);
+            const shownChecked = Math.round(fromChecked + (checkedCount - fromChecked) * eased);
+            const shownPercentage = Math.round(fromPercentage + (percentage - fromPercentage) * eased);
+            progressDisplayed = { checkedCount: shownChecked, percentage: shownPercentage };
+            writeProgressDisplay(shownChecked, shownPercentage);
+            if (progress < 1) {
+                progressAnimationFrame = window.requestAnimationFrame(step);
+            } else {
+                finish();
+            }
+        }
+        progressAnimationFrame = window.requestAnimationFrame(step);
+    }
+
+    function revealProgressIntro() {
+        if (progressObserver) {
+            progressObserver.disconnect();
+            progressObserver = null;
+        }
+        progressIntroStarted = true;
+        if (!progressTarget) return;
+        animateProgressTo(
+            progressTarget.checkedCount,
+            progressTarget.percentage,
+            PROGRESS_INTRO_DURATION,
+            PROGRESS_INTRO_EASING,
+            progressIntroEase
+        );
+    }
+
+    function watchProgressForIntro() {
+        if (progressObserver || progressIntroStarted) return;
+        if (!progressMotionAllowed()) {
+            progressIntroStarted = true;
+            if (progressTarget) {
+                setProgressInstantly(progressTarget.checkedCount, progressTarget.percentage);
+            }
+            return;
+        }
+        if (!("IntersectionObserver" in window) || !progressTrack) {
+            revealProgressIntro();
+            return;
+        }
+        progressObserver = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            revealProgressIntro();
+        }, { threshold: 0.15 });
+        progressObserver.observe(progressTrack);
+    }
 
     const pendingSaves = new Set();
     let submitInProgress = false;
@@ -599,8 +772,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateProgress() {
         const { checkedCount, percentage } = getProgressState();
-        const prefersReducedMotion = !reducedMotionMedia || reducedMotionMedia.matches;
-        const animateProgress = previousProgressPercentage !== null && !prefersReducedMotion;
+        const prefersReducedMotion = !progressMotionAllowed();
         if (checkedCount >= checkboxes.length - 2 && !confettiCelebrated) {
             loadConfettiLibrary().catch(() => {});
         }
@@ -612,45 +784,18 @@ document.addEventListener("DOMContentLoaded", () => {
             )
         ) {
             progressBar.classList.remove("motion-progress-milestone");
+            progressTrack?.classList.remove("motion-progress-milestone");
             window.requestAnimationFrame(() => {
                 progressBar.classList.add("motion-progress-milestone");
+                progressTrack?.classList.add("motion-progress-milestone");
             });
         }
 
-        if (progressAnimationFrame) {
-            window.cancelAnimationFrame(progressAnimationFrame);
-            progressAnimationFrame = 0;
-        }
-        if (!animateProgress || progressBar.value === percentage) {
-            progressBar.value = percentage;
-        } else {
-            const startValue = progressBar.value;
-            const startTime = performance.now();
-            const duration = 240;
-
-            function animateProgressValue(time) {
-                const reducedDuringAnimation = reducedMotionMedia && reducedMotionMedia.matches;
-                const progress = Math.min((time - startTime) / duration, 1);
-                const easedProgress = 1 - Math.pow(1 - progress, 3);
-                progressBar.value = startValue + (percentage - startValue) * easedProgress;
-
-                if (reducedDuringAnimation || progress >= 1) {
-                    progressBar.value = percentage;
-                    progressAnimationFrame = 0;
-                    return;
-                }
-
-                progressAnimationFrame = window.requestAnimationFrame(animateProgressValue);
-            }
-
-            progressAnimationFrame = window.requestAnimationFrame(animateProgressValue);
-        }
-        previousProgressPercentage = percentage;
+        progressBar.value = percentage;
         progressBar.setAttribute(
             "aria-valuetext",
             `${checkedCount} of ${checkboxes.length} items complete (${percentage}%)`
         );
-        progressText.textContent = `${percentage}% (${checkedCount} of ${checkboxes.length} items)`;
         progressBar.classList.toggle("not-started", percentage <= 25);
         progressBar.classList.toggle("below-halfway", percentage > 25 && percentage < 50);
         progressBar.classList.toggle("halfway-past", percentage >= 50 && percentage < 70);
@@ -658,11 +803,45 @@ document.addEventListener("DOMContentLoaded", () => {
         progressBar.classList.toggle("complete", percentage === 100);
         updateTabProgress();
         updateReadinessNextSteps();
+
+        const targetChanged = !progressTarget ||
+            progressTarget.checkedCount !== checkedCount ||
+            progressTarget.percentage !== percentage;
+        progressTarget = { checkedCount, percentage };
+        previousProgressPercentage = percentage;
+
+        if (!progressMotionAllowed()) {
+            progressIntroStarted = true;
+            if (progressObserver) {
+                progressObserver.disconnect();
+                progressObserver = null;
+            }
+            setProgressInstantly(checkedCount, percentage);
+            return;
+        }
+
+        if (!progressIntroStarted) {
+            progressDisplayed = { checkedCount: 0, percentage: 0 };
+            writeProgressDisplay(0, 0);
+            watchProgressForIntro();
+            return;
+        }
+
+        if (targetChanged) {
+            animateProgressTo(
+                checkedCount,
+                percentage,
+                PROGRESS_UPDATE_DURATION,
+                PROGRESS_UPDATE_EASING,
+                progressUpdateEase
+            );
+        }
     }
 
     progressBar.addEventListener("animationend", event => {
         if (event.animationName === "motion-progress-pulse") {
             progressBar.classList.remove("motion-progress-milestone");
+            progressTrack?.classList.remove("motion-progress-milestone");
         }
     });
 
