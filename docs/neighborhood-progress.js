@@ -392,10 +392,19 @@
         }
     }
 
+    function fadeChartView(element) {
+        if (!element || typeof element.animate !== "function" || !motionAllowed()) return;
+        element.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: 160, easing: "ease-out" }
+        );
+    }
+
     function setChartMode(panel, mode) {
         const pieButton = panel.querySelector('[data-chart-mode="pie"]');
         if (mode === "pie" && pieButton?.disabled) return;
 
+        const previousMode = panel.dataset.neighborhoodChartMode;
         panel.dataset.neighborhoodChartMode = mode;
         const list = panel.querySelector("[data-neighborhood-list]");
         const pie = panel.querySelector("[data-neighborhood-pie]");
@@ -406,6 +415,9 @@
             button.setAttribute("aria-pressed", String(button.dataset.chartMode === mode));
         });
         updateChartSwitchIndicator(panel);
+        if (previousMode && previousMode !== mode) {
+            fadeChartView(mode === "pie" ? pie : list);
+        }
     }
 
     function getChartSwitch(panel) {
