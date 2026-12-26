@@ -782,7 +782,7 @@ def main():
                     const zoneTotal = document.querySelector("[data-map-zone-total]");
 
                     const mapBarGroups = new WeakMap();
-                    const MAP_BAR_INTRO_EASING = "cubic-bezier(0.7, 0, 0.84, 0)";
+                    const MAP_BAR_INTRO_EASING = "cubic-bezier(0.7, 0, 0.3, 1)";
                     function createMapBarEase(x1, y1, x2, y2) {{
                         const cx = 3 * x1;
                         const bx = 3 * (x2 - x1) - cx;
@@ -817,7 +817,7 @@ def main():
                             return sampleY(t);
                         }};
                     }}
-                    const mapBarIntroEase = createMapBarEase(0.7, 0, 0.84, 0);
+                    const mapBarIntroEase = createMapBarEase(0.7, 0, 0.3, 1);
                     function mapBarMotionAllowed() {{
                         return !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
                     }}

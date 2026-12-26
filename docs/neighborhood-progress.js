@@ -261,7 +261,7 @@
     const chartRevealState = new WeakMap();
     const INTRO_DURATION = 1200;
     const UPDATE_DURATION = 250;
-    const INTRO_EASING = "cubic-bezier(0.7, 0, 0.84, 0)";
+    const INTRO_EASING = "cubic-bezier(0.7, 0, 0.3, 1)";
     const UPDATE_EASING = "cubic-bezier(0, 0, 0.58, 1)";
 
     function createBezierEase(x1, y1, x2, y2) {
@@ -299,7 +299,7 @@
         };
     }
 
-    const introEase = createBezierEase(0.7, 0, 0.84, 0);
+    const introEase = createBezierEase(0.7, 0, 0.3, 1);
     const updateEase = createBezierEase(0, 0, 0.58, 1);
 
     function motionAllowed() {
