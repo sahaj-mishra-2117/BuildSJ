@@ -378,7 +378,13 @@
         if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
             starBorderButton.addEventListener("pointerenter", playStarBorder, { passive: true });
         }
-        starBorderButton.addEventListener("focus", playStarBorder);
+        // A tap focuses a link on phones. Play the border sweep only for
+        // keyboard focus so a tap does not start a repaint-heavy animation.
+        starBorderButton.addEventListener("focus", function () {
+            if (starBorderButton.matches(":focus-visible")) {
+                playStarBorder();
+            }
+        });
         starBorderButton.addEventListener("animationend", function (event) {
             if (event.target === starBorderButton) {
                 starBorderButton.classList.remove("is-star-playing");
