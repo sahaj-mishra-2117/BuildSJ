@@ -467,7 +467,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("pagehide", saveChecklistReturnState);
 
+    const checklistTabsContainer = document.querySelector(".checklist-page .checklist-tabs");
+    let sectionSwitchAnimation = null;
+
     function activateChecklistTab(selectedTab, moveFocus = false) {
+        const container = checklistTabsContainer;
+        const changed = selectedTab.getAttribute("aria-selected") !== "true";
+        const startHeight = container ? container.getBoundingClientRect().height : 0;
+
         checklistTabs.forEach(tab => {
             const isSelected = tab === selectedTab;
             const panel = document.getElementById(tab.getAttribute("aria-controls"));
@@ -476,6 +483,31 @@ document.addEventListener("DOMContentLoaded", () => {
             tab.tabIndex = isSelected ? 0 : -1;
             if (panel) panel.hidden = !isSelected;
         });
+
+        if (sectionSwitchAnimation) {
+            sectionSwitchAnimation.cancel();
+            sectionSwitchAnimation = null;
+        }
+        if (container) {
+            container.style.removeProperty("overflow");
+            const canAnimate = changed &&
+                typeof container.animate === "function" &&
+                !(reducedMotionMedia && reducedMotionMedia.matches);
+            const endHeight = canAnimate ? container.getBoundingClientRect().height : startHeight;
+            if (canAnimate && startHeight && endHeight && Math.abs(endHeight - startHeight) > 1) {
+                container.style.overflow = "hidden";
+                const animation = container.animate(
+                    [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+                    { duration: 220, easing: "ease-out" }
+                );
+                sectionSwitchAnimation = animation;
+                animation.addEventListener("finish", () => {
+                    if (sectionSwitchAnimation !== animation) return;
+                    sectionSwitchAnimation = null;
+                    container.style.removeProperty("overflow");
+                });
+            }
+        }
 
         if (moveFocus) selectedTab.focus();
         saveChecklistReturnState();
