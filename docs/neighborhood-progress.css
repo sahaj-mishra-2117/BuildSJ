@@ -87,6 +87,8 @@
 }
 
 .neighborhood-chart-switch {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     gap: var(--space-1);
     margin: 0 0 var(--space-3);
@@ -96,11 +98,33 @@
     border-radius: var(--radius-pill);
 }
 
+.neighborhood-chart-switch::before {
+    position: absolute;
+    z-index: 0;
+    top: var(--space-1);
+    bottom: var(--space-1);
+    left: 0;
+    width: var(--chart-switch-width, 0px);
+    content: "";
+    background: var(--brand-800);
+    border-radius: var(--radius-pill);
+    pointer-events: none;
+    transform: translateX(var(--chart-switch-x, 0px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .neighborhood-chart-switch[data-indicator-ready]::before {
+        transition: transform 200ms ease-out, width 200ms ease-out;
+    }
+}
+
 .neighborhood-chart-switch[hidden] {
     display: none;
 }
 
 .neighborhood-chart-switch-button {
+    position: relative;
+    z-index: 1;
     padding: 7px 12px;
     color: var(--ink-soft);
     background: transparent;
@@ -112,7 +136,7 @@
 }
 
 @media (hover: hover) {
-.neighborhood-chart-switch-button:hover:not(:disabled) {
+.neighborhood-chart-switch-button:hover:not(:disabled):not([aria-pressed="true"]) {
     color: var(--brand-950);
     background: var(--surface);
 }
@@ -120,7 +144,7 @@
 
 .neighborhood-chart-switch-button[aria-pressed="true"] {
     color: var(--surface);
-    background: var(--brand-800);
+    background: transparent;
 }
 
 .neighborhood-chart-switch-button:focus-visible {

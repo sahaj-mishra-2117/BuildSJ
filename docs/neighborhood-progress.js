@@ -372,6 +372,26 @@
         return pie;
     }
 
+    function updateChartSwitchIndicator(panel) {
+        const chartSwitch = panel.querySelector("[data-neighborhood-chart-switch]");
+        if (!chartSwitch) return;
+        const active = chartSwitch.querySelector('[data-chart-mode][aria-pressed="true"]');
+        if (!active) return;
+        const switchRect = chartSwitch.getBoundingClientRect();
+        const buttonRect = active.getBoundingClientRect();
+        if (!switchRect.width || !buttonRect.width) return;
+        chartSwitch.style.setProperty(
+            "--chart-switch-x",
+            `${buttonRect.left - switchRect.left - chartSwitch.clientLeft}px`
+        );
+        chartSwitch.style.setProperty("--chart-switch-width", `${buttonRect.width}px`);
+        if (!chartSwitch.hasAttribute("data-indicator-ready")) {
+            window.requestAnimationFrame(() => {
+                chartSwitch.setAttribute("data-indicator-ready", "");
+            });
+        }
+    }
+
     function setChartMode(panel, mode) {
         const pieButton = panel.querySelector('[data-chart-mode="pie"]');
         if (mode === "pie" && pieButton?.disabled) return;
@@ -385,6 +405,7 @@
         panel.querySelectorAll("[data-chart-mode]").forEach(button => {
             button.setAttribute("aria-pressed", String(button.dataset.chartMode === mode));
         });
+        updateChartSwitchIndicator(panel);
     }
 
     function getChartSwitch(panel) {
@@ -420,6 +441,22 @@
 
         const anchor = panel.querySelector("[data-neighborhood-participation]") || chart;
         anchor.before(chartSwitch);
+
+        if ("ResizeObserver" in window) {
+            const chartSwitchResizeObserver = new ResizeObserver(() =>
+                updateChartSwitchIndicator(panel)
+            );
+            chartSwitchResizeObserver.observe(chartSwitch);
+            chartSwitch.querySelectorAll("[data-chart-mode]").forEach(button => {
+                chartSwitchResizeObserver.observe(button);
+            });
+        } else {
+            window.addEventListener(
+                "resize",
+                () => updateChartSwitchIndicator(panel),
+                { passive: true }
+            );
+        }
         return chartSwitch;
     }
 
