@@ -86,9 +86,11 @@
     transition: background 0.2s ease, color 0.2s ease;
 }
 
+@media (hover: hover) {
 .home-page .nav-link:hover {
     color: var(--ink);
     background: var(--surface-hover);
+}
 }
 
 .home-page .nav-home {
@@ -113,10 +115,12 @@
     transition: background 0.2s ease, color 0.2s ease;
 }
 
+@media (hover: hover) {
 .home-page #login-btn:hover,
 .home-page #signup-btn:hover {
     color: var(--ink);
     background: var(--surface-hover);
+}
 }
 
 .home-page #logout-btn {
@@ -153,9 +157,11 @@
   text-align: left;
   box-shadow: var(--shadow-md);
 }
+@media (hover: hover) {
 .home-page #logout-btn:hover {
     background: var(--brand-700);
     border-color: var(--brand-700);
+}
 }
 
 .home-page #login-btn[hidden],
@@ -305,10 +311,12 @@
         border-color 0.2s ease;
 }
 
+@media (hover: hover) {
 .home-page .hero .btn:hover {
     color: var(--surface);
     background: var(--brand-700);
     border-color: var(--brand-700);
+}
 }
 
 .home-page .hero .btn-primary {
@@ -317,9 +325,11 @@
     border-color: var(--brand-700);
 }
 
+@media (hover: hover) {
 .home-page .hero .btn-primary:hover {
     background: var(--brand-800);
     border-color: var(--brand-800);
+}
 }
 
 .home-page .hero .btn-secondary {
@@ -328,10 +338,12 @@
     border-color: var(--white-75);
 }
 
+@media (hover: hover) {
 .home-page .hero .btn-secondary:hover {
     color: var(--surface);
     background: var(--white-18);
     border-color: var(--surface);
+}
 }
 
 /* =========================================================
@@ -604,9 +616,11 @@
 
 /* Navigation hover effect */
 
+@media (hover: hover) {
 .map-page .nav-links a:hover {
     color: var(--surface);
     background: var(--white-05);
+}
 }
 
 /* Remove previous underline effects */
@@ -711,9 +725,11 @@
 
 /* Navigation hover effect */
 
+@media (hover: hover) {
 .home-page .site-header .nav-links a:hover {
     color: var(--surface);
     background: var(--white-05);
+}
 }
 
 /* Selected Home tab */
@@ -761,12 +777,14 @@
 
 /* Login and Logout hover effects */
 
+@media (hover: hover) {
 .home-page .site-header #login-btn:hover,
 .home-page .site-header #signup-btn:hover,
 .home-page .site-header #logout-btn:hover {
     color: var(--ink-hover);
     background: var(--surface-hover);
     border-color: var(--surface-hover);
+}
 }
 
 /* Hide inactive authentication buttons */
@@ -871,9 +889,11 @@
 
 /* Hover animation */
 
+@media (hover: hover) {
 .account-button:hover {
     background: var(--white-12);
     border-color: white;
+}
 }
 /* Hide authentication buttons when required */
 
@@ -1593,10 +1613,12 @@ html {
     text-decoration: none;
 }
 
+@media (hover: hover) {
 .home-page .site-footer .footer-legal a:hover {
     color: #ffffff;
     text-decoration: underline;
     text-underline-offset: 3px;
+}
 }
 
 .home-page .site-footer .footer-alerts {
@@ -1621,9 +1643,11 @@ html {
     text-decoration: none;
 }
 
+@media (hover: hover) {
 .home-page .site-footer .footer-alerts a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+}
 }
 
 .home-page .site-footer .footer-alerts .footer-alert-secondary {

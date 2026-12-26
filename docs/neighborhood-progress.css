@@ -70,9 +70,11 @@
     visibility: hidden;
 }
 
+@media (hover: hover) {
 .neighborhood-count-cta:hover {
     background: var(--brand-900);
     border-color: var(--brand-900);
+}
 }
 
 .neighborhood-count-cta:focus-visible {
@@ -109,9 +111,11 @@
     cursor: pointer;
 }
 
+@media (hover: hover) {
 .neighborhood-chart-switch-button:hover:not(:disabled) {
     color: var(--brand-950);
     background: var(--surface);
+}
 }
 
 .neighborhood-chart-switch-button[aria-pressed="true"] {
@@ -316,8 +320,10 @@
     }
 }
 
+@media (hover: hover) {
 .neighborhood-pie-slice:hover {
     opacity: 0.82;
+}
 }
 
 .neighborhood-pie-slice:focus {

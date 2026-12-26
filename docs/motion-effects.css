@@ -221,14 +221,16 @@
         transition: color 160ms ease, text-underline-offset 160ms ease;
     }
 
-    .home-page .site-footer a:hover,
-    .checklist-page .site-footer a:hover,
-    .information-page .site-footer a:hover,
-    .map-page .site-footer a:hover,
-    .auth-main a:hover,
-    body.privacy-page main a:hover,
-    body.terms-page main a:hover {
-        text-underline-offset: 0.24em;
+    @media (hover: hover) {
+        .home-page .site-footer a:hover,
+        .checklist-page .site-footer a:hover,
+        .information-page .site-footer a:hover,
+        .map-page .site-footer a:hover,
+        .auth-main a:hover,
+        body.privacy-page main a:hover,
+        body.terms-page main a:hover {
+            text-underline-offset: 0.24em;
+        }
     }
 }
 
@@ -385,8 +387,10 @@
         transform: translateY(8px);
     }
 
-    .home-page .home-action-list li:hover {
-        transform: none;
+    @media (hover: hover) {
+        .home-page .home-action-list li:hover {
+            transform: none;
+        }
     }
 }
 

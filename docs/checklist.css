@@ -105,9 +105,11 @@ body.checklist-page {
     transition: background 0.2s ease, color 0.2s ease;
 }
 
+@media (hover: hover) {
 .checklist-page .nav-link:hover {
     color: var(--ink);
     background: var(--surface-hover);
+}
 }
 
 .checklist-page .nav-checklist {
@@ -130,11 +132,13 @@ body.checklist-page {
     transition: background 0.2s ease, color 0.2s ease;
 }
 
+@media (hover: hover) {
 .checklist-page #login-btn:hover,
 .checklist-page #signup-btn:hover,
 .checklist-page #logout-btn:hover {
     color: var(--ink);
     background: var(--surface-hover);
+}
 }
 .popup {
   display: none;
@@ -298,8 +302,10 @@ body.checklist-page {
     cursor: pointer;
 }
 
+@media (hover: hover) {
 .checklist-page .checklist-address-row button:hover {
     filter: brightness(0.92);
+}
 }
 
 .checklist-page .checklist-address-suggestions:not([hidden]) {
@@ -363,9 +369,13 @@ body.checklist-page {
     border-bottom: 0;
 }
 
-.checklist-page .checklist-address-option:hover,
 .checklist-page .checklist-address-option:focus-visible {
     background: var(--page);
+}
+@media (hover: hover) {
+.checklist-page .checklist-address-option:hover {
+    background: var(--page);
+}
 }
 
 .checklist-page .checklist-address-option small {
@@ -522,9 +532,13 @@ body.checklist-page {
     transition: color 0.18s ease, border-color 0.18s ease;
 }
 
-.checklist-page .checklist-tab:hover,
 .checklist-page .checklist-tab[aria-selected="true"] {
     color: var(--ink);
+}
+@media (hover: hover) {
+.checklist-page .checklist-tab:hover {
+    color: var(--ink);
+}
 }
 
 .checklist-page .checklist-tab[aria-selected="true"] {
@@ -584,8 +598,10 @@ body.checklist-page {
     text-decoration: underline;
 }
 
+@media (hover: hover) {
 .checklist-page .checklist-source a:hover {
     color: var(--brand-800);
+}
 }
 
 .checklist-page .checklist-tab-panel[hidden] {
@@ -615,8 +631,10 @@ body.checklist-page {
     transition: background 0.2s ease;
 }
 
+@media (hover: hover) {
 .checklist-page .checklist-item:hover {
     background: var(--page);
+}
 }
 
 .checklist-page .checklist-item input[type="checkbox"] {
@@ -720,9 +738,11 @@ body.checklist-page {
     transition: background 0.2s ease, border-color 0.2s ease;
 }
 
+@media (hover: hover) {
 .checklist-page .bottom-button:hover {
     background: var(--brand-800);
     border-color: var(--brand-800);
+}
 }
 
 .checklist-page button.bottom-button {
@@ -1017,9 +1037,11 @@ body.checklist-page {
 
 /* Navigation hover effect */
 
+@media (hover: hover) {
 .checklist-page .site-header .nav-links a:hover {
     color: var(--surface);
     background: var(--white-05);
+}
 }
 
 /* Selected Preparation Checklist tab */
@@ -1066,12 +1088,14 @@ body.checklist-page {
 
 /* Login and Logout hover effects */
 
+@media (hover: hover) {
 .checklist-page .site-header #login-btn:hover,
 .checklist-page .site-header #signup-btn:hover,
 .checklist-page .site-header #logout-btn:hover {
     color: var(--ink-hover);
     background: var(--surface-hover);
     border-color: var(--surface-hover);
+}
 }
 
 /* Hide inactive authentication buttons */
@@ -1229,9 +1253,11 @@ body.checklist-page {
     transition: background 0.2s ease;
 }
 
+@media (hover: hover) {
 .congrats-close:hover {
     background: var(--brand-700);
     border-color: var(--brand-700);
+}
 }
 
 /* Popup animation */
@@ -1377,9 +1403,11 @@ body.checklist-page {
 
 /* Hover animation */
 
+@media (hover: hover) {
 .account-button:hover {
     background: var(--white-12);
     border-color: white;
+}
 }
 /* Hide authentication buttons when required */
 
@@ -1569,10 +1597,12 @@ body.checklist-page {
     cursor: pointer;
 }
 
+@media (hover: hover) {
 .checklist-page #readiness-next-button:hover {
     color: var(--brand-900);
     text-decoration: underline;
     text-underline-offset: 3px;
+}
 }
 
 .checklist-page #readiness-next-button:focus-visible {
@@ -1623,10 +1653,12 @@ body.checklist-page {
     transition: background 0.2s ease, color 0.2s ease;
 }
 
+@media (hover: hover) {
 .congrats-explore:hover,
 .congrats-stay:hover {
     background: var(--brand-900);
     color: white;
+}
 }
 
 #congrats-popup[hidden] {
@@ -2037,10 +2069,12 @@ body.checklist-page {
     text-decoration: none;
 }
 
+@media (hover: hover) {
 .checklist-page .site-footer .footer-legal a:hover {
     color: #ffffff;
     text-decoration: underline;
     text-underline-offset: 3px;
+}
 }
 
 .checklist-page .site-footer .footer-alerts {
@@ -2065,9 +2099,11 @@ body.checklist-page {
     text-decoration: none;
 }
 
+@media (hover: hover) {
 .checklist-page .site-footer .footer-alerts a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+}
 }
 
 .checklist-page .site-footer .footer-alerts .footer-alert-secondary {

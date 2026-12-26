@@ -110,9 +110,11 @@ body.information-page {
                 color 0.2s ease;
 }
 
+@media (hover: hover) {
 .information-page .site-header .nav-link:hover {
     color: white;
     background: var(--white-05);
+}
 }
 
 /* ACTIVE PAGE UNDERLINE */
@@ -154,10 +156,12 @@ body.information-page {
                 color 0.2s ease;
 }
 
+@media (hover: hover) {
 .information-page .site-header #login-btn:hover,
 .information-page .site-header #signup-btn:hover {
     background: var(--surface-hover);
     color: var(--ink-hover);
+}
 }
 
 /* =========================================================
@@ -183,9 +187,11 @@ body.information-page {
                 border-color 0.25s ease;
 }
 
+@media (hover: hover) {
 .information-page .site-header #account-btn:hover {
     background: var(--white-12);
     border-color: white;
+}
 }
 
 /* HIDE AUTHENTICATION BUTTONS WHEN REQUIRED */
@@ -245,8 +251,10 @@ body.information-page {
     cursor: pointer;
 }
 
+@media (hover: hover) {
 .information-page .popup-content:not(.account-popup) button:hover {
     background: var(--brand-700);
+}
 }
 
 /* =========================================================
@@ -388,8 +396,10 @@ body.information-page {
     transition: color 0.18s ease;
 }
 
+@media (hover: hover) {
 .information-page .action-item > summary:hover .action-title {
     color: var(--brand-700);
+}
 }
 
 .information-page .action-summary {
@@ -594,9 +604,13 @@ body.information-page {
     transition: border-color 0.2s ease;
 }
 
-.information-page .resource-select select:hover,
 .information-page .resource-select select:focus {
     border-color: var(--brand-700);
+}
+@media (hover: hover) {
+.information-page .resource-select select:hover {
+    border-color: var(--brand-700);
+}
 }
 
 .information-page .resource-select select:focus {
@@ -652,9 +666,11 @@ body.information-page {
     font-weight: 700;
 }
 
+@media (hover: hover) {
 .information-page .resource-open-link:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
+}
 }
 
 .information-page .resource-media {
@@ -1399,10 +1415,12 @@ body.information-page {
     text-decoration: none;
 }
 
+@media (hover: hover) {
 .information-page .site-footer .footer-legal a:hover {
     color: #ffffff;
     text-decoration: underline;
     text-underline-offset: 3px;
+}
 }
 
 .information-page .site-footer .footer-alerts {
@@ -1427,9 +1445,11 @@ body.information-page {
     text-decoration: none;
 }
 
+@media (hover: hover) {
 .information-page .site-footer .footer-alerts a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+}
 }
 
 .information-page .site-footer .footer-alerts .footer-alert-secondary {

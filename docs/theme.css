@@ -278,7 +278,9 @@ img {
   white-space: nowrap;
 }
 
+@media (hover: hover) {
 .brand:hover { opacity: 0.85; }
+}
 
 .nav-links {
   display: flex;
@@ -299,9 +301,11 @@ img {
   transition: background 0.18s ease, color 0.18s ease;
 }
 
+@media (hover: hover) {
 .nav-link:hover {
   color: var(--surface);
   background: var(--white-12);
+}
 }
 
 button.nav-link {
@@ -344,8 +348,10 @@ button.nav-link {
   background: var(--brand-700);
 }
 
+@media (hover: hover) {
 .btn-primary:hover {
   background: var(--brand-800);
+}
 }
 
 .btn-secondary {
@@ -354,9 +360,11 @@ button.nav-link {
   border-color: var(--line);
 }
 
+@media (hover: hover) {
 .btn-secondary:hover {
   color: var(--brand-700);
   border-color: var(--brand-500);
+}
 }
 
 /* =========================================================
@@ -427,8 +435,10 @@ button.nav-link {
 
 /* Hover effect */
 
+@media (hover: hover) {
 .site-nav .nav-link:hover {
     color: var(--brand-text-soft);
+}
 }
 
 /* Make all four tabs fit on smaller screens */
@@ -557,9 +567,11 @@ button.nav-link {
 
 /* Hover effect */
 
+@media (hover: hover) {
 .site-nav .nav-link:hover {
     color: var(--surface);
     background: var(--white-06);
+}
 }
 
 /* Selected page underline */
@@ -577,9 +589,11 @@ button.nav-link {
 
 /* Keep selected tab white when hovered */
 
+@media (hover: hover) {
 .site-nav .nav-link[aria-current="page"]:hover {
     color: var(--surface);
     background: var(--white-05);
+}
 }
 
 /* Keyboard accessibility */
@@ -757,9 +771,11 @@ button.nav-link {
     cursor: pointer;
 }
 
+@media (hover: hover) {
 .account-avatar-upload:hover {
     color: var(--brand-950);
     text-decoration: underline;
+}
 }
 
 .account-avatar-upload:focus-visible {
@@ -845,9 +861,11 @@ button.nav-link {
     text-underline-offset: 3px;
 }
 
+@media (hover: hover) {
 .account-detail-link:hover {
     color: var(--brand-950);
     text-decoration: underline;
+}
 }
 
 .account-detail-link:focus-visible,
@@ -882,9 +900,11 @@ button.nav-link {
     color: var(--surface);
 }
 
+@media (hover: hover) {
 .account-popup-actions .account-logout:hover {
     border-color: var(--brand-700);
     background: var(--brand-700);
+}
 }
 
 .account-popup-actions .account-close {
@@ -893,9 +913,11 @@ button.nav-link {
     color: var(--brand-900);
 }
 
+@media (hover: hover) {
 .account-popup-actions .account-close:hover {
     border-color: var(--brand-100);
     background: var(--brand-50);
+}
 }
 
 .account-status:empty {
