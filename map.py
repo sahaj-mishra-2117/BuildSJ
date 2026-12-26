@@ -441,7 +441,7 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=34")]
+        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=36")]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map
@@ -559,12 +559,12 @@ def main():
             folium.Element(
                 '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" defer></script>'
                 '<script src="supabase-client.js" defer></script>'
-                '<script src="address-lookup.js?v=5"></script>'
+                '<script src="address-lookup.js?v=6"></script>'
                 '<script src="address-storage.js" defer></script>'
                 '<script src="map-address.js?v=6" defer></script>'
                 '<script src="local-house-marker.js" defer></script>'
-                '<link rel="stylesheet" href="motion-effects.css?v=13"/>'
-                '<script src="motion-effects.js?v=17" defer></script>'
+                '<link rel="stylesheet" href="motion-effects.css?v=15"/>'
+                '<script src="motion-effects.js?v=20" defer></script>'
             )
         )
 
@@ -1052,7 +1052,7 @@ def main():
         # Folium emits the plugin scripts after header scripts we add, so move the
         # tag to the end of the head here. It must stay synchronous because the map
         # initializes during parse and calls the provider registered by this file.
-        provider_script = '<script src="address-lookup.js?v=5"></script>'
+        provider_script = '<script src="address-lookup.js?v=6"></script>'
         if provider_script not in generated_html:
             raise ValueError("Could not find the address lookup script tag.")
         generated_html = generated_html.replace(provider_script, "", 1)

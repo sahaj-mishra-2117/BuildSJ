@@ -378,7 +378,7 @@
                 angle = end;
             }
 
-            shape.style.animationDelay = `${Math.min(index * 25, 150)}ms`;
+            shape.style.animationDelay = `${Math.min(index * 15, 75)}ms`;
             shape.setAttribute("fill", colors.fill);
             shape.setAttribute(
                 "class",
@@ -617,6 +617,24 @@
         }
     }
 
+    /* Build the chart only when its panel gets near the screen, so the
+       first page view on a phone does not pay for off-screen work. */
+    const renderedWhenVisible = new WeakSet();
+
+    function whenPanelNearViewport(panel, callback) {
+        if (renderedWhenVisible.has(panel) || !("IntersectionObserver" in window)) {
+            callback();
+            return;
+        }
+        const observer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            renderedWhenVisible.add(panel);
+            observer.disconnect();
+            callback();
+        }, { rootMargin: "200px 0px" });
+        observer.observe(panel);
+    }
+
     async function refresh() {
         panels.forEach(panel => {
             const status = panel.querySelector("[data-neighborhood-status]");
@@ -637,7 +655,9 @@
             );
             if (error) throw error;
 
-            panels.forEach(panel => render(panel, data, context));
+            panels.forEach(panel =>
+                whenPanelNearViewport(panel, () => render(panel, data, context))
+            );
         } catch (error) {
             console.error("Could not load neighborhood completion totals:", error.message || error);
             panels.forEach(panel => {

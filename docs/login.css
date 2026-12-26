@@ -119,9 +119,11 @@ body {
   transition: background 0.2s, color 0.2s;
 }
 
+@media (hover: hover) {
 .back-home:hover {
   background: #fff;
   color: #281719 !important;
+}
 }
 
 /* =====================================================
@@ -186,8 +188,10 @@ h1 {
   text-underline-offset: 3px;
 }
 
+@media (hover: hover) {
 .auth-switch a:hover {
   color: #fff;
+}
 }
 
 .auth-switch a:focus-visible {
@@ -317,10 +321,12 @@ h1 {
     color 0.2s ease;
 }
 
+@media (hover: hover) {
 #email-form button[type="submit"]:hover {
   background-color: #a8242b;
   border-color: #a8242b;
   color: #fff;
+}
 }
 
 #email-form button[type="submit"]:focus-visible {
@@ -394,10 +400,12 @@ h1 {
   background: #ffb900;
 }
 
+@media (hover: hover) {
 .oauth-btn:hover {
   background-color: #fff1ef;
   border-color: #e34f45;
   color: #281719;
+}
 }
 
 .oauth-btn:focus-visible {
@@ -469,9 +477,11 @@ h1 {
     color 0.2s;
 }
 
+@media (hover: hover) {
 .btn:hover {
   background: rgba(23, 26, 32, 0.6);
   color: #fff;
+}
 }
 
 .btn:focus-visible {
@@ -936,10 +946,12 @@ h1 {
     text-decoration: none;
 }
 
+@media (hover: hover) {
 .site-footer .footer-legal a:hover {
     color: #ffffff;
     text-decoration: underline;
     text-underline-offset: 3px;
+}
 }
 
 .site-footer .footer-alerts {
@@ -964,9 +976,11 @@ h1 {
     text-decoration: none;
 }
 
+@media (hover: hover) {
 .site-footer .footer-alerts a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+}
 }
 
 .site-footer .footer-alerts .footer-alert-secondary {

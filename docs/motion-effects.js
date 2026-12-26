@@ -17,10 +17,24 @@
     backToTopButton.hidden = true;
     document.body.appendChild(backToTopButton);
 
+    var backToTopVisible = false;
+    var backToTopFrame = 0;
+
     function syncBackToTopButton() {
+        backToTopFrame = 0;
         var visible = window.scrollY > 560 || document.activeElement === backToTopButton;
+        if (visible === backToTopVisible) {
+            return;
+        }
+        backToTopVisible = visible;
         backToTopButton.hidden = !visible;
         backToTopButton.classList.toggle("is-visible", visible);
+    }
+
+    function queueBackToTopSync() {
+        if (!backToTopFrame) {
+            backToTopFrame = window.requestAnimationFrame(syncBackToTopButton);
+        }
     }
 
     backToTopButton.addEventListener("click", function () {
@@ -29,9 +43,9 @@
             behavior: motionAllowed() ? "smooth" : "auto"
         });
     });
-    backToTopButton.addEventListener("focusout", syncBackToTopButton);
-    window.addEventListener("scroll", syncBackToTopButton, { passive: true });
-    window.addEventListener("resize", syncBackToTopButton, { passive: true });
+    backToTopButton.addEventListener("focusout", queueBackToTopSync);
+    window.addEventListener("scroll", queueBackToTopSync, { passive: true });
+    window.addEventListener("resize", queueBackToTopSync, { passive: true });
 
     var networkStatus = document.createElement("p");
     var onlineNoticeTimer = 0;
@@ -198,8 +212,8 @@
 
     var motionTargets = document.querySelectorAll(
         "[data-motion-list], [data-motion-photo], .home-page .neighborhood-count-panel, " +
-        ".home-page .home-project-feature, .checklist-page .progress-panel, " +
-        ".checklist-page .checklist-address-panel"
+        ".checklist-page .neighborhood-count-panel, .home-page .home-project-feature, " +
+        ".checklist-page .progress-panel, .checklist-page .checklist-address-panel"
     );
 
     document.querySelectorAll(".home-page [data-motion-list]").forEach(function (list) {
@@ -230,8 +244,9 @@
                     target.classList.add("motion-pending");
                 }
                 if (target.matches(
-                    ".home-page .neighborhood-count-panel, .home-page .home-project-feature, " +
-                    ".checklist-page .progress-panel, .checklist-page .checklist-address-panel"
+                    ".home-page .neighborhood-count-panel, .checklist-page .neighborhood-count-panel, " +
+                    ".home-page .home-project-feature, .checklist-page .progress-panel, " +
+                    ".checklist-page .checklist-address-panel"
                 )) {
                     target.classList.add("motion-rise-pending");
                 }
@@ -363,7 +378,13 @@
         if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
             starBorderButton.addEventListener("pointerenter", playStarBorder, { passive: true });
         }
-        starBorderButton.addEventListener("focus", playStarBorder);
+        // A tap focuses a link on phones. Play the border sweep only for
+        // keyboard focus so a tap does not start a repaint-heavy animation.
+        starBorderButton.addEventListener("focus", function () {
+            if (starBorderButton.matches(":focus-visible")) {
+                playStarBorder();
+            }
+        });
         starBorderButton.addEventListener("animationend", function (event) {
             if (event.target === starBorderButton) {
                 starBorderButton.classList.remove("is-star-playing");
@@ -401,11 +422,12 @@
         var target = event.target.closest(
             "button:not(:disabled), a[href], summary, input[type='checkbox']"
         );
-        if (!target) {
+        if (!target && !event.target.closest("input:not([type='checkbox']), textarea, select")) {
             target = event.target.closest(
                 ".home-page .home-action-list > li, .home-page .neighborhood-count-panel, " +
                 ".home-page .home-project-feature, .checklist-page .checklist-item, " +
                 ".checklist-page .progress-panel, .checklist-page .checklist-address-panel, " +
+                ".checklist-page .neighborhood-count-panel, .information-page .resource-panel, " +
                 ".neighborhood-chart-row"
             );
         }
@@ -413,9 +435,6 @@
             return;
         }
         if (target.closest("#congrats-popup")) {
-            return;
-        }
-        if (target.closest(".information-page .action-item")) {
             return;
         }
         if (target.matches("summary")) {

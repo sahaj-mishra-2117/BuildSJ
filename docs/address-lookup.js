@@ -175,16 +175,23 @@
        "Aaron Ct"); they share one index entry. */
     const byName = new Map();
     const entriesByAddress = [];
+    const keysByAddress = new Array(addresses.length);
+    const keyCache = new Map();
 
     addresses.forEach((address, position) => {
       const name = address.street;
-      const key = normalize(name);
+      let key = keyCache.get(name);
+      if (key === undefined) {
+        key = normalize(name);
+        keyCache.set(name, key);
+      }
       let entry = byName.get(key);
       if (!entry) {
         entry = { name, key, numbers: [] };
         byName.set(key, entry);
       }
       entriesByAddress[position] = entry;
+      keysByAddress[position] = key;
       entry.numbers.push({
         raw: String(address.house_number),
         value: numberValue(address.house_number),
@@ -199,7 +206,7 @@
       );
     });
 
-    return { json, addresses, entries, entriesByAddress, byName, boundary };
+    return { json, addresses, entries, entriesByAddress, keysByAddress, byName, boundary };
   }
 
   function labelFor(index, street, housenumber, postcode, outsideDistrict10 = false) {
@@ -374,11 +381,12 @@
     if (number) {
       const numberText = number.toLowerCase();
       const addresses = index.addresses;
+      const keysByAddress = index.keysByAddress;
       for (let position = 0; position < addresses.length; position++) {
         const address = addresses[position];
         const houseNumber = String(address.house_number || "").toLowerCase();
         if (!houseNumber.startsWith(numberText)) continue;
-        if (!normalize(address.street).startsWith(streetQuery)) continue;
+        if (!keysByAddress[position].startsWith(streetQuery)) continue;
 
         const record = recordFor(index, position, {
           exactHouse: houseNumber === numberText,
