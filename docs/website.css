@@ -218,7 +218,7 @@ html {
   height: 100%;
   padding: 20px;
   background: var(--scrim-62);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(2px);
   justify-content: center;
   align-items: center;
 }
@@ -831,7 +831,7 @@ html {
 
 .buildsj-home-confirmation::backdrop {
   background: var(--scrim-62);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(2px);
 }
 
 .buildsj-home-confirmation-content {
