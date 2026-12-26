@@ -995,6 +995,86 @@ def main():
                             }}));
                         }}
                     }});
+                    const reduceMotion = window.matchMedia &&
+                        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                    function traceNeighborhood(layer) {{
+                        if (!layer || !layer.feature) return;
+                        const path = typeof layer.getElement === "function"
+                            ? layer.getElement()
+                            : layer._path;
+                        if (!path || typeof path.getTotalLength !== "function") return;
+                        if (path._outlineTrace) {{
+                            path._outlineTrace.cancel();
+                            path._outlineTrace = null;
+                        }}
+                        path.style.strokeDasharray = "";
+                        path.style.strokeDashoffset = "";
+                        if (reduceMotion) return;
+                        const length = path.getTotalLength();
+                        if (!length) return;
+                        path.style.strokeDasharray = length + " " + length;
+                        const animation = path.animate(
+                            [
+                                {{ strokeDashoffset: length }},
+                                {{ strokeDashoffset: 0 }}
+                            ],
+                            {{ duration: 300, easing: "ease-out", fill: "both" }}
+                        );
+                        path._outlineTrace = animation;
+                        animation.addEventListener("finish", function() {{
+                            if (path._outlineTrace !== animation) return;
+                            path._outlineTrace = null;
+                            path.style.strokeDasharray = "";
+                            path.style.strokeDashoffset = "";
+                            animation.cancel();
+                        }});
+                    }}
+                    const neighborhoodsByName = new Map();
+                    neighborhoodAreas.eachLayer(function(layer) {{
+                        const properties = layer.feature && layer.feature.properties;
+                        if (!properties) return;
+                        [properties.NAME, properties.LABEL].forEach(function(name) {{
+                            const key = normalizeNeighborhood(name);
+                            if (key && !neighborhoodsByName.has(key)) {{
+                                neighborhoodsByName.set(key, layer);
+                            }}
+                        }});
+                        layer.on("click", function() {{
+                            traceNeighborhood(layer);
+                        }});
+                    }});
+                    function neighborhoodAtPoint(latlng) {{
+                        let match = null;
+                        neighborhoodAreas.eachLayer(function(layer) {{
+                            const feature = layer.feature;
+                            if (!feature || match) return;
+                            if (typeof layer.getBounds === "function" &&
+                                !layer.getBounds().contains(latlng)) return;
+                            if (geometryContainsPoint(latlng, feature.geometry)) {{
+                                match = layer;
+                            }}
+                        }});
+                        return match;
+                    }}
+                    window.addEventListener("map-address-selected", function(event) {{
+                        const coordinates = event.detail && event.detail.coordinates;
+                        if (!Array.isArray(coordinates) || coordinates.length !== 2 ||
+                            !coordinates.every(Number.isFinite)) return;
+                        const layer = neighborhoodAtPoint(
+                            L.latLng(coordinates[1], coordinates[0])
+                        );
+                        if (layer) traceNeighborhood(layer);
+                    }});
+                    if (topList) {{
+                        topList.addEventListener("click", function(event) {{
+                            const row = event.target.closest(".map-top-row");
+                            if (!row) return;
+                            const nameNode = row.querySelector(".map-top-name");
+                            const layer = nameNode &&
+                                neighborhoodsByName.get(normalizeNeighborhood(nameNode.textContent));
+                            if (layer) traceNeighborhood(layer);
+                        }});
+                    }}
                     window.initLocalHouseMarker({map_name});
                 }});
                 """
