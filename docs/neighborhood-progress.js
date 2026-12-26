@@ -472,6 +472,17 @@
         return chartSwitch;
     }
 
+    function togglePulledSlice(panel, label) {
+        const key = String(label || "").toLocaleLowerCase();
+        const shapes = panel._neighborhoodPieSlices;
+        if (!shapes || !key) return;
+        const target = shapes.get(key);
+        if (!target) return;
+        const wasPulled = target.classList.contains("is-pulled");
+        shapes.forEach(shape => shape.classList.remove("is-pulled"));
+        if (!wasPulled) target.classList.add("is-pulled");
+    }
+
     function renderPie(panel, entries, context) {
         const pie = getPieContainer(panel);
         if (!pie) return;
@@ -529,6 +540,7 @@
             }
         }
 
+        const sliceShapes = new Map();
         let angle = -Math.PI / 2; // start at 12 o'clock
         slices.forEach((slice, index) => {
             const fraction = slice.value / total;
@@ -560,6 +572,10 @@
                 angle = end;
             }
 
+            const pull = 6;
+            shape.style.setProperty("--slice-pull-x", `${(Math.cos(middleAngle) * pull).toFixed(2)}px`);
+            shape.style.setProperty("--slice-pull-y", `${(Math.sin(middleAngle) * pull).toFixed(2)}px`);
+            sliceShapes.set(slice.label.toLocaleLowerCase(), shape);
             shape.style.animationDelay = `${Math.min(index * 15, 75)}ms`;
             shape.setAttribute("fill", colors.fill);
             shape.setAttribute(
@@ -606,6 +622,8 @@
             }
         });
 
+        panel._neighborhoodPieSlices = sliceShapes;
+
         const legend = document.createElement("ul");
         legend.className = "neighborhood-pie-legend";
         legend.tabIndex = 0;
@@ -627,6 +645,7 @@
             value.textContent = `${formatPeople(slice.value)} · ${slice.percent}%`;
 
             item.append(swatch, label, value);
+            item.addEventListener("click", () => togglePulledSlice(panel, slice.label));
             legend.appendChild(item);
         });
 
@@ -783,6 +802,7 @@
             track.appendChild(bar);
 
             item.append(head, track);
+            item.addEventListener("click", () => togglePulledSlice(panel, entry.neighborhood));
             list.appendChild(item);
         });
 

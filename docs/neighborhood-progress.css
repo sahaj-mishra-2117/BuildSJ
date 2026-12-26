@@ -265,6 +265,7 @@
     display: grid;
     gap: 6px;
     min-width: 0;
+    cursor: pointer;
 }
 
 .neighborhood-chart-row-head {
@@ -363,7 +364,11 @@
     stroke: var(--surface);
     stroke-width: 3;
     stroke-linejoin: round;
-    transition: opacity 140ms ease;
+    transition: opacity 140ms ease, transform 180ms ease-out;
+}
+
+.neighborhood-pie-slice.is-pulled {
+    transform: translate(var(--slice-pull-x, 0px), var(--slice-pull-y, 0px));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -481,6 +486,7 @@
     font-size: 0.92rem;
     font-weight: 600;
     border-radius: var(--radius-control);
+    cursor: pointer;
     transition: background-color 140ms ease;
 }
 
@@ -625,7 +631,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .neighborhood-participation-fill {
+    .neighborhood-participation-fill,
+    .neighborhood-pie-slice {
         transition: none;
     }
 }
