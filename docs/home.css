@@ -1781,3 +1781,26 @@ html {
         margin-bottom: 28px;
     }
 }
+/* Next Steps Hover Lift Animation */
+
+.home-action-list > li {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+    .home-action-list > li:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-action-list > li {
+        transition: none;
+    }
+
+    .home-action-list > li:hover {
+        transform: none;
+    }
+}

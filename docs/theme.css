@@ -1364,3 +1364,41 @@ button.nav-link {
         );
     }
 }
+.hover-lift {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+    .hover-lift:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+    }
+}
+nav a {
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background-color: #a9dfb6;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after,
+nav a:focus-visible::after {
+    width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+    .hover-lift,
+    nav a::after,
+    .pulse-marker::before {
+        animation: none !important;
+        transition: none !important;
+    }
+}

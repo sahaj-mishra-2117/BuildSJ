@@ -2579,3 +2579,32 @@ html {
         margin: 0 !important;
     }
 }
+.pulse-marker {
+    width: 18px;
+    height: 18px;
+    background: #c74636;
+    border: 3px solid white;
+    border-radius: 50%;
+    position: relative;
+}
+
+.pulse-marker::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: rgba(199, 70, 54, 0.4);
+    animation: markerPulse 2s infinite;
+}
+
+@keyframes markerPulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
