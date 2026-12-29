@@ -47,8 +47,7 @@
         button.addEventListener("click", function (event) {
             event.preventDefault();
             event.stopPropagation();
-            var layerToggle = container.querySelector(".leaflet-control-layers-toggle");
-            if (layerToggle) layerToggle.click();
+            container.classList.remove("leaflet-control-layers-expanded");
         });
         list.insertBefore(button, list.firstChild);
     }
