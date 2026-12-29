@@ -2162,6 +2162,7 @@ html {
   }
 
   .leaflet-control-layers.leaflet-control-layers-expanded {
+    position: relative !important;
     width: min(168px, calc(100vw - 20px)) !important;
     max-width: calc(100vw - 20px) !important;
     max-height: min(26dvh, 200px) !important;
@@ -2171,6 +2172,7 @@ html {
 
   .leaflet-control-layers::before {
     margin-bottom: 2px !important;
+    padding-right: 30px !important;
     font-size: 0.875rem !important;
   }
 
@@ -2192,10 +2194,16 @@ html {
   }
 
   .map-layers-close {
-    min-height: 34px !important;
-    margin-bottom: 2px !important;
-    padding: 4px 6px !important;
-    font-size: 0.8125rem !important;
+    position: absolute !important;
+    top: 3px !important;
+    right: 3px !important;
+    width: 28px !important;
+    height: 28px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 1.125rem !important;
+    line-height: 1 !important;
   }
 
   /* Search bar: icon-only until tapped, compact field when open */
@@ -2691,17 +2699,18 @@ html {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    min-height: 44px;
-    margin: 0 0 4px;
-    padding: 6px 8px;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
     color: var(--brand-700);
     font-family: var(--font-sans);
-    font-size: 0.9rem;
-    font-weight: 600;
-    background: var(--surface-muted);
-    border: 0;
-    border-radius: 6px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 5px;
     cursor: pointer;
   }
 }

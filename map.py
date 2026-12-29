@@ -322,7 +322,7 @@ LEGEND_HTML = """
   </ul>
   <p class="map-legend-note"><a href="https://www.google.com/maps/d/u/0/viewer?mid=1i42wo50aqNLOdvxXQSgE__udbep49R4" target="_blank" rel="noopener noreferrer">Official D10 map</a></p>
 </details>
-<script src="map-legend.js?v=3"></script>
+<script src="map-legend.js?v=4"></script>
 """
 
 TOP_NEIGHBORHOODS_HTML = """
@@ -446,7 +446,7 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=38")]
+        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=40")]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map

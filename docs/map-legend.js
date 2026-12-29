@@ -42,7 +42,8 @@
         button.type = "button";
         button.className = "map-layers-close";
         button.setAttribute("aria-label", "Hide layers");
-        button.textContent = "Hide layers";
+        button.setAttribute("title", "Hide layers");
+        button.textContent = "\u2212";
         button.addEventListener("click", function (event) {
             event.preventDefault();
             event.stopPropagation();
