@@ -83,7 +83,7 @@
 
     <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css"/>
-    <link rel="stylesheet" href="website.css?v=37"/>
+    <link rel="stylesheet" href="website.css?v=39"/>
 
                     <style>
                         .foliumtooltip {
@@ -147,22 +147,27 @@
   </ul>
   <p class="map-legend-note"><a href="https://www.google.com/maps/d/u/0/viewer?mid=1i42wo50aqNLOdvxXQSgE__udbep49R4" target="_blank" rel="noopener noreferrer">Official D10 map</a></p>
 </details>
-<script src="map-legend.js?v=2"></script>
+<script src="map-legend.js?v=3"></script>
 
 <section class="map-top-neighborhoods" id="map-top-neighborhoods" aria-labelledby="map-top-neighborhoods-title">
-  <h2 id="map-top-neighborhoods-title">Most completed checklists</h2>
-  <div class="map-top-tabs" role="tablist" aria-label="Completed checklists by area">
-    <button type="button" class="map-top-tab" role="tab" id="map-top-tab-neighborhoods" aria-controls="map-top-panel-neighborhoods" aria-selected="true" data-map-top-tab="neighborhoods">Neighborhoods</button>
-    <button type="button" class="map-top-tab" role="tab" id="map-top-tab-zones" aria-controls="map-top-panel-zones" aria-selected="false" tabindex="-1" data-map-top-tab="zones">Zones</button>
+  <div class="map-top-header">
+    <h2 id="map-top-neighborhoods-title">Most completed checklists</h2>
+    <button type="button" class="map-top-toggle" aria-expanded="true" aria-controls="map-top-body" aria-label="Hide completed checklists" title="Hide completed checklists">&minus;</button>
   </div>
-  <div class="map-top-panel" id="map-top-panel-neighborhoods" role="tabpanel" aria-labelledby="map-top-tab-neighborhoods" data-map-top-panel="neighborhoods">
-    <ol class="map-top-list" data-map-top-list></ol>
-    <p class="map-top-empty" data-map-top-empty>Loading&hellip;</p>
-  </div>
-  <div class="map-top-panel" id="map-top-panel-zones" role="tabpanel" aria-labelledby="map-top-tab-zones" data-map-top-panel="zones" hidden>
-    <p class="map-top-total" data-map-zone-total hidden></p>
-    <ol class="map-top-list" data-map-zone-list></ol>
-    <p class="map-top-empty" data-map-zone-empty>Loading&hellip;</p>
+  <div class="map-top-body" id="map-top-body">
+    <div class="map-top-tabs" role="tablist" aria-label="Completed checklists by area">
+      <button type="button" class="map-top-tab" role="tab" id="map-top-tab-neighborhoods" aria-controls="map-top-panel-neighborhoods" aria-selected="true" data-map-top-tab="neighborhoods">Neighborhoods</button>
+      <button type="button" class="map-top-tab" role="tab" id="map-top-tab-zones" aria-controls="map-top-panel-zones" aria-selected="false" tabindex="-1" data-map-top-tab="zones">Zones</button>
+    </div>
+    <div class="map-top-panel" id="map-top-panel-neighborhoods" role="tabpanel" aria-labelledby="map-top-tab-neighborhoods" data-map-top-panel="neighborhoods">
+      <ol class="map-top-list" data-map-top-list></ol>
+      <p class="map-top-empty" data-map-top-empty>Loading&hellip;</p>
+    </div>
+    <div class="map-top-panel" id="map-top-panel-zones" role="tabpanel" aria-labelledby="map-top-tab-zones" data-map-top-panel="zones" hidden>
+      <p class="map-top-total" data-map-zone-total hidden></p>
+      <ol class="map-top-list" data-map-zone-list></ol>
+      <p class="map-top-empty" data-map-zone-empty>Loading&hellip;</p>
+    </div>
   </div>
 </section>
 
