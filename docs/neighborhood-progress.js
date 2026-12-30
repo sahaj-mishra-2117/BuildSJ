@@ -259,10 +259,10 @@
     const participationStates = new WeakMap();
     const chartBarStates = new WeakMap();
     const chartRevealState = new WeakMap();
-    const INTRO_DURATION = 1200;
-    const UPDATE_DURATION = 250;
-    const INTRO_EASING = "cubic-bezier(0.7, 0, 0.3, 1)";
-    const UPDATE_EASING = "cubic-bezier(0, 0, 0.58, 1)";
+    const INTRO_DURATION = 900;
+    const UPDATE_DURATION = 200;
+    const INTRO_EASING = "cubic-bezier(0.2, 0.65, 0.3, 1)";
+    const UPDATE_EASING = "cubic-bezier(0.4, 0, 0.2, 1)";
 
     function createBezierEase(x1, y1, x2, y2) {
         const cx = 3 * x1;
@@ -299,8 +299,8 @@
         };
     }
 
-    const introEase = createBezierEase(0.7, 0, 0.3, 1);
-    const updateEase = createBezierEase(0, 0, 0.58, 1);
+    const introEase = createBezierEase(0.2, 0.65, 0.3, 1);
+    const updateEase = createBezierEase(0.4, 0, 0.2, 1);
 
     function motionAllowed() {
         return !reducedMotionQuery || !reducedMotionQuery.matches;

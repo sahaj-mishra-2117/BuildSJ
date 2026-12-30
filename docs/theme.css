@@ -121,6 +121,14 @@
   --header-height: 80px;
   --page-width: 1450px;
 
+  /* Motion timing: one calm set of speeds and curves for the whole site. */
+  --motion-fast: 140ms;
+  --motion-base: 200ms;
+  --motion-slow: 280ms;
+  --ease-out: cubic-bezier(0.2, 0.65, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --press-scale: 0.98;
+
   /* Spacing scale for shared layout and components */
   --space-1: 4px;
   --space-2: 8px;
@@ -339,8 +347,10 @@ button.nav-link {
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease,
-    box-shadow 0.18s ease;
+  transition: background var(--motion-base) var(--ease-standard),
+    color var(--motion-base) var(--ease-standard),
+    border-color var(--motion-base) var(--ease-standard),
+    box-shadow var(--motion-base) var(--ease-standard);
 }
 
 .btn-primary {

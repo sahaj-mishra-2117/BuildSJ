@@ -12,6 +12,19 @@
   let zoneNeighborhoodsPromise = null;
   const LOADING_MESSAGE = "Loading address lookup…";
 
+  /* Keep loading classes and error colors in one place, so the visible
+     status text and the form state always match. */
+  function setFormLoading(loading) {
+    form.classList.toggle("is-loading", loading);
+    form.setAttribute("aria-busy", loading ? "true" : "false");
+  }
+
+  function setStatusMessage(message, isError = false) {
+    status.textContent = message;
+    status.classList.toggle("is-error", isError);
+    input.setAttribute("aria-invalid", isError ? "true" : "false");
+  }
+
   /* The lookup runs against addresses.json in this folder, not a remote
      geocoder. The file is loaded only when the address field is used. */
   function lookup() {
@@ -81,7 +94,7 @@
 
   function handleSaveError(error) {
     console.error("Could not find or save the preferred address:", error.message || error);
-    status.textContent = "We couldn't save that address. Please try again.";
+    setStatusMessage("We couldn't save that address. Please try again.", true);
   }
 
   function addOption(entry) {
@@ -107,7 +120,7 @@
       if (entry.record && entry.record.housenumber) {
         saveRecord(entry.record).catch(handleSaveError);
       } else {
-        status.textContent = "Add the house number so we can save your address.";
+        setStatusMessage("Add the house number so we can save your address.", true);
         input.focus();
       }
     });
@@ -136,6 +149,7 @@
 
   async function saveRecord(record) {
   const label = record.label;
+  status.classList.remove("is-error");
 
   const addressSaved = window.saveAddressLocally(label) === true;
   savedAddress = label;
@@ -210,22 +224,25 @@
     const query = text.trim();
     if (!query) return;
 
-    status.textContent = "Looking for that address…";
+    setFormLoading(true);
+    setStatusMessage("Looking for that address…");
     try {
       await startLookup();
       const records = await lookup().suggest(query, 1);
       const record = records[0];
       if (!record) {
-        status.textContent = "We couldn't find that address. Check the street name and house number.";
+        setStatusMessage("We couldn't find that address. Check the street name and house number.", true);
         return;
       }
       if (!record.housenumber) {
-        status.textContent = `We found ${record.street}, but we need a house number. Add one to save the address.`;
+        setStatusMessage(`We found ${record.street}, but we need a house number. Add one to save the address.`, true);
         return;
       }
       await saveRecord(record);
     } catch (error) {
       handleSaveError(error);
+    } finally {
+      setFormLoading(false);
     }
   }
 
@@ -240,6 +257,8 @@
 
   input.addEventListener("input", () => {
     editedByUser = true;
+    status.classList.remove("is-error");
+    input.removeAttribute("aria-invalid");
     window.clearTimeout(searchTimer);
 
     const query = input.value.trim();
@@ -257,7 +276,7 @@
       } catch (error) {
         console.error("Could not load address suggestions:", error.message || error);
         renderSuggestions([]);
-        status.textContent = "We can't load address suggestions right now. Try again in a moment.";
+        setStatusMessage("We can't load address suggestions right now. Try again in a moment.", true);
       }
     }, 120);
   });
@@ -267,7 +286,7 @@
     startLookup().catch(error => {
       console.warn("Could not load the address index:", error.message || error);
       if (status.textContent === LOADING_MESSAGE) {
-        status.textContent = "We can't load address suggestions right now. Try again in a moment.";
+        setStatusMessage("We can't load address suggestions right now. Try again in a moment.", true);
       }
     });
   });
@@ -332,7 +351,7 @@
 
   loadSavedAddress().catch(error => {
     console.error("Could not load the saved address:", error.message || error);
-    status.textContent = "We couldn't load your saved address.";
+    setStatusMessage("We couldn't load your saved address.", true);
   });
 
 })();
