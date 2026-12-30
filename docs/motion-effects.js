@@ -210,20 +210,14 @@
         });
     }
 
-    // Sections that lift slightly when they scroll into view.
+    // Scroll reveals for inner pages. The home page has its own handler
+    // in home-motion.js.
     var motionTargets = document.querySelectorAll(
-        "[data-motion-list], [data-motion-photo], .home-page .neighborhood-count-panel, " +
-        ".checklist-page .neighborhood-count-panel, .home-page .home-project-feature, " +
-        ".checklist-page .progress-panel, .checklist-page .checklist-address-panel, " +
-        ".checklist-page .checklist-section, .checklist-page .readiness-next, " +
-        ".information-page .action-item, .information-page .resource-panel"
+        ".checklist-page .neighborhood-count-panel, .checklist-page .progress-panel, " +
+        ".checklist-page .checklist-address-panel, .checklist-page .checklist-section, " +
+        ".checklist-page .readiness-next, .information-page .action-item, " +
+        ".information-page .resource-panel"
     );
-
-    document.querySelectorAll(".home-page [data-motion-list]").forEach(function (list) {
-        Array.prototype.forEach.call(list.children, function (item, index) {
-            item.style.setProperty("--motion-delay", Math.min(index * 40, 140) + "ms");
-        });
-    });
 
     if (motionAllowed() && "IntersectionObserver" in window && motionTargets.length) {
         var entranceObserver = new IntersectionObserver(function (entries) {
@@ -247,8 +241,7 @@
                     target.classList.add("motion-pending");
                 }
                 if (target.matches(
-                    ".home-page .neighborhood-count-panel, .checklist-page .neighborhood-count-panel, " +
-                    ".home-page .home-project-feature, .checklist-page .progress-panel, " +
+                    ".checklist-page .neighborhood-count-panel, .checklist-page .progress-panel, " +
                     ".checklist-page .checklist-address-panel, .checklist-page .checklist-section, " +
                     ".checklist-page .readiness-next, .information-page .action-item, " +
                     ".information-page .resource-panel"

@@ -581,8 +581,8 @@ def main():
                 '<script src="address-storage.js?v=3" defer></script>'
                 '<script src="map-address.js?v=6" defer></script>'
                 '<script src="local-house-marker.js?v=2" defer></script>'
-                '<link rel="stylesheet" href="motion-effects.css?v=18"/>'
-                '<script src="motion-effects.js?v=21" defer></script>'
+                '<link rel="stylesheet" href="motion-effects.css?v=19"/>'
+                '<script src="motion-effects.js?v=22" defer></script>'
             )
         )
 

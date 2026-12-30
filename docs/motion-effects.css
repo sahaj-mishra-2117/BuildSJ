@@ -70,19 +70,7 @@
         animation: motion-hero-background-drift 5s ease-in-out infinite alternate both;
     }
 
-    /* Page entrances: short travel, no overshoot. */
-    .home-page .hero .hi {
-        animation: motion-home-enter var(--motion-slow) var(--ease-out) both;
-    }
-
-    .home-page .hero-actions {
-        animation: motion-home-enter var(--motion-slow) var(--ease-out) 40ms both;
-    }
-
-    .home-page .hero img {
-        animation: motion-home-image var(--motion-slow) var(--ease-out) 30ms both;
-    }
-
+    /* Page entrances: the home hero sequence lives in home-motion.css. */
     .home-page .progress-panel,
     .checklist-page .progress-panel {
         animation: motion-home-enter var(--motion-slow) var(--ease-out) both;
@@ -109,31 +97,7 @@
         animation: motion-dialog-enter var(--motion-fast) var(--ease-out) both;
     }
 
-    /* Scroll reveals: small lifts, no scaling. */
-    .home-page [data-motion-list].motion-pending > li {
-        opacity: 0.94;
-        transform: translateY(8px);
-    }
-
-    .home-page [data-motion-list].motion-visible > li {
-        animation: motion-card-enter var(--motion-slow) var(--ease-out) var(--motion-delay, 0ms) both;
-    }
-
-    .home-page [data-motion-photo] {
-        transition: opacity var(--motion-slow) var(--ease-out),
-            transform var(--motion-slow) var(--ease-out);
-    }
-
-    .home-page [data-motion-photo].motion-pending {
-        opacity: 0.92;
-        transform: translateY(8px);
-    }
-
-    .home-page [data-motion-photo].motion-visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
+    /* Scroll reveals for other pages. The home page uses home-motion.css. */
     .motion-rise-pending {
         transform: translateY(8px);
     }
@@ -145,10 +109,6 @@
 
     .checklist-page .checklist-address-panel {
         transition: transform var(--motion-slow) var(--ease-out);
-    }
-
-    .home-page .home-action-list li {
-        transition: transform var(--motion-fast) var(--ease-out);
     }
 
     .checklist-page .checklist-tab-list::after {
@@ -379,20 +339,7 @@
 }
 
 @media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
-    .home-page .hero .hi,
-    .home-page .hero img {
-        animation-duration: 260ms;
-    }
-
-    .home-page .hero-actions {
-        animation-duration: 240ms;
-    }
-
     .motion-rise-pending {
-        transform: translateY(8px);
-    }
-
-    .home-page [data-motion-list].motion-pending > li {
         transform: translateY(8px);
     }
 

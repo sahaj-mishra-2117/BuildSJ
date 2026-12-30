@@ -1,0 +1,199 @@
+/* =========================================================
+   HOME PAGE ENTRANCE MOTION
+   Loaded after motion-effects.css. These rules own the home
+   page load sequence and the scroll reveals.
+
+   All starting states use `backwards` fill or the JS-added
+   `is-pending` class. If JavaScript fails, content stays visible.
+   ========================================================= */
+
+/* The hero copy wrapper holds the title lines and subtitle. The older
+   grid rule styles every direct child div as a centred flex box, so
+   reset this wrapper to normal block layout. */
+.home-page .hero .hi > .hero-copy {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+}
+
+.home-page .hero-title-line {
+    display: block;
+}
+
+.home-page .hero-subtitle {
+    max-width: 46ch;
+    margin: 20px 0 0;
+    color: var(--white-88, rgba(255, 255, 255, 0.88));
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    line-height: 1.5;
+}
+
+/* Show call-to-action buttons right away. A data attribute waits for
+   a label update, but the default label is already correct. This keeps
+   the buttons usable if JavaScript or the network is slow. */
+.home-page [data-cta-pending] {
+    visibility: visible !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* 1. Header fades down. No fill after the end, so the fixed header
+       does not keep a transform that would trap the account popup. */
+    .home-page .site-header {
+        animation: home-header-drop 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    /* 2. Title lines rise 40px and fade in, one after the other. */
+    .home-page .hero-title-line {
+        animation: home-title-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .home-page .hero-title-line:nth-child(1) {
+        animation-delay: 120ms;
+    }
+
+    .home-page .hero-title-line:nth-child(2) {
+        animation-delay: 260ms;
+    }
+
+    /* 3. Subtitle follows the title, starting 200ms after line two. */
+    .home-page .hero-subtitle {
+        animation: home-subtitle-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 460ms backwards;
+    }
+
+    /* 4. Buttons rise into place, one after the other. */
+    .home-page .hero .btn {
+        animation: home-button-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .home-page .hero .btn:nth-child(1) {
+        animation-delay: 720ms;
+    }
+
+    .home-page .hero .btn:nth-child(2) {
+        animation-delay: 840ms;
+    }
+
+    /* 5. The hero logo card lifts and scales into place. */
+    .home-page .hero .hero-logo {
+        animation: home-card-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 900ms backwards;
+    }
+
+    /* Scroll reveals. JS adds is-pending only to elements below the
+       first screen, then removes it when the element enters view.
+       Opacity starts at 0.55 so emergency guidance stays readable. */
+    .home-page .home-reveal.home-reveal-box,
+    .home-page .home-reveal.home-reveal-heading {
+        transition:
+            opacity 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--home-reveal-delay, 0ms),
+            transform 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--home-reveal-delay, 0ms);
+    }
+
+    .home-page .home-reveal.home-reveal-box.is-pending {
+        opacity: 0.55;
+        transform: translateY(60px) scale(0.95);
+    }
+
+    .home-page .home-reveal.home-reveal-heading.is-pending {
+        opacity: 0.55;
+        transform: translateY(32px);
+    }
+
+    /* On desktop, side-by-side blocks enter from left and right. */
+    @media (min-width: 901px) {
+        .home-page .home-reveal.home-reveal-left.is-pending {
+            transform: translateX(-60px);
+        }
+
+        .home-page .home-reveal.home-reveal-right.is-pending {
+            transform: translateX(60px);
+        }
+    }
+}
+
+/* Mobile uses vertical movement only, so no sideways scroll can start. */
+@media (max-width: 900px) {
+    .home-page .hero-subtitle {
+        margin-right: auto;
+        margin-left: auto;
+        text-align: center;
+    }
+}
+
+@keyframes home-header-drop {
+    from {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes home-title-rise {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes home-subtitle-in {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes home-button-rise {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes home-card-rise {
+    from {
+        opacity: 0;
+        transform: translateY(60px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Reduced motion: skip every entrance and show all content at once. */
+@media (prefers-reduced-motion: reduce) {
+    .home-page .site-header,
+    .home-page .hero-title-line,
+    .home-page .hero-subtitle,
+    .home-page .hero .btn,
+    .home-page .hero .hero-logo {
+        animation: none !important;
+    }
+
+    .home-page .home-reveal,
+    .home-page .home-reveal.is-pending {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
