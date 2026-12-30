@@ -16,6 +16,11 @@ from fetch_neighborhoods import get_filtered_neighborhoods
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 MAP_PATH = DOCS / "map.html"
+# Pinned, self-hosted map libraries (see docs/vendor/).
+LEAFLET_JS = "vendor/leaflet/leaflet.js"
+LEAFLET_CSS = "vendor/leaflet/leaflet.css"
+GEOCODER_JS = "vendor/leaflet-control-geocoder/Control.Geocoder.js"
+GEOCODER_CSS = "vendor/leaflet-control-geocoder/Control.Geocoder.css"
 FIRE_ZONES_PATH = DOCS / "fire_zones_d10.geojson"
 # These 48 areas also define neighborhood assignments in the address index.
 SPECIFIC_NEIGHBORHOODS_PATH = DOCS / "specific_neighborhoods.geojson"
@@ -322,7 +327,7 @@ LEGEND_HTML = """
   </ul>
   <p class="map-legend-note"><a href="https://www.google.com/maps/d/u/0/viewer?mid=1i42wo50aqNLOdvxXQSgE__udbep49R4" target="_blank" rel="noopener noreferrer">Official D10 map</a></p>
 </details>
-<script src="map-legend.js?v=4"></script>
+<script src="map-legend.js?v=5"></script>
 """
 
 TOP_NEIGHBORHOODS_HTML = """
@@ -412,6 +417,10 @@ def main():
             prefer_canvas=True,     # canvas draws the large hazard polygons far more smoothly
         )
 
+        # Load the pinned, self-hosted copies of Leaflet and its CSS.
+        sj_map.default_js = [("leaflet", LEAFLET_JS)]
+        sj_map.default_css = [("leaflet_css", LEAFLET_CSS)]
+
         # Creates tiles, which are the many small square images that the map will stitch together.
         #
         # CARTO made it so we need API keys 
@@ -446,7 +455,11 @@ def main():
             suggestMinLength=3,
             suggestTimeout=150,
         )
-        geocoder.default_css = [*geocoder.default_css, ("website.css", "website.css?v=40")]
+        geocoder.default_js = [("Control.Geocoder.js", GEOCODER_JS)]
+        geocoder.default_css = [
+            ("Control.Geocoder.css", GEOCODER_CSS),
+            ("website.css", "website.css?v=40"),
+        ]
         geocoder.add_to(sj_map)
 
         # Add the fire hazard zones to the map
@@ -1278,9 +1291,9 @@ def main():
         geocode_move_replacement = (
             'if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) '
             '&& typeof ' + map_name + '.flyTo === "function") {\n'
-            '                ' + map_name + '.flyTo(e.geocode.center, zoom, { duration: 0.35, easeLinearity: 0.25 });\n'
+            '                    ' + map_name + '.flyTo(e.geocode.center, zoom, { duration: 0.35, easeLinearity: 0.25 });\n'
             '                } else {\n'
-            '                ' + map_name + '.setView(e.geocode.center, zoom);\n'
+            '                    ' + map_name + '.setView(e.geocode.center, zoom);\n'
             '                }'
         )
         generated_html, geocode_move_count = re.subn(
