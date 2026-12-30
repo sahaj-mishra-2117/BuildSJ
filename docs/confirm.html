@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Confirm email | Build SJ</title>
+  <meta name="description" content="Confirm your Build SJ account email address.">
+  <link rel="icon" type="image/webp" href="logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/bitter/v42/rax8HiqOu8IVPmn7f4xpLjpSmw.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3w8aZejf5Hc.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="theme.css?v=15" />
+  <link rel="stylesheet" href="login.css?v=11" />
+  <link rel="stylesheet" href="motion-effects.css?v=17" />
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-overlay"></div>
+  </div>
+
+  <header class="site-nav" id="top">
+    <a class="logo brand" href="home.html">
+      D10 Fire Safety
+    </a>
+    <a class="back-home" href="home.html">&larr; Home</a>
+  </header>
+
+  <main class="auth-main">
+    <h1>Confirm email</h1>
+    <p class="intro">Confirming your email address for your Build SJ account.</p>
+    <div id="auth-form">
+      <p id="message" role="status" aria-live="polite" aria-atomic="true">Checking your confirmation link…</p>
+    </div>
+    <p class="auth-switch">
+      <a href="login.html">Go to log in</a>
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-brand">BuildSJ</span>
+    <nav class="footer-legal" aria-label="Legal">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+    </nav>
+    <div class="footer-alerts">
+      <a href="https://www.alertscc.org/"
+         target="_blank"
+         rel="noopener noreferrer">
+        Get Emergency Alerts from Santa Clara County
+      </a>
+      <a class="footer-alert-secondary" href="https://www.weather.gov/alerts"
+         target="_blank"
+         rel="noopener noreferrer">
+        NWS Weather Alerts
+      </a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" defer></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="auth-confirm.js" defer></script>
+  <script src="motion-effects.js?v=20" defer></script>
+</body>
+</html>
