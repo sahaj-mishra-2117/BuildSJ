@@ -300,9 +300,9 @@ AS $function$
                         ) * 100.0 / 19
                     )
                 ELSE pg_catalog.round(
-                    pg_catalog.least(
+                    least(
                         100,
-                        pg_catalog.greatest(0, COALESCE(p.progress_percentage, 0))
+                        greatest(0, COALESCE(p.progress_percentage, 0))
                     )
                 )
             END::integer AS completion_rate
