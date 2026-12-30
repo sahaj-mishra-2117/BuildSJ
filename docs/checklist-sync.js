@@ -377,10 +377,10 @@ document.addEventListener("DOMContentLoaded", () => {
     let progressObserver = null;
     let progressTarget = null;
     let progressDisplayed = { checkedCount: 0, percentage: 0 };
-    const PROGRESS_INTRO_DURATION = 1200;
-    const PROGRESS_UPDATE_DURATION = 250;
-    const PROGRESS_INTRO_EASING = "cubic-bezier(0.7, 0, 0.3, 1)";
-    const PROGRESS_UPDATE_EASING = "cubic-bezier(0, 0, 0.58, 1)";
+    const PROGRESS_INTRO_DURATION = 900;
+    const PROGRESS_UPDATE_DURATION = 200;
+    const PROGRESS_INTRO_EASING = "cubic-bezier(0.2, 0.65, 0.3, 1)";
+    const PROGRESS_UPDATE_EASING = "cubic-bezier(0.4, 0, 0.2, 1)";
 
     if (!checkboxes.length || !submitButton || !progressBar || !progressText || !submitStatus) return;
 
@@ -434,8 +434,8 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 
-    const progressIntroEase = createProgressEase(0.7, 0, 0.3, 1);
-    const progressUpdateEase = createProgressEase(0, 0, 0.58, 1);
+    const progressIntroEase = createProgressEase(0.2, 0.65, 0.3, 1);
+    const progressUpdateEase = createProgressEase(0.4, 0, 0.2, 1);
 
     function writeProgressDisplay(checkedCount, percentage) {
         progressText.textContent = `${percentage}% (${checkedCount} of ${checkboxes.length} items)`;

@@ -114,7 +114,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .neighborhood-chart-switch[data-indicator-ready]::before {
-        transition: transform 200ms ease-out, width 200ms ease-out;
+        transition: transform var(--motion-base) var(--ease-out),
+            width var(--motion-base) var(--ease-out);
     }
 }
 
@@ -364,7 +365,8 @@
     stroke: var(--surface);
     stroke-width: 3;
     stroke-linejoin: round;
-    transition: opacity 140ms ease, transform 180ms ease-out;
+    transition: opacity var(--motion-fast) var(--ease-standard),
+        transform var(--motion-base) var(--ease-out);
 }
 
 .neighborhood-pie-slice.is-pulled {
@@ -477,7 +479,7 @@
     font-weight: 600;
     border-radius: var(--radius-control);
     cursor: pointer;
-    transition: background-color 140ms ease;
+    transition: background-color var(--motion-fast) var(--ease-standard);
 }
 
 .neighborhood-pie-legend li.is-current-neighborhood {

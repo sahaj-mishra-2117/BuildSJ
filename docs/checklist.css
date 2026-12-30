@@ -390,6 +390,43 @@ body.checklist-page {
     font-size: 1rem;
 }
 
+/* Error text uses the shared error color so it stands out from hints. */
+.checklist-page #checklist-address-status.is-error {
+    color: var(--ink-error);
+    font-weight: 600;
+}
+
+/* Loading state for the address form: a small spinner on the button. */
+.checklist-page #checklist-address-form.is-loading .checklist-address-row button {
+    position: relative;
+    color: transparent;
+    cursor: wait;
+}
+
+.checklist-page #checklist-address-form.is-loading .checklist-address-row button::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border: 2px solid var(--white-40);
+    border-top-color: var(--surface);
+    border-radius: var(--radius-circle);
+    content: "";
+    animation: checklist-spinner 700ms linear infinite;
+}
+
+@keyframes checklist-spinner {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .checklist-page #checklist-address-form.is-loading .checklist-address-row button::after {
+        animation: none;
+    }
+}
+
 @media (max-width: 700px) {
     .checklist-page .checklist-address-panel {
         grid-template-columns: 1fr;
@@ -719,6 +756,7 @@ body.checklist-page {
     background: var(--surface);
     border: 2px solid var(--brand-700);
     border-radius: 4px;
+    transition: background-color var(--motion-base) var(--ease-standard);
 }
 
 .checklist-page .checklist-item label::after {
@@ -732,6 +770,8 @@ body.checklist-page {
     border-bottom: 2px solid var(--surface);
     opacity: 0;
     transform: rotate(45deg) scale(0.2);
+    transition: opacity var(--motion-fast) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
 }
 
 .checklist-page .checklist-item input:checked + label::before {
@@ -858,6 +898,8 @@ body.checklist-page {
 
     .checklist-page .checklist-tab-list::after,
     .checklist-page .checklist-tab-label::after,
+    .checklist-page .checklist-item label::before,
+    .checklist-page .checklist-item label::after,
     .checklist-page progress::-webkit-progress-value,
     .checklist-page progress::-moz-progress-bar {
         transition: none !important;

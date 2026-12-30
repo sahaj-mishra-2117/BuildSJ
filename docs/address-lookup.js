@@ -599,6 +599,8 @@
     if (!status) return;
     status.hidden = true;
     status.textContent = "";
+    status.classList.remove("is-loading", "is-error");
+    if (control) control.classList.remove("is-searching");
   }
 
   async function showDirectResults(input) {
@@ -618,8 +620,16 @@
 
     if (query.length < 3) {
       panel.hidden = true;
+      hideDirectStatus(control);
       return;
     }
+
+    // Show a short loading state while the local index answers.
+    control.classList.add("is-searching");
+    status.classList.remove("is-error");
+    status.classList.add("is-loading");
+    status.textContent = "Searching addresses…";
+    status.hidden = false;
 
     let records;
     try {
@@ -628,11 +638,19 @@
       console.error("Could not load address suggestions:", error.message || error);
       if (String(input.value || "").trim() !== query) return;
       panel.hidden = true;
+      control.classList.remove("is-searching");
+      status.classList.remove("is-loading");
+      status.classList.add("is-error");
       status.textContent = "We can't load address suggestions right now. Try again in a moment.";
       status.hidden = false;
       return;
     }
     if (String(input.value || "").trim() !== query) return;
+
+    control.classList.remove("is-searching");
+    status.classList.remove("is-loading");
+    status.hidden = true;
+    status.textContent = "";
 
     if (!records.length) {
       panel.hidden = true;
@@ -659,7 +677,7 @@
             window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           if (!reducedMotion && typeof leafletMap.flyTo === "function") {
             leafletMap.flyTo([record.lat, record.lng], 15, {
-              duration: 0.35,
+              duration: 0.3,
               easeLinearity: 0.25,
             });
           } else {

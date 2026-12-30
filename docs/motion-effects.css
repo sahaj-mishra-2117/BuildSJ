@@ -4,11 +4,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
     ::view-transition-old(root) {
-        animation: motion-page-leave 120ms ease both;
+        animation: motion-page-leave var(--motion-fast) var(--ease-standard) both;
     }
 
     ::view-transition-new(root) {
-        animation: motion-page-enter 160ms ease-out both;
+        animation: motion-page-enter var(--motion-fast) var(--ease-out) both;
     }
 }
 
@@ -20,12 +20,12 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .checklist-page progress.motion-progress-milestone {
-        animation: motion-progress-pulse 520ms cubic-bezier(0.2, 0.8, 0.2, 1.08);
+        animation: motion-progress-pulse var(--motion-slow) var(--ease-out);
         transform-origin: center;
     }
 
     .checklist-page .checklist-item input:checked + label.motion-check-draw::after {
-        animation: motion-checkmark-draw 200ms ease-out both;
+        animation: motion-checkmark-draw var(--motion-base) var(--ease-out) both;
     }
 
     .map-top-tabs {
@@ -48,14 +48,16 @@
         transform: translateX(var(--map-tab-indicator-x, 0px))
             scaleX(var(--map-tab-indicator-scale, 0.5));
         transform-origin: left center;
-        transition: transform 140ms ease-out;
+        transition: transform var(--motion-fast) var(--ease-out);
     }
 
     .map-top-tab {
         position: relative;
         z-index: 1;
-        transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease,
-            transform 150ms ease-out;
+        transition: color var(--motion-base) var(--ease-standard),
+            background-color var(--motion-base) var(--ease-standard),
+            box-shadow var(--motion-base) var(--ease-standard),
+            transform var(--motion-fast) var(--ease-out);
     }
 
     .map-top-tab[aria-selected="true"] {
@@ -70,41 +72,41 @@
 
     /* Page entrances: short travel, no overshoot. */
     .home-page .hero .hi {
-        animation: motion-home-enter 280ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-home-enter var(--motion-slow) var(--ease-out) both;
     }
 
     .home-page .hero-actions {
-        animation: motion-home-enter 260ms cubic-bezier(0.2, 0.65, 0.3, 1) 40ms both;
+        animation: motion-home-enter var(--motion-slow) var(--ease-out) 40ms both;
     }
 
     .home-page .hero img {
-        animation: motion-home-image 300ms cubic-bezier(0.2, 0.65, 0.3, 1) 30ms both;
+        animation: motion-home-image var(--motion-slow) var(--ease-out) 30ms both;
     }
 
     .home-page .progress-panel,
     .checklist-page .progress-panel {
-        animation: motion-home-enter 260ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-home-enter var(--motion-slow) var(--ease-out) both;
     }
 
     .map-top-panel:not([hidden]),
     .map-top-panel.motion-panel-enter {
-        animation: motion-panel-in 200ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-panel-in var(--motion-base) var(--ease-out) both;
     }
 
     .auth-main #auth-form {
-        animation: motion-panel-in 240ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-panel-in var(--motion-base) var(--ease-out) both;
     }
 
     .auth-main h1 {
-        animation: motion-home-enter 260ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-home-enter var(--motion-slow) var(--ease-out) both;
     }
 
     .auth-main .intro {
-        animation: motion-home-enter 240ms cubic-bezier(0.2, 0.65, 0.3, 1) 30ms both;
+        animation: motion-home-enter var(--motion-base) var(--ease-out) 30ms both;
     }
 
     .popup[aria-hidden="false"] .popup-content.account-popup {
-        animation: motion-dialog-enter 160ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-dialog-enter var(--motion-fast) var(--ease-out) both;
     }
 
     /* Scroll reveals: small lifts, no scaling. */
@@ -114,11 +116,12 @@
     }
 
     .home-page [data-motion-list].motion-visible > li {
-        animation: motion-card-enter 260ms cubic-bezier(0.2, 0.65, 0.3, 1) var(--motion-delay, 0ms) both;
+        animation: motion-card-enter var(--motion-slow) var(--ease-out) var(--motion-delay, 0ms) both;
     }
 
     .home-page [data-motion-photo] {
-        transition: opacity 260ms ease-out, transform 280ms cubic-bezier(0.2, 0.65, 0.3, 1);
+        transition: opacity var(--motion-slow) var(--ease-out),
+            transform var(--motion-slow) var(--ease-out);
     }
 
     .home-page [data-motion-photo].motion-pending {
@@ -137,28 +140,28 @@
 
     .motion-rise-visible {
         transform: translateY(0);
-        transition: transform 280ms cubic-bezier(0.2, 0.65, 0.3, 1);
+        transition: transform var(--motion-slow) var(--ease-out);
     }
 
     .checklist-page .checklist-address-panel {
-        transition: transform 280ms cubic-bezier(0.2, 0.65, 0.3, 1);
+        transition: transform var(--motion-slow) var(--ease-out);
     }
 
     .home-page .home-action-list li {
-        transition: transform 140ms ease-out;
+        transition: transform var(--motion-fast) var(--ease-out);
     }
 
     .checklist-page .checklist-tab-list::after {
-        transition-duration: 180ms;
+        transition-duration: var(--motion-base);
         transition-timing-function: ease-out;
     }
 
     .checklist-page .checklist-item:has(input:checked) {
-        transition: background-color 180ms ease;
+        transition: background-color var(--motion-base) var(--ease-standard);
     }
 
     .map-top-list > li {
-        animation: motion-card-enter 200ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-card-enter var(--motion-base) var(--ease-out) both;
     }
 
     .map-top-list > li:nth-child(2) { animation-delay: 20ms; }
@@ -168,11 +171,12 @@
 
     .map-top-bar {
         transform-origin: left center;
-        animation: motion-bar-enter 240ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+        animation: motion-bar-enter var(--motion-base) var(--ease-out) both;
     }
 
     .information-page .action-item {
-        transition: border-color 160ms ease, box-shadow 180ms ease;
+        transition: border-color var(--motion-fast) var(--ease-standard),
+            box-shadow var(--motion-base) var(--ease-standard);
     }
 
     .information-page .action-item[open] {
@@ -189,13 +193,16 @@
     .neighborhood-chart-switch-button,
     #email-form button,
     .oauth-btn {
-        transition: transform 150ms ease-out, background-color 160ms ease-out,
-            border-color 160ms ease-out, box-shadow 160ms ease-out, color 160ms ease-out;
+        transition: transform var(--motion-fast) var(--ease-out),
+            background-color var(--motion-fast) var(--ease-out),
+            border-color var(--motion-fast) var(--ease-out),
+            box-shadow var(--motion-fast) var(--ease-out),
+            color var(--motion-fast) var(--ease-out);
     }
 
     /* Tap feedback: slight press, 150 ms, straight back. No bounce. */
     .motion-tap {
-        animation: motion-tap-press 150ms ease-out both;
+        animation: motion-tap-press var(--motion-fast) var(--ease-out) both;
         transform-origin: center;
     }
 
@@ -207,7 +214,7 @@
     .checklist-page .checklist-address-panel.motion-tap,
     .checklist-page .neighborhood-count-panel.motion-tap,
     .neighborhood-chart-row.motion-tap {
-        animation: motion-tap-press 150ms ease-out both;
+        animation: motion-tap-press var(--motion-fast) var(--ease-out) both;
         transform-origin: center;
     }
 
@@ -219,7 +226,8 @@
     body.privacy-page main a,
     body.terms-page main a {
         text-underline-offset: 0.18em;
-        transition: color 160ms ease, text-underline-offset 160ms ease;
+        transition: color var(--motion-fast) var(--ease-standard),
+            text-underline-offset var(--motion-fast) var(--ease-standard);
     }
 
     @media (hover: hover) {
@@ -514,6 +522,72 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .back-to-top {
-        transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+        transition: opacity var(--motion-fast) var(--ease-standard),
+            transform var(--motion-fast) var(--ease-standard),
+            visibility var(--motion-fast) var(--ease-standard);
+    }
+}
+
+/* =========================================================
+   Press feedback
+   Uses the separate `scale` property, so it adds a soft press
+   without replacing the transform transitions buttons already use.
+   ========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+    .btn:active,
+    .site-header .nav-link:active,
+    .account-button:active,
+    .checklist-tab:active,
+    .map-top-tab:active,
+    .neighborhood-chart-switch-button:active,
+    .map-load-retry:active,
+    .congrats-actions button:active,
+    .account-popup-actions button:active,
+    .buildsj-address-suggestion:active,
+    .neighborhood-chart-row:active,
+    .home-page .home-action-list > li:active {
+        scale: var(--press-scale);
+    }
+
+    /* Hazard layers fade in gently but never start hidden. The lowest
+       opacity is 0.85 so hazard details stay readable the whole time. */
+    .leaflet-overlay-pane canvas {
+        animation: motion-layer-fade var(--motion-base) var(--ease-out) both;
+    }
+
+    @keyframes motion-layer-fade {
+        from { opacity: 0.85; }
+        to { opacity: 1; }
+    }
+}
+
+/* Scroll reveals also apply to the checklist sections and the
+   evacuation cards. Only 8px of travel is used, so text stays readable. */
+@media (prefers-reduced-motion: no-preference) {
+    .checklist-page .checklist-section,
+    .information-page .action-item,
+    .information-page .resource-panel {
+        transition: transform var(--motion-slow) var(--ease-out);
+    }
+
+    .checklist-page .readiness-next {
+        transition: transform var(--motion-slow) var(--ease-out);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .checklist-page .checklist-section,
+    .checklist-page .readiness-next,
+    .information-page .action-item,
+    .information-page .resource-panel {
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .btn:active,
+    .site-header .nav-link:active,
+    .account-button:active {
+        scale: none !important;
     }
 }

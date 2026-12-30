@@ -458,7 +458,7 @@ def main():
         geocoder.default_js = [("Control.Geocoder.js", GEOCODER_JS)]
         geocoder.default_css = [
             ("Control.Geocoder.css", GEOCODER_CSS),
-            ("website.css", "website.css?v=40"),
+            ("website.css", "website.css?v=41"),
         ]
         geocoder.add_to(sj_map)
 
@@ -577,12 +577,12 @@ def main():
             folium.Element(
                 '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" defer></script>'
                 '<script src="supabase-client.js" defer></script>'
-                '<script src="address-lookup.js?v=7"></script>'
+                '<script src="address-lookup.js?v=8"></script>'
                 '<script src="address-storage.js?v=3" defer></script>'
                 '<script src="map-address.js?v=6" defer></script>'
                 '<script src="local-house-marker.js?v=2" defer></script>'
-                '<link rel="stylesheet" href="motion-effects.css?v=17"/>'
-                '<script src="motion-effects.js?v=20" defer></script>'
+                '<link rel="stylesheet" href="motion-effects.css?v=18"/>'
+                '<script src="motion-effects.js?v=21" defer></script>'
             )
         )
 
@@ -800,7 +800,7 @@ def main():
                     const zoneTotal = document.querySelector("[data-map-zone-total]");
 
                     const mapBarGroups = new WeakMap();
-                    const MAP_BAR_INTRO_EASING = "cubic-bezier(0.7, 0, 0.3, 1)";
+                    const MAP_BAR_INTRO_EASING = "cubic-bezier(0.2, 0.65, 0.3, 1)";
                     function createMapBarEase(x1, y1, x2, y2) {{
                         const cx = 3 * x1;
                         const bx = 3 * (x2 - x1) - cx;
@@ -835,7 +835,7 @@ def main():
                             return sampleY(t);
                         }};
                     }}
-                    const mapBarIntroEase = createMapBarEase(0.7, 0, 0.3, 1);
+                    const mapBarIntroEase = createMapBarEase(0.2, 0.65, 0.3, 1);
                     function mapBarMotionAllowed() {{
                         return !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
                     }}
@@ -852,7 +852,7 @@ def main():
                             }}
                             const animation = item.bar.animate(
                                 [{{ transform: "scaleX(0)" }}, {{ transform: "scaleX(1)" }}],
-                                {{ duration: 1200, easing: MAP_BAR_INTRO_EASING, fill: "both" }}
+                                {{ duration: 900, easing: MAP_BAR_INTRO_EASING, fill: "both" }}
                             );
                             const toCount = item.completed;
                             function finish() {{
@@ -866,7 +866,7 @@ def main():
                                     return;
                                 }}
                                 const current = typeof animation.currentTime === "number" ? animation.currentTime : 0;
-                                const progress = Math.min(Math.max(current / 1200, 0), 1);
+                                const progress = Math.min(Math.max(current / 900, 0), 1);
                                 const eased = mapBarIntroEase(progress);
                                 item.count.textContent = String(Math.round(toCount * eased));
                                 if (progress < 1) {{
@@ -1213,6 +1213,17 @@ def main():
                             if (layer) traceNeighborhood(layer);
                         }});
                     }}
+                    // Hazard layers fade in gently when toggled. The fade starts
+                    // near full opacity, so hazard details never sit hidden.
+                    const overlayPane = {map_name}.getPane("overlayPane");
+                    function fadeOverlayPane() {{
+                        if (!overlayPane || typeof overlayPane.animate !== "function" || !mapBarMotionAllowed()) return;
+                        overlayPane.animate(
+                            [{{ opacity: 0.85 }}, {{ opacity: 1 }}],
+                            {{ duration: 200, easing: MAP_BAR_INTRO_EASING }}
+                        );
+                    }}
+                    {map_name}.on("overlayadd", fadeOverlayPane);
                     window.initLocalHouseMarker({map_name});
                 }});
                 """
@@ -1270,7 +1281,7 @@ def main():
         # Folium emits the plugin scripts after header scripts we add, so move the
         # tag to the end of the head here. It must stay synchronous because the map
         # initializes during parse and calls the provider registered by this file.
-        provider_script = '<script src="address-lookup.js?v=7"></script>'
+        provider_script = '<script src="address-lookup.js?v=8"></script>'
         if provider_script not in generated_html:
             raise ValueError("Could not find the address lookup script tag.")
         generated_html = generated_html.replace(provider_script, "", 1)
@@ -1291,7 +1302,7 @@ def main():
         geocode_move_replacement = (
             'if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) '
             '&& typeof ' + map_name + '.flyTo === "function") {\n'
-            '                    ' + map_name + '.flyTo(e.geocode.center, zoom, { duration: 0.35, easeLinearity: 0.25 });\n'
+            '                    ' + map_name + '.flyTo(e.geocode.center, zoom, { duration: 0.3, easeLinearity: 0.25 });\n'
             '                } else {\n'
             '                    ' + map_name + '.setView(e.geocode.center, zoom);\n'
             '                }'

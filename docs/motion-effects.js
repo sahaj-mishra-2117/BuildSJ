@@ -210,10 +210,13 @@
         });
     }
 
+    // Sections that lift slightly when they scroll into view.
     var motionTargets = document.querySelectorAll(
         "[data-motion-list], [data-motion-photo], .home-page .neighborhood-count-panel, " +
         ".checklist-page .neighborhood-count-panel, .home-page .home-project-feature, " +
-        ".checklist-page .progress-panel, .checklist-page .checklist-address-panel"
+        ".checklist-page .progress-panel, .checklist-page .checklist-address-panel, " +
+        ".checklist-page .checklist-section, .checklist-page .readiness-next, " +
+        ".information-page .action-item, .information-page .resource-panel"
     );
 
     document.querySelectorAll(".home-page [data-motion-list]").forEach(function (list) {
@@ -246,7 +249,9 @@
                 if (target.matches(
                     ".home-page .neighborhood-count-panel, .checklist-page .neighborhood-count-panel, " +
                     ".home-page .home-project-feature, .checklist-page .progress-panel, " +
-                    ".checklist-page .checklist-address-panel"
+                    ".checklist-page .checklist-address-panel, .checklist-page .checklist-section, " +
+                    ".checklist-page .readiness-next, .information-page .action-item, " +
+                    ".information-page .resource-panel"
                 )) {
                     target.classList.add("motion-rise-pending");
                 }
@@ -307,8 +312,8 @@
                     { height: targetHeight + "px", paddingBottom: targetPaddingBottom }
                 ],
                 {
-                    duration: 260,
-                    easing: "cubic-bezier(0.2, 0, 0, 1)",
+                    duration: 200,
+                    easing: "cubic-bezier(0.2, 0.65, 0.3, 1)",
                     fill: "both"
                 }
             );
