@@ -34,29 +34,21 @@
 
   async function saveFireZone(session, coordinates) {
     const fireZone = await findFireZone(coordinates);
-    const selectors = [["id", session.user.id], ["email", session.user.email]]
-      .filter(([, value]) => value);
-    let updateError = null;
+    const { data, error } = await supabaseClient
+      .from("profiles")
+      .update({ fire_zone: fireZone })
+      .eq("id", session.user.id)
+      .select("id")
+      .limit(1);
+    if (error) throw error;
+    if (data && data.length > 0) return fireZone;
 
-    for (const [column, value] of selectors) {
-      let query = supabaseClient.from("profiles").update({ fire_zone: fireZone });
-      query = column === "id" ? query.eq(column, value) : query.ilike(column, value);
-      const { data, error } = await query.select("id").limit(1);
-      if (error) {
-        updateError = updateError || error;
-        continue;
-      }
-      if (data && data.length > 0) return fireZone;
-    }
-
-    if (updateError) throw updateError;
-
-    const { error } = await supabaseClient.from("profiles").insert({
+    const { error: insertError } = await supabaseClient.from("profiles").insert({
       id: session.user.id,
       email: session.user.email,
       fire_zone: fireZone,
     });
-    if (error) throw error;
+    if (insertError) throw insertError;
 
     return fireZone;
   }
@@ -77,24 +69,16 @@
       }
     }
 
-    const selectors = [["id", session.user.id], ["email", session.user.email]]
-      .filter(([, value]) => value);
-    let updateError = null;
-
-    for (const [column, value] of selectors) {
-      let query = supabaseClient.from("profiles").update(changes);
-      query = column === "id" ? query.eq(column, value) : query.ilike(column, value);
-      const { data, error } = await query.select("id").limit(1);
-      if (error) {
-        updateError = updateError || error;
-        continue;
-      }
-      if (data && data.length > 0) {
-        return { neighborhood: changes.neighborhood || null };
-      }
+    const { data, error } = await supabaseClient
+      .from("profiles")
+      .update(changes)
+      .eq("id", session.user.id)
+      .select("id")
+      .limit(1);
+    if (error) throw error;
+    if (data && data.length > 0) {
+      return { neighborhood: changes.neighborhood || null };
     }
-
-    if (updateError) throw updateError;
 
     const newProfile = {
       id: session.user.id,
