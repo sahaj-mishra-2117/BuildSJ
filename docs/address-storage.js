@@ -56,7 +56,14 @@
   async function save(session, coordinates) {
     if (validCoordinates(coordinates) && window.addressLookup?.isInDistrict10) {
       const inDistrict10 = await window.addressLookup.isInDistrict10(coordinates);
-      if (!inDistrict10) return { neighborhood: null, outsideDistrict10: true };
+      if (!inDistrict10) {
+        const { error: clearError } = await supabaseClient
+          .from("profiles")
+          .update({ neighborhood: null, fire_zone: null })
+          .eq("id", session.user.id);
+        if (clearError) throw clearError;
+        return { neighborhood: null, outsideDistrict10: true };
+      }
     }
 
     const changes = {};
@@ -87,8 +94,8 @@
     if (changes.neighborhood !== undefined) newProfile.neighborhood = changes.neighborhood;
     if (changes.fire_zone !== undefined) newProfile.fire_zone = changes.fire_zone;
 
-    const { error } = await supabaseClient.from("profiles").insert(newProfile);
-    if (error) throw error;
+    const { error: insertError } = await supabaseClient.from("profiles").insert(newProfile);
+    if (insertError) throw insertError;
 
     return { neighborhood: changes.neighborhood || null };
   }

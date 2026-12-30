@@ -142,9 +142,28 @@
   input.value = label;
 
   if (record.outsideDistrict10) {
-    status.textContent = addressSaved
-      ? "This address is outside District 10. It is saved on this device, and no neighborhood or hazard zone was saved to your account."
-      : "This address is outside District 10, and it couldn't be saved on this device.";
+    const coordinates = [Number(record.lng), Number(record.lat)];
+    try {
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) throw error;
+      if (data.session && window.profileAddress?.save &&
+          coordinates.every(Number.isFinite)) {
+        await window.profileAddress.save(data.session, coordinates);
+        status.textContent = addressSaved
+          ? "This address is outside District 10. It is saved on this device, and your account's neighborhood and hazard zone were cleared."
+          : "This address is outside District 10. Your account's neighborhood and hazard zone were cleared, but it couldn't be saved on this device.";
+      } else {
+        status.textContent = addressSaved
+          ? "This address is outside District 10. It is saved on this device; sign in to clear your account's neighborhood and hazard zone."
+          : "This address is outside District 10, and it couldn't be saved on this device.";
+      }
+    } catch (error) {
+      console.error("Could not clear the saved neighborhood and hazard zone:", error.message || error);
+      status.textContent = addressSaved
+        ? "This address is saved on this device, but we couldn't clear your account's neighborhood and hazard zone. Please try again."
+        : "This address is outside District 10, and it couldn't be saved on this device or cleared from your account.";
+    }
+    window.neighborhoodProgress?.refresh();
     return;
   }
 
