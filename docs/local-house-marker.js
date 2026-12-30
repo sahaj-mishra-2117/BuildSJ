@@ -44,18 +44,18 @@
     }
   }
 
-  async function saveProfileFireZone(userId, coordinates) {
+  async function saveProfileAddressData(userId, coordinates) {
     const client = getSupabaseClient();
     if (!client) return;
     const { data, error } = await client.auth.getSession();
     if (error) throw error;
     if (!data.session || data.session.user.id !== userId) return;
-    await window.profileAddress.saveFireZone(data.session, coordinates);
+    await window.profileAddress.save(data.session, coordinates);
   }
 
-  function saveHomeFireZone(userId, coordinates) {
-    saveProfileFireZone(userId, coordinates).catch(error => {
-      console.error("Could not save home fire-zone severity to the profile:", error.message || error);
+  function saveHomeProfileData(userId, coordinates) {
+    saveProfileAddressData(userId, coordinates).catch(error => {
+      console.error("Could not save the home neighborhood and fire-zone severity to the profile:", error.message || error);
     });
   }
 
@@ -79,7 +79,7 @@
       <form method="dialog" class="buildsj-home-confirmation-content">
         <h2 id="buildsj-home-confirmation-title">Save this as your home?</h2>
         <p id="buildsj-home-confirmation-description">
-          We'll keep this marker's location in this browser and save its hazard zone to your profile. We won't save this location as a street address.
+          We'll keep this marker's location in this browser and save its neighborhood and hazard zone to your profile. We won't save this location as a street address.
         </p>
         <div class="buildsj-home-confirmation-actions">
           <button type="button" class="buildsj-home-cancel">Not now</button>
@@ -109,8 +109,8 @@
       } catch (error) {
         console.warn("Could not save the home location in this browser:", error.message || error);
       }
-      saveProfileFireZone(activeUserId, selection.coordinates).catch(error => {
-        console.error("Could not save the confirmed home address and fire-zone severity:", error.message || error);
+      saveProfileAddressData(activeUserId, selection.coordinates).catch(error => {
+        console.error("Could not save the confirmed home neighborhood and fire-zone severity:", error.message || error);
       });
     });
 
@@ -134,7 +134,7 @@
         direction: "top",
         offset: [0, -34],
       });
-      if (shouldSaveFireZone) saveHomeFireZone(activeUserId, coordinates);
+      if (shouldSaveFireZone) saveHomeProfileData(activeUserId, coordinates);
     };
 
     const clearLocationMarker = () => {

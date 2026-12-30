@@ -29,7 +29,7 @@ This README explains what the site does, how it is built, how to run it locally,
 
 - **Interactive map** of wildfire hazard severity zones, neighborhood boundaries, and 10 proposed emergency response zones for San Jose District 10.
 - **Address search**: address suggestions use a local address index in the browser, so there is no external geocoder at runtime.
-- **Optional home marker**: signed-in users can save one home location per account. The marker stays in the browser, and its fire hazard zone is saved to the user profile.
+- **Optional home marker**: signed-in users can save one home location per account. The marker coordinates stay in the browser, while its neighborhood and fire hazard zone are saved to the user profile.
 - **Evacuation information**: before-you-leave steps, source links, and a list of emergency resources.
 - **Preparation checklist**: 19 items in two tabs (Pack a kit and Make a plan), progress tracking, a "Jump to next item" button, address-based neighborhood lookup, and per-item sync for signed-in accounts.
 - **Neighborhood progress charts**: completed checklist counts by neighborhood as bar or pie charts, plus progress shading on the map.
@@ -69,7 +69,7 @@ The root URL `/` rewrites to `docs/home.html` in `vercel.json`. The map page is 
   - Legacy local checklist keys (`buildSJ.checklist.<itemId>`) are migrated and removed after sign-in.
 - **Address**: the street address stays in the browser (`localStorage` key `checklist-address`). If the user is signed in, the site saves only the looked-up `neighborhood` and `fire_zone` to the profile. The address itself is not sent to Supabase. Signing out clears the saved address from this browser.
 - **Response zone note**: when the checklist address is in District 10 but not inside any response zone, the checklist says it counts as Unassigned, using the same list as the map.
-- **Home marker**: signed-in users get a "Save this as your home?" dialog after choosing an address on the map (from the search results or a marker popup). The marker coordinates stay in this browser under `buildSJ.localHouseMarker:<userId>`. The hazard zone for the marker is saved to the profile. Signing out clears the marker for that account from this browser.
+- **Home marker**: signed-in users get a "Save this as your home?" dialog after choosing an address on the map (from the search results or a marker popup). The marker coordinates stay in this browser under `buildSJ.localHouseMarker:<userId>`. The neighborhood and hazard zone for the marker are saved to the profile; the street address is not. Signing out clears the marker for that account from this browser.
 - **Profile picture**: the account menu can upload a PNG, JPEG, or WebP image up to 5 MB to the public `avatars` bucket in Supabase Storage. The URL and object path are stored in the user's Auth metadata (`avatar_url`, `avatar_path`). Upload, replace, and delete are limited to the user's own folder.
 - **Account menu**: shows the profile picture, saved address (from this browser), home marker status (from this browser), and account email. It also has Sign out and closes on Escape or backdrop click.
 - **Neighborhood totals**: public aggregate data comes from two count-only functions:
@@ -324,7 +324,7 @@ After changing hazard zone or neighborhood boundaries, rebuild the address index
 │   ├── address-storage.js      # Saves neighborhood and fire zone to the profile
 │   ├── address-lookup.js       # Address suggestions, nearest lookup, map geocoder provider
 │   ├── map-address.js          # Search box setup and map address selection fill
-│   ├── local-house-marker.js   # Home marker, home confirmation dialog, fire-zone save
+│   ├── local-house-marker.js   # Home marker, confirmation dialog, neighborhood and fire-zone save
 │   ├── checklist-address.js    # Checklist address search and save
 │   ├── checklist-sync.js       # Checklist progress, local storage, account sync, dialogs
 │   ├── neighborhood-progress.js # Bar/pie charts and neighborhood total RPC calls
@@ -377,7 +377,7 @@ The site does not set its own cookies. It uses browser localStorage for device-o
 ## Known limits
 
 - The site is static; there is no server-side rendering and no application server. All writes go directly to Supabase from the browser using the signed-in user's session and RLS.
-- The street address and home marker are stored only in the browser. Clearing browser data removes them. The account menu cannot restore them on another device.
+- The street address and home-marker coordinates are stored only in the browser. The marker's neighborhood and fire zone are saved to the profile. Clearing browser data removes the address and coordinates; the account menu cannot restore them on another device.
 - There is no delete-account button. Account deletion and data requests go through `buildsj2026@gmail.com`.
 - Address data is a snapshot from OpenStreetMap and may miss new addresses or include stale ones.
 - Neighborhood totals and averages are calculated by the database count functions described above.
