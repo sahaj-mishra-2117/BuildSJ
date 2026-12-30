@@ -73,8 +73,8 @@ The root URL `/` rewrites to `docs/home.html` in `vercel.json`. The map page is 
 - **Profile picture**: the account menu can upload a PNG, JPEG, or WebP image up to 5 MB to the public `avatars` bucket in Supabase Storage. The URL and object path are stored in the user's Auth metadata (`avatar_url`, `avatar_path`). Upload, replace, and delete are limited to the user's own folder.
 - **Account menu**: shows the profile picture, saved address (from this browser), home marker status (from this browser), and account email. It also has Sign out and closes on Escape or backdrop click.
 - **Neighborhood totals**: public aggregate data comes from two count-only functions:
-  - `get_neighborhood_completed_checklist_counts()` returns neighborhood names and completed checklist counts for neighborhoods with at least 5 accounts that have completed all 19 items (`checked_in = true`).
-  - `get_neighborhood_checklist_completion_rates()` returns the average completion percentage for map shading for neighborhoods with at least 5 profiles that have a saved neighborhood.
+  - `get_neighborhood_completed_checklist_counts()` returns neighborhood names and completed checklist counts for every neighborhood with at least one account that has completed all 19 items (`checked_in = true`). Totals for small neighborhoods, even a neighborhood with one completed checklist, are public.
+  - `get_neighborhood_checklist_completion_rates()` returns the average completion percentage for map shading for every neighborhood with at least one profile that has a saved neighborhood. Averages for small neighborhoods are public.
   - Both functions run with `SECURITY DEFINER` and return only neighborhood names and totals/averages. They do not return profile details.
 - **Charts**: `neighborhood-progress.js` renders a bar list and a pie chart with a Pie/Bar switch. Pie slices have a tooltip, the chart respects `prefers-reduced-motion`, and the chart is replaced by a text message when fewer than 2 completed checklists exist.
 
@@ -102,7 +102,7 @@ The root URL `/` rewrites to `docs/home.html` in `vercel.json`. The map page is 
 
 - **Frontend**: plain HTML, CSS, and JavaScript. There is no build step and no package manager.
 - **Auth, database, storage**: Supabase JS client loaded from jsDelivr in the pages; configuration is in `docs/supabase-client.js`.
-- **Map**: Leaflet 1.9.3, `leaflet-control-geocoder`, Leaflet.awesome-markers, Bootstrap 5.2.2, jQuery 3.7.1, OpenStreetMap tiles. The map page is generated with Python and Folium (`map.py`).
+- **Map**: Leaflet 1.9.3 and `leaflet-control-geocoder` 2.4.0 (self-hosted in `docs/vendor/`), OpenStreetMap tiles. The map page is generated with Python and Folium (`map.py`).
 - **Checklist**: `canvas-confetti` for the completion celebration; no other UI framework.
 - **Data and build scripts**: Python 3 with `requests` and `folium` (see each section below).
 - **Hosting**: Vercel with `vercel.json` rewrites and security headers.
@@ -147,6 +147,8 @@ Authentication, the profile table, checklist sync, neighborhood totals, and prof
 4. Enable the Google provider if Google sign-in is needed.
 5. Enable the Azure (Microsoft) provider if Microsoft sign-in is needed. Configure the Azure app's redirect URI using the callback URL shown by Supabase and add the app credentials in Supabase.
 6. Keep Cloudflare Turnstile enabled for email sign-up and login. The site keys in `login.html` and `signup.html` must match the Supabase captcha settings.
+7. Turn on **Confirm email**. Then `mailer_autoconfirm` is false and new email accounts must confirm before they get a session.
+8. In **Authentication > Email Templates > Confirm signup**, set the link to `{{ .SiteURL }}/confirm.html?token_hash={{ .TokenHash }}&type=signup`. This lets the confirmation link work in a different browser or on a phone. The site uses PKCE, so the default Supabase link only works in the browser that signed up.
 
 `auth.js` sends users to `home.html` after sign-in, or to `checklist.html` when the page was opened with `?returnTo=checklist.html`. Login and signup links keep the `returnTo` value.
 
@@ -171,13 +173,14 @@ Apply every migration in `supabase/migrations/` in filename order. You can run e
 | `20261223180000_raise_neighborhood_count_threshold.sql` | Requires at least 5 completed checklists per neighborhood in `get_neighborhood_completed_checklist_counts`. |
 | `20261224120000_limit_avatar_listing_to_owner.sql` | Limits listing objects in the public `avatars` bucket to the signed-in owner's folder. Public picture links and replacing a picture still work. |
 | `20261224121000_remove_profile_addresses.sql` | Clears stored profile addresses and blocks signed-in and anonymous users from inserting or updating the `address` column. Keeps `neighborhood` and `fire_zone` writes working. |
+| `20261229120000_profile_integrity_and_all_neighborhood_totals.sql` | Adds CHECK constraints for `neighborhood` and `fire_zone`, guards `profiles.email` with `auth.jwt()`, and removes the 5-account minimum from the neighborhood count and completion-rate functions. |
 
 After applying migrations, the expected state is:
 
 - 19 checklist items (`check_item1`–`check_item19`).
 - `checked_in` is true only when all 19 answers are true.
 - `progress_percentage` and `tasks_completed` are calculated from the 19 answers.
-- Completed checklist counts use a minimum count of 5 qualifying accounts, and completion rates use a minimum count of 5 profiles with a saved neighborhood.
+- Completed checklist counts include every neighborhood with at least one qualifying account, and completion rates include every neighborhood with at least one profile with a saved neighborhood. There is no 5-account minimum.
 - The `avatars` bucket exists with the storage policies.
 
 ### 3. Existing data
