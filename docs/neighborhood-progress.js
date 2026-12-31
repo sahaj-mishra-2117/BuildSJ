@@ -653,9 +653,15 @@
         const target = shapes.get(key);
         if (!target) return;
         const wasPulled = target.classList.contains("is-pulled");
-        shapes.forEach(shape => shape.classList.remove("is-pulled"));
-        if (!wasPulled) target.classList.add("is-pulled");
-    }
+        shapes.forEach(shape => {
+    shape.classList.remove("is-pulled");
+    shape._percentageLabel?.classList.remove("is-pulled");
+});
+
+if (!wasPulled) {
+    target.classList.add("is-pulled");
+    target._percentageLabel?.classList.add("is-pulled");
+}
 
     function renderPie(panel, entries, context) {
         const pie = getPieContainer(panel);
@@ -746,7 +752,7 @@
                 angle = end;
             }
 
-            const pull = 6;
+            const pull = fraction >= 0.9999 ? 0 : 10;
             shape.style.setProperty("--slice-pull-x", `${(Math.cos(middleAngle) * pull).toFixed(2)}px`);
             shape.style.setProperty("--slice-pull-y", `${(Math.sin(middleAngle) * pull).toFixed(2)}px`);
             sliceShapes.set(slice.label.toLocaleLowerCase(), shape);
@@ -754,7 +760,8 @@
             shape.setAttribute("fill", colors.fill);
             shape.setAttribute(
                 "class",
-                "neighborhood-pie-slice" + (slice.isCurrent ? " is-current-neighborhood" : "")
+                "neighborhood-pie-slice" +
+            (slice.isCurrent ? " is-current-neighborhood is-pulled" : "")
             );
             shape.setAttribute("tabindex", "0");
             shape.setAttribute("role", "img");
@@ -787,12 +794,26 @@
                 label.setAttribute("x", x);
                 label.setAttribute("y", y);
                 label.setAttribute("class", "neighborhood-pie-percentage");
+                label.style.setProperty(
+              "--slice-pull-x",
+             `${(Math.cos(middleAngle) * pull).toFixed(2)}px`
+            );
+
+            label.style.setProperty(
+             "--slice-pull-y",
+            `${(Math.sin(middleAngle) * pull).toFixed(2)}px`
+            );
                 label.setAttribute("fill", colors.text);
                 label.setAttribute("text-anchor", "middle");
                 label.setAttribute("dominant-baseline", "central");
                 label.setAttribute("aria-hidden", "true");
                 label.textContent = percentageText;
                 svg.appendChild(label);
+                shape._percentageLabel = label;
+
+            if (slice.isCurrent) {
+            label.classList.add("is-pulled");
+             }
             }
         });
 
