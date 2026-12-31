@@ -1781,8 +1781,18 @@ html {
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
 
+    .home-page .home-action-list {
+        overflow: visible;
+    }
+
     .home-page .home-action-list > li {
-        border-radius: 8px;
+        position: relative;
+        border-radius: 12px;
+
+        margin-left: -24px;
+        margin-right: -24px;
+        padding: 24px;
+
         transition:
             opacity 800ms ease,
             transform 800ms ease,
@@ -1794,7 +1804,17 @@ html {
     .home-page .home-action-list > li:hover {
         translate: 0 -6px;
         background-color: var(--surface);
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+    }
+}
+
+/* Prevent the extended background from overflowing on mobile */
+
+@media (max-width: 700px) {
+    .home-page .home-action-list > li {
+        margin-left: 0;
+        margin-right: 0;
+        padding: 20px 12px;
     }
 }
 /* Additional Homepage Hover Effects */
