@@ -676,7 +676,7 @@
         const size = 200;
         const cx = size / 2;
         const cy = size / 2;
-        const radius = size / 2 - 4;
+        const radius = size / 2 - 10;
 
         const svg = document.createElementNS(SVG_NS, "svg");
         svg.setAttribute("viewBox", `0 0 ${size} ${size}`);

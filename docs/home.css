@@ -1831,3 +1831,18 @@ html {
         gap: 14px;
     }
 }
+/* Prevent the current neighborhood slice from overlapping */
+.neighborhood-pie-slice.is-current-neighborhood {
+    transform: none !important;
+    scale: 1 !important;
+    stroke-width: 0;
+}
+
+/* Keep the pull-out effect when a neighborhood is clicked */
+.neighborhood-pie-slice.is-pulled {
+    transform: translate(
+        var(--slice-pull-x),
+        var(--slice-pull-y)
+    ) !important;
+    scale: 1 !important;
+}
