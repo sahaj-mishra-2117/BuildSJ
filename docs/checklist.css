@@ -2318,3 +2318,7 @@ body.checklist-page {
         text-align: center;
     }
 }
+/* Remove extra underlines beneath checklist tab titles */
+.checklist-page .checklist-tab-label::after {
+    display: none !important;
+}
