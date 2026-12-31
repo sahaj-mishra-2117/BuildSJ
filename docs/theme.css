@@ -1413,17 +1413,16 @@ nav a:focus-visible::after {
     }
 }
 /* =========================================
-   HEADER NAVIGATION UNDERLINE ANIMATION
+   UNIVERSAL HEADER UNDERLINE ANIMATION
    ========================================= */
 
 .site-header .nav-links a {
     position: relative;
 }
 
-/* Animated underline */
 .site-header .nav-links a::after {
     content: "";
-    display: block;
+    display: block !important;
     position: absolute;
     bottom: 6px;
     left: 15%;
@@ -1437,29 +1436,23 @@ nav a:focus-visible::after {
     pointer-events: none;
 }
 
-/* Expand underline on hover */
 @media (hover: hover) {
+    .site-header .nav-links a:hover {
+        background: transparent !important;
+        color: white !important;
+    }
+
     .site-header .nav-links a:hover::after {
         transform: scaleX(1);
     }
 }
 
-/* Keyboard accessibility */
 .site-header .nav-links a:focus-visible::after {
     transform: scaleX(1);
 }
 
-/* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
     .site-header .nav-links a::after {
         transition: none;
-    }
-}
-/* Remove header navigation hover background */
-
-@media (hover: hover) {
-    .site-header .nav-links a:hover {
-        background: transparent !important;
-        color: white !important;
     }
 }
