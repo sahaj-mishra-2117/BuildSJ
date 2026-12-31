@@ -1816,3 +1816,18 @@ html {
         box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10);
     }
 }
+/* Hero button spacing */
+
+.home-page .hero-actions {
+    margin-top: 28px;
+    gap: 14px;
+}
+
+/* Consistent spacing on mobile */
+
+@media (max-width: 700px) {
+    .home-page .hero-actions {
+        margin-top: 28px;
+        gap: 14px;
+    }
+}
