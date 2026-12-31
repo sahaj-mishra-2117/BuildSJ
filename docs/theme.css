@@ -1455,3 +1455,11 @@ nav a:focus-visible::after {
         transition: none;
     }
 }
+/* Remove header navigation hover background */
+
+@media (hover: hover) {
+    .site-header .nav-links a:hover {
+        background: transparent !important;
+        color: white !important;
+    }
+}
