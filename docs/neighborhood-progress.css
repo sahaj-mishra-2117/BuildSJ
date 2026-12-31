@@ -680,3 +680,22 @@
         var(--slice-pull-y)
     ) !important;
 }
+/* Synchronize slice and percentage animations */
+.neighborhood-pie-slice,
+.neighborhood-pie-percentage {
+    transition: transform 0.25s ease !important;
+}
+
+/* Prevent percentages from interrupting hover */
+.neighborhood-pie-percentage {
+    pointer-events: none;
+}
+
+/* Move the percentage together with its slice */
+.neighborhood-pie-slice:hover + .neighborhood-pie-percentage,
+.neighborhood-pie-slice.is-pulled + .neighborhood-pie-percentage {
+    transform: translate(
+        var(--slice-pull-x),
+        var(--slice-pull-y)
+    ) !important;
+}

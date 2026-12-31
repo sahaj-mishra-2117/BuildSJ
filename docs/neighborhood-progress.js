@@ -792,7 +792,18 @@
                 label.setAttribute("dominant-baseline", "central");
                 label.setAttribute("aria-hidden", "true");
                 label.textContent = percentageText;
-                svg.appendChild(label);
+
+label.style.setProperty(
+    "--slice-pull-x",
+    shape.style.getPropertyValue("--slice-pull-x")
+);
+
+label.style.setProperty(
+    "--slice-pull-y",
+    shape.style.getPropertyValue("--slice-pull-y")
+);
+
+svg.appendChild(label);
             }
         });
 
