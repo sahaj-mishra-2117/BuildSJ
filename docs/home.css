@@ -1785,26 +1785,44 @@ html {
         margin-bottom: 28px;
     }
 }
-/* Next Steps Hover Lift Animation */
+/* =========================================================
+   NEXT STEPS - HOVER LIFT ANIMATION
+   ========================================================= */
 
-.home-action-list > li {
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
-}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
 
-@media (hover: hover) {
-    .home-action-list > li:hover {
-        transform: translateY(-6px);
+    .home-page .home-action-list > li {
+        border-radius: 8px;
+        transition:
+            opacity 800ms ease,
+            transform 800ms ease,
+            translate 300ms ease,
+            box-shadow 300ms ease,
+            background-color 300ms ease;
+    }
+
+    .home-page .home-action-list > li:hover {
+        translate: 0 -6px;
+        background-color: var(--surface);
         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
     }
 }
+/* Additional Homepage Hover Effects */
 
-@media (prefers-reduced-motion: reduce) {
-    .home-action-list > li {
-        transition: none;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    .home-page .neighborhood-count-panel,
+    .home-page .home-project-feature {
+        transition:
+            opacity 800ms ease,
+            transform 800ms ease,
+            translate 300ms ease,
+            box-shadow 300ms ease;
     }
 
-    .home-action-list > li:hover {
-        transform: none;
+    .home-page .neighborhood-count-panel:hover,
+    .home-page .home-project-feature:hover {
+        translate: 0 -5px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10);
     }
 }
