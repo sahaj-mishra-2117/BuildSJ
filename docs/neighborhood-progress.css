@@ -628,30 +628,3 @@
         transition: none;
     }
 }
-/* Separated neighborhood pie slice */
-
-.neighborhood-pie-svg {
-    overflow: visible;
-}
-
-.neighborhood-pie-slice.is-current-neighborhood {
-    stroke: var(--surface);
-    stroke-width: 3;
-}
-
-.neighborhood-pie-percentage {
-    transition: transform var(--motion-base) var(--ease-out);
-}
-
-.neighborhood-pie-percentage.is-pulled {
-    transform: translate(
-        var(--slice-pull-x, 0px),
-        var(--slice-pull-y, 0px)
-    );
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .neighborhood-pie-percentage {
-        transition: none;
-    }
-}
