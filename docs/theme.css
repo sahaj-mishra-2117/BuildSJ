@@ -1462,3 +1462,13 @@ nav a:focus-visible::after {
 .site-header .logo::after {
     background-color: #ffffff !important;
 }
+/* Disable underline animation on the active page */
+
+.site-header .nav-links a.active::after,
+.site-header .nav-links a[aria-current="page"]::after,
+.home-page .nav-links a.nav-home::after,
+.map-page .nav-links a.nav-map::after,
+.checklist-page .nav-links a.nav-checklist::after,
+.information-page .nav-links a.nav-information::after {
+    display: none !important;
+}
