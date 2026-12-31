@@ -77,7 +77,7 @@ emailForm.addEventListener('submit', async (e) => {
       } else if (data.session) {
         window.location.href = returnUrl;
       } else {
-        messageEl.textContent = 'Check your inbox to confirm your account.';
+        messageEl.textContent = 'Check your inbox and spam folder to confirm your account.';
       }
       return;
     }
