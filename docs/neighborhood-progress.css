@@ -664,3 +664,19 @@
         var(--slice-pull-y)
     ) !important;
 }
+/* Smooth pie chart hover animation */
+.neighborhood-pie-slice {
+    cursor: pointer;
+    transition: transform 0.25s ease,
+                filter 0.25s ease;
+}
+
+/* Pull the slice outward when hovered or selected */
+.neighborhood-pie-slice:hover,
+.neighborhood-pie-slice.is-current-neighborhood:hover,
+.neighborhood-pie-slice.is-pulled {
+    transform: translate(
+        var(--slice-pull-x),
+        var(--slice-pull-y)
+    ) !important;
+}
