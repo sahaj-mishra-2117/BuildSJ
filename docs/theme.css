@@ -1456,3 +1456,9 @@ nav a:focus-visible::after {
         transition: none;
     }
 }
+/* White underline for the header logo */
+
+.site-header .brand::after,
+.site-header .logo::after {
+    background-color: #ffffff !important;
+}
