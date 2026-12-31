@@ -1412,3 +1412,46 @@ nav a:focus-visible::after {
         transition: none !important;
     }
 }
+/* =========================================
+   HEADER NAVIGATION UNDERLINE ANIMATION
+   ========================================= */
+
+.site-header .nav-links a {
+    position: relative;
+}
+
+/* Animated underline */
+.site-header .nav-links a::after {
+    content: "";
+    display: block;
+    position: absolute;
+    bottom: 6px;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background-color: white;
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+}
+
+/* Expand underline on hover */
+@media (hover: hover) {
+    .site-header .nav-links a:hover::after {
+        transform: scaleX(1);
+    }
+}
+
+/* Keyboard accessibility */
+.site-header .nav-links a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .site-header .nav-links a::after {
+        transition: none;
+    }
+}

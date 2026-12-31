@@ -623,11 +623,6 @@
 }
 }
 
-/* Remove previous underline effects */
-
-.map-page .nav-links a::after {
-    display: none;
-}
 
 /* Login and Logout buttons */
 
@@ -745,11 +740,6 @@
     border-radius: var(--radius-nav);
 }
 
-/* Remove previous underline effects */
-
-.home-page .site-header .nav-links a::after {
-    display: none;
-}
 
 /* Login and Logout buttons */
 
