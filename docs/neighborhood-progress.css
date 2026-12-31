@@ -643,3 +643,24 @@
     ) !important;
     scale: 1 !important;
 }
+/* Uniform spacing between all pie chart slices */
+.neighborhood-pie-slice,
+.neighborhood-pie-slice.is-current-neighborhood {
+    stroke: #ffffff !important;
+    stroke-width: 2.5px !important;
+    stroke-linejoin: round;
+}
+
+/* Prevent the current neighborhood from overlapping */
+.neighborhood-pie-slice.is-current-neighborhood {
+    transform: none !important;
+    scale: 1 !important;
+}
+
+/* Preserve the clickable pull-out animation */
+.neighborhood-pie-slice.is-pulled {
+    transform: translate(
+        var(--slice-pull-x),
+        var(--slice-pull-y)
+    ) !important;
+}
